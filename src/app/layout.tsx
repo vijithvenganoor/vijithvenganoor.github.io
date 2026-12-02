@@ -56,6 +56,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: 'Y4_PDW7jBsl2BMC9Pw1n2Pbc8hPkVDREW0kf40_ErT0',
+  },
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',
