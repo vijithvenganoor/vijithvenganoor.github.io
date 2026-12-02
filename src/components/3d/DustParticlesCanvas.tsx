@@ -107,7 +107,10 @@ function SageParticles({ count = 40 }: { count?: number }) {
 
 export default function DustParticlesCanvas() {
   return (
-    <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden" aria-hidden="true">
+    <div
+      className="hidden md:block absolute inset-0 pointer-events-none z-10 overflow-hidden"
+      aria-hidden="true"
+    >
       <Canvas
         camera={{ position: [0, 0, 8], fov: 60 }}
         dpr={[1, 1.5]}

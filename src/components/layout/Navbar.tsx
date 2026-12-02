@@ -9,6 +9,7 @@ import { useCommandPalette } from '@/context/CommandPaletteContext';
 
 interface NavItem {
   name: string;
+  mobileName?: string;
   href: string;
   isArcade?: boolean;
   isTools?: boolean;
@@ -16,11 +17,11 @@ interface NavItem {
 
 const NAV_LINKS: NavItem[] = [
   { name: 'About', href: '/#about' },
-  { name: 'Engineering', href: '/#engineering' },
-  { name: 'Products', href: '/#products' },
+  { name: 'Engineering', mobileName: 'Architecture', href: '/#engineering' },
+  { name: 'Products', mobileName: 'Projects', href: '/#products' },
   { name: 'Tools', href: '/tools/', isTools: true },
   { name: 'Games', href: '#games', isArcade: true },
-  { name: 'Life in Watercolor', href: '/#stories' },
+  { name: 'Life in Watercolor', mobileName: 'Beyond Code', href: '/#stories' },
   { name: 'Contact', href: '/#contact' },
 ];
 
@@ -43,16 +44,16 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || isToolsRoute
-          ? 'py-3 bg-parchment-100/90 backdrop-blur-md border-b border-parchment-300/80 shadow-glass'
-          : 'py-5 bg-transparent'
+        scrolled || isToolsRoute || mobileMenuOpen
+          ? 'py-2.5 md:py-3 bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300/80 shadow-glass'
+          : 'py-3 md:py-5 bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3">
         {/* Brand */}
         <Link
           href="/"
-          className="group flex items-center gap-3 transition-transform duration-200 hover:scale-[1.02] shrink-0"
+          className="group flex items-center gap-2.5 sm:gap-3 transition-transform duration-200 hover:scale-[1.02] shrink-0"
           aria-label="Vijith V S - Home"
         >
           <div className="w-9 h-9 rounded-full bg-sage-200 border border-sage-300 flex items-center justify-center font-serif text-lg font-bold text-sage-700 shadow-sm group-hover:bg-terracotta-50 group-hover:text-terracotta-600 group-hover:border-terracotta-500 transition-colors">
@@ -107,8 +108,8 @@ export default function Navbar() {
           )}
         </nav>
 
-        {/* Right Action Buttons */}
-        <div className="hidden sm:flex items-center gap-2 shrink-0">
+        {/* Desktop / Tablet (>= 768px) Right Action Buttons */}
+        <div className="hidden md:flex items-center gap-2 shrink-0">
           <button
             onClick={openPalette}
             className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono text-charcoal-700 bg-parchment-200/80 hover:bg-parchment-50 border border-parchment-300 hover:border-terracotta-500/60 transition-colors shadow-sm"
@@ -143,26 +144,41 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile actions */}
-        <div className="flex lg:hidden items-center gap-1.5">
+        {/* Mobile (< 768px) Compact Actions: Tools pill + Search icon + Hamburger */}
+        <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+          <Link
+            href="/tools/"
+            className={`md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-semibold border transition-colors shadow-sm ${
+              isToolsRoute
+                ? 'bg-sage-700 text-parchment-50 border-sage-700'
+                : 'bg-sage-50 text-sage-800 border-sage-300 hover:bg-sage-100'
+            }`}
+          >
+            <Wrench className="w-3.5 h-3.5" />
+            <span>Tools</span>
+          </Link>
+
           <button
             onClick={openPalette}
-            className="p-2 rounded-lg text-charcoal-700 hover:bg-parchment-200 transition-colors"
+            className="md:hidden p-2 rounded-full bg-parchment-200/80 border border-parchment-300 text-charcoal-800 hover:text-terracotta-600 transition-colors"
             aria-label="Quick search tools"
+            title="Search Tools"
           >
-            <Search className="w-5 h-5" />
+            <Search className="w-4 h-4" />
           </button>
+
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-charcoal-700 hover:bg-parchment-200 transition-colors"
+            className="p-2 rounded-lg text-charcoal-800 hover:bg-parchment-200 transition-colors"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile / Tablet Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden px-4 pt-3 pb-5 bg-parchment-100/95 backdrop-blur-xl border-b border-parchment-300 shadow-xl space-y-2">
           {NAV_LINKS.map((link) =>
@@ -203,9 +219,10 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2.5 rounded-lg text-sm font-mono font-medium text-charcoal-800 hover:bg-parchment-200 transition-colors"
+                className="flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-mono font-medium text-charcoal-800 hover:bg-parchment-200 transition-colors"
               >
-                {link.name}
+                <span>{link.mobileName ?? link.name}</span>
+                <span className="text-[10px] font-mono text-charcoal-400">{link.name}</span>
               </Link>
             )
           )}

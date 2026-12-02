@@ -137,16 +137,16 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full h-[520px] sm:h-[620px] lg:h-[720px] flex items-center justify-center select-none"
+      className="relative w-full h-[320px] max-h-[340px] sm:h-[420px] sm:max-h-[440px] md:max-h-none md:h-[620px] lg:h-[720px] flex items-center justify-center select-none rounded-3xl md:rounded-none bg-parchment-50/45 md:bg-transparent border border-parchment-300/70 md:border-none shadow-sm md:shadow-none"
     >
       {/* Sunlight Halo Behind Character */}
-      <div className="absolute w-[360px] sm:w-[500px] h-[360px] sm:h-[500px] rounded-full character-halo pointer-events-none -translate-y-6" />
+      <div className="absolute w-[240px] sm:w-[360px] md:w-[500px] h-[240px] sm:h-[360px] md:h-[500px] rounded-full character-halo pointer-events-none -translate-y-4 md:-translate-y-6" />
 
       {/* Mode Switcher Pill */}
-      <div className="absolute top-2 right-4 z-30 flex items-center gap-1 p-1 rounded-full bg-[#FAF7F2]/95 border border-stone-300/90 backdrop-blur-md shadow-sm text-[11px] font-mono">
+      <div className="absolute top-2 right-2 md:right-4 z-30 flex items-center gap-1 p-1 rounded-full bg-[#FAF7F2]/95 border border-stone-300/90 backdrop-blur-md shadow-sm text-[10px] md:text-[11px] font-mono">
         <button
           onClick={() => setRenderMode('2.5d')}
-          className={`px-3 py-1 rounded-full transition-all ${
+          className={`px-2.5 md:px-3 py-1 rounded-full transition-all ${
             renderMode === '2.5d'
               ? 'bg-[#3A5A40] text-[#FAF7F2] shadow-sm font-semibold'
               : 'text-[#18181B] hover:bg-[#E8DFD1]/70 font-medium'
@@ -157,7 +157,7 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
         </button>
         <button
           onClick={() => setRenderMode('frames')}
-          className={`px-3 py-1 rounded-full transition-all ${
+          className={`px-2.5 md:px-3 py-1 rounded-full transition-all ${
             renderMode === 'frames'
               ? 'bg-[#18181B] text-[#FAF7F2] shadow-sm font-semibold'
               : 'text-[#18181B] hover:bg-[#E8DFD1]/70 font-medium'
@@ -168,7 +168,7 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
         </button>
       </div>
 
-      {/* Three Mobile Tap Zones (Transparent Overlays with Tap Hints) */}
+      {/* Three Mobile Tap Zones (Transparent Overlays for Tap-to-Interact) */}
       <div className="absolute inset-0 z-20 flex md:hidden pointer-events-auto">
         <button
           onClick={() => handleZoneChange('left')}
@@ -189,7 +189,7 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
 
       {/* Main Character Illustration Canvas with 2.5D Parallax */}
       <div
-        className="relative w-[340px] sm:w-[440px] lg:w-[490px] h-full transition-transform duration-200 ease-out flex items-end justify-center"
+        className="relative w-[240px] sm:w-[340px] md:w-[440px] lg:w-[490px] h-full transition-transform duration-200 ease-out flex items-end justify-center"
         style={{
           transform: `perspective(1000px) rotateX(${parallax.rotateX}deg) rotateY(${parallax.rotateY}deg) translate3d(${parallax.tx}px, ${parallax.ty}px, 0)`,
         }}
@@ -233,18 +233,18 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
 
         {/* Primary Interactive CTA Pill Over Lower Laptop Bezel */}
         <div
-          className={`absolute bottom-6 sm:bottom-8 z-30 transition-all duration-300 ${
+          className={`absolute bottom-8 md:bottom-8 z-30 transition-all duration-300 ${
             activeState === 'greeting' || activeState === 'pointing' || activeZone === 'center'
               ? 'scale-105 opacity-100 translate-y-0'
-              : 'opacity-90 hover:opacity-100 hover:scale-105'
+              : 'opacity-95 hover:opacity-100 hover:scale-105'
           }`}
         >
           <button
             onClick={onExploreClick}
-            className="group flex items-center gap-2.5 px-6 py-3 rounded-full bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 transition-all duration-300 shadow-xl border border-charcoal-800 hover:border-terracotta-500 font-mono text-xs font-bold tracking-wider uppercase"
+            className="group flex items-center gap-2 px-4 py-2 md:px-6 md:py-3 rounded-full bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 transition-all duration-300 shadow-xl border border-charcoal-800 hover:border-terracotta-500 font-mono text-[10px] md:text-xs font-bold tracking-wider uppercase whitespace-nowrap"
           >
             <span>EXPLORE PORTFOLIO</span>
-            <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+            <ArrowDown className="w-3.5 h-3.5 md:w-4 md:h-4 transition-transform group-hover:translate-y-0.5" />
           </button>
         </div>
       </div>
@@ -252,72 +252,73 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
       {/* Floating Glassmorphic Hint & Reaction Callout Cards */}
       {/* Left Callout Card */}
       <div
-        className={`absolute left-2 sm:left-4 top-1/3 max-w-[240px] sm:max-w-[270px] z-30 transition-all duration-400 ease-out pointer-events-none ${
+        className={`absolute left-2 sm:left-4 top-12 md:top-1/3 max-w-[165px] sm:max-w-[240px] md:max-w-[270px] z-30 transition-all duration-400 ease-out pointer-events-none ${
           activeZone === 'left'
             ? 'opacity-100 translate-x-0'
             : activeZone === 'idle'
-            ? 'opacity-85 translate-x-0'
+            ? 'opacity-90 translate-x-0'
             : 'opacity-40 -translate-x-3'
         }`}
       >
         {activeZone === 'left' ? (
-          <div className="glass-panel rounded-2xl p-3.5 shadow-watercolor border-l-4 border-l-forest-700 animate-in fade-in slide-in-from-left duration-300">
-            <div className="flex items-center gap-2 text-forest-700 font-mono text-xs font-bold">
-              <Sparkles className="w-4 h-4 text-forest-700" />
-              <span>Left Viewport Active</span>
+          <div className="glass-panel rounded-2xl p-2.5 md:p-3.5 shadow-watercolor border-l-4 border-l-sage-700 animate-in fade-in slide-in-from-left duration-300">
+            <div className="flex items-center gap-1.5 md:gap-2 text-sage-700 font-mono text-[10px] md:text-xs font-bold">
+              <Sparkles className="w-3.5 h-3.5 md:w-4 md:h-4 text-sage-700 shrink-0" />
+              <span>Left Active</span>
             </div>
-            <p className="mt-1 text-xs font-semibold text-charcoal-900 leading-snug">
+            <p className="mt-1 text-[11px] md:text-xs font-semibold text-charcoal-900 leading-snug">
               &ldquo;Anyone over there on the left? 👀&rdquo;
             </p>
-            <p className="mt-1 text-[11px] font-mono text-charcoal-500">
+            <p className="hidden md:block mt-1 text-[11px] font-mono text-charcoal-500">
               Checking architecture logs...
             </p>
           </div>
         ) : activeZone === 'center' ? (
-          <div className="glass-panel rounded-2xl p-3.5 shadow-watercolor border-l-4 border-l-terracotta-600 animate-in fade-in duration-300">
-            <div className="flex items-center gap-2 text-terracotta-600 font-mono text-xs font-bold">
+          <div className="glass-panel rounded-2xl p-2.5 md:p-3.5 shadow-watercolor border-l-4 border-l-terracotta-600 animate-in fade-in duration-300">
+            <div className="flex items-center gap-1.5 md:gap-2 text-terracotta-600 font-mono text-[10px] md:text-xs font-bold">
               <span className="w-2 h-2 rounded-full bg-terracotta-600" />
               <span>Center Focus</span>
             </div>
-            <p className="mt-1 text-xs font-bold text-charcoal-900">
+            <p className="mt-1 text-[11px] md:text-xs font-bold text-charcoal-900">
               &ldquo;Hello and welcome! 👋&rdquo;
             </p>
-            <p className="mt-0.5 text-[11px] font-mono text-charcoal-500">
+            <p className="hidden md:block mt-0.5 text-[11px] font-mono text-charcoal-500">
               Glad you stopped by my studio.
             </p>
           </div>
         ) : (
-          <div className="glass-panel rounded-full px-3.5 py-2 shadow-sm flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot" />
-            <span className="text-[11px] font-mono font-medium text-charcoal-700">
-              Move cursor to interact with me
+          <div className="glass-panel rounded-full px-2.5 py-1.5 md:px-3.5 md:py-2 shadow-sm flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot shrink-0" />
+            <span className="text-[10px] md:text-[11px] font-mono font-medium text-charcoal-700">
+              <span className="md:hidden">Tap left / center / right</span>
+              <span className="hidden md:inline">Move cursor to interact with me</span>
             </span>
           </div>
         )}
       </div>
 
-      {/* Right Callout Card (Visible when hovering right zone) */}
+      {/* Right Callout Card (Visible when hovering/tapping right zone) */}
       <div
-        className={`absolute right-2 sm:right-4 top-1/3 max-w-[240px] sm:max-w-[270px] z-30 transition-all duration-400 ease-out pointer-events-none ${
+        className={`absolute right-2 sm:right-4 top-12 md:top-1/3 max-w-[165px] sm:max-w-[240px] md:max-w-[270px] z-30 transition-all duration-400 ease-out pointer-events-none ${
           activeZone === 'right' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-3'
         }`}
       >
-        <div className="glass-panel rounded-2xl p-3.5 shadow-watercolor border-r-4 border-r-terracotta-600 animate-in fade-in slide-in-from-right duration-300">
-          <div className="flex items-center gap-2 text-terracotta-600 font-mono text-xs font-bold">
-            <Cpu className="w-4 h-4 text-terracotta-600" />
-            <span>Right Viewport Active</span>
+        <div className="glass-panel rounded-2xl p-2.5 md:p-3.5 shadow-watercolor border-r-4 border-r-terracotta-600 animate-in fade-in slide-in-from-right duration-300">
+          <div className="flex items-center gap-1.5 md:gap-2 text-terracotta-600 font-mono text-[10px] md:text-xs font-bold">
+            <Cpu className="w-3.5 h-3.5 md:w-4 md:h-4 text-terracotta-600 shrink-0" />
+            <span>Right Active</span>
           </div>
-          <p className="mt-1 text-xs font-semibold text-charcoal-900 leading-snug">
+          <p className="mt-1 text-[11px] md:text-xs font-semibold text-charcoal-900 leading-snug">
             &ldquo;What&apos;s happening on the right? ⚡&rdquo;
           </p>
-          <p className="mt-1 text-[11px] font-mono text-charcoal-500">
+          <p className="hidden md:block mt-1 text-[11px] font-mono text-charcoal-500">
             Monitoring Cloudflare Workers...
           </p>
         </div>
       </div>
 
       {/* Zone Indicator Dots at Bottom */}
-      <div className="absolute -bottom-2 sm:bottom-0 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 sm:gap-4 py-1.5 px-3.5 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-stone-300/80 shadow-sm text-[10px] font-mono text-charcoal-700 whitespace-nowrap">
+      <div className="absolute -bottom-2.5 md:bottom-0 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 sm:gap-4 py-1 md:py-1.5 px-3 md:px-3.5 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-stone-300/80 shadow-sm text-[9px] md:text-[10px] font-mono text-charcoal-700 whitespace-nowrap">
         <span className={activeZone === 'left' ? 'text-[#3A5A40] font-bold' : ''}>← 0–33%</span>
         <span className="text-charcoal-400">•</span>
         <span className={activeZone === 'center' ? 'text-[#C85A32] font-bold' : ''}>33–67% Focus</span>
