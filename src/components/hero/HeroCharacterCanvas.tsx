@@ -143,13 +143,13 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
       <div className="absolute w-[360px] sm:w-[500px] h-[360px] sm:h-[500px] rounded-full character-halo pointer-events-none -translate-y-6" />
 
       {/* Mode Switcher Pill */}
-      <div className="absolute top-2 right-4 z-30 flex items-center gap-1.5 p-1 rounded-full bg-parchment-200/80 border border-parchment-300 backdrop-blur-md shadow-sm text-[11px] font-mono">
+      <div className="absolute top-2 right-4 z-30 flex items-center gap-1 p-1 rounded-full bg-[#FAF7F2]/95 border border-stone-300/90 backdrop-blur-md shadow-sm text-[11px] font-mono">
         <button
           onClick={() => setRenderMode('2.5d')}
           className={`px-3 py-1 rounded-full transition-all ${
             renderMode === '2.5d'
-              ? 'bg-forest-700 text-parchment-50 shadow-sm font-semibold'
-              : 'text-charcoal-700 hover:text-charcoal-900'
+              ? 'bg-[#3A5A40] text-[#FAF7F2] shadow-sm font-semibold'
+              : 'text-[#18181B] hover:bg-[#E8DFD1]/70 font-medium'
           }`}
           title="Generative 2.5D Depth Rig"
         >
@@ -159,8 +159,8 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
           onClick={() => setRenderMode('frames')}
           className={`px-3 py-1 rounded-full transition-all ${
             renderMode === 'frames'
-              ? 'bg-terracotta-600 text-parchment-50 shadow-sm font-semibold'
-              : 'text-charcoal-700 hover:text-charcoal-900'
+              ? 'bg-[#18181B] text-[#FAF7F2] shadow-sm font-semibold'
+              : 'text-[#18181B] hover:bg-[#E8DFD1]/70 font-medium'
           }`}
           title="90-Frame Scrubbed Sequence"
         >
@@ -317,12 +317,12 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
       </div>
 
       {/* Zone Indicator Dots at Bottom */}
-      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4 py-1 px-3 rounded-full bg-parchment-200/60 backdrop-blur-sm text-[10px] font-mono text-charcoal-500">
-        <span className={activeZone === 'left' ? 'text-forest-700 font-bold' : ''}>← 0–33%</span>
-        <span className="text-charcoal-300">•</span>
-        <span className={activeZone === 'center' ? 'text-terracotta-600 font-bold' : ''}>33–67% Focus</span>
-        <span className="text-charcoal-300">•</span>
-        <span className={activeZone === 'right' ? 'text-forest-700 font-bold' : ''}>67–100% →</span>
+      <div className="absolute -bottom-2 sm:bottom-0 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3 sm:gap-4 py-1.5 px-3.5 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-stone-300/80 shadow-sm text-[10px] font-mono text-charcoal-700 whitespace-nowrap">
+        <span className={activeZone === 'left' ? 'text-[#3A5A40] font-bold' : ''}>← 0–33%</span>
+        <span className="text-charcoal-400">•</span>
+        <span className={activeZone === 'center' ? 'text-[#C85A32] font-bold' : ''}>33–67% Focus</span>
+        <span className="text-charcoal-400">•</span>
+        <span className={activeZone === 'right' ? 'text-[#3A5A40] font-bold' : ''}>67–100% →</span>
       </div>
     </div>
   );
