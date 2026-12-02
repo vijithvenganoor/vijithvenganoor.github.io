@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import HeroCharacterCanvas from './HeroCharacterCanvas';
 import DustParticlesCanvas from '../3d/DustParticlesCanvas';
-import { ArrowDown, Code2, MapPin, Sparkles, Building2, Flame } from 'lucide-react';
+import { ArrowDown, ArrowRight, Code2, MapPin, Building2, Flame, Wrench } from 'lucide-react';
 
 export default function HeroSection() {
   const scrollToExplore = () => {
@@ -71,6 +72,30 @@ export default function HeroSection() {
               <span>7+ Indie Products Shipped</span>
             </div>
           </div>
+
+          {/* Subtle Utility Suite Entry Card */}
+          <Link
+            href="/tools/"
+            className="group mt-1 inline-flex items-center justify-between gap-4 px-4 py-3 rounded-2xl glass-panel glass-panel-hover border border-parchment-300/90 max-w-md"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-sage-100 border border-sage-200 text-sage-700 flex items-center justify-center shrink-0 group-hover:bg-terracotta-50 group-hover:border-terracotta-200 group-hover:text-terracotta-600 transition-colors">
+                <Wrench className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-mono font-bold text-charcoal-900 group-hover:text-terracotta-600 transition-colors flex items-center gap-1.5">
+                  <span>Utility Suite</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </div>
+                <p className="text-[11px] text-charcoal-500 truncate">
+                  24 offline, zero-upload browser tools • Press ⌘K
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 px-2 py-0.5 rounded-md bg-sage-50 border border-sage-200 text-[10px] font-mono font-semibold text-sage-700">
+              Client-Side
+            </span>
+          </Link>
         </div>
 
         {/* Centerpiece: Interactive Hero Character */}
