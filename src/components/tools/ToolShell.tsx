@@ -23,6 +23,8 @@ import {
   recordRecentTool,
   togglePinnedTool,
 } from '@/lib/toolStorage';
+import { getToolFaqs } from '@/lib/toolFaqs';
+import { trackToolEvent } from '@/lib/analytics';
 import { useCommandPalette } from '@/context/CommandPaletteContext';
 import { ToolIcon } from './ToolIcon';
 
@@ -38,8 +40,15 @@ export default function ToolShell({
   const [pinned, setPinned] = useState(false);
 
   useEffect(() => {
+    window.__vjActiveToolSlug = tool.slug;
     recordRecentTool(tool.slug);
     setPinned(getPinnedToolSlugs().includes(tool.slug));
+    trackToolEvent(tool.slug, 'run');
+    return () => {
+      if (window.__vjActiveToolSlug === tool.slug) {
+        window.__vjActiveToolSlug = undefined;
+      }
+    };
   }, [tool.slug]);
 
   const handleTogglePin = () => {
@@ -48,6 +57,7 @@ export default function ToolShell({
   };
 
   const category = getCategoryMeta(tool.category);
+  const faqs = getToolFaqs(tool);
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col">
@@ -154,6 +164,29 @@ export default function ToolShell({
 
         {/* Interactive Tool Canvas */}
         <section className="min-w-0 max-w-full">{children}</section>
+
+        {/* Collapsible FAQ Accordion (synced with FAQPage JSON-LD) */}
+        <section className="mt-10 pt-8 border-t border-parchment-300/80 space-y-4">
+          <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-charcoal-700">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-2.5">
+            {faqs.map((faq, idx) => (
+              <details
+                key={idx}
+                className="group rounded-2xl bg-parchment-50/90 border border-parchment-300 px-4 sm:px-5 py-3.5 shadow-sm"
+              >
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-3 text-sm font-semibold text-charcoal-900">
+                  <span>{faq.question}</span>
+                  <ChevronDown className="w-4 h-4 text-charcoal-500 shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2.5 text-xs sm:text-sm text-charcoal-600 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
 
       {/* Subtle Footer */}

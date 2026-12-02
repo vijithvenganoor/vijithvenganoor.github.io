@@ -1,0 +1,34 @@
+import type { MetadataRoute } from 'next';
+import { TOOLS_REGISTRY } from '@/lib/toolsRegistry';
+
+export const dynamic = 'force-static';
+
+const BASE_URL = 'https://vijithvenganoor.github.io';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_URL}/`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 1.0,
+    },
+    {
+      url: `${BASE_URL}/tools/`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+  ];
+
+  const toolRoutes: MetadataRoute.Sitemap = TOOLS_REGISTRY.map((tool) => ({
+    url: `${BASE_URL}/tools/${tool.slug}/`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...toolRoutes];
+}

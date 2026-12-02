@@ -1,3 +1,5 @@
+import { trackToolEvent } from './analytics';
+
 export async function copyTextToClipboard(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard && window.isSecureContext) {
@@ -20,6 +22,9 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
 }
 
 export function downloadBlob(blob: Blob, filename: string): void {
+  if (typeof window !== 'undefined' && window.__vjActiveToolSlug) {
+    trackToolEvent(window.__vjActiveToolSlug, 'download');
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

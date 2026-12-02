@@ -5,6 +5,7 @@ import { ArcadeProvider } from '@/context/ArcadeContext';
 import { CommandPaletteProvider } from '@/context/CommandPaletteContext';
 import ArcadeWindow from '@/components/games/ArcadeWindow';
 import CommandPalette from '@/components/tools/CommandPalette';
+import Analytics from '@/components/Analytics';
 
 export const metadata: Metadata = {
   title: 'Vijith V S | Senior Software Engineer & Indie Product Builder',
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Vijith V S', url: 'https://vijithvenganoor.github.io/' }],
   creator: 'Vijith V S',
-  metadataBase: new URL('https://vijithvenganoor.github.io/'),
+  metadataBase: new URL('https://vijithvenganoor.github.io'),
   alternates: {
     canonical: '/',
   },
@@ -83,6 +84,7 @@ export default function RootLayout({
               <div className="relative z-20">{children}</div>
               <ArcadeWindow />
               <CommandPalette />
+              <Analytics />
             </ArcadeProvider>
           </CommandPaletteProvider>
         </SmoothScrollProvider>

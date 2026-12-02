@@ -35,6 +35,10 @@ export default function ToolsHubClient() {
   const { openPalette } = useCommandPalette();
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    if (q) setSearch(q);
+
     const refresh = () => {
       setPinnedSlugs(getPinnedToolSlugs());
       setRecentSlugs(getRecentToolSlugs());

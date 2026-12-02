@@ -3,6 +3,7 @@
 import React, { useState, useRef } from 'react';
 import { Check, Copy, UploadCloud } from 'lucide-react';
 import { copyTextToClipboard } from '@/lib/toolUtils';
+import { trackToolEvent } from '@/lib/analytics';
 
 export function CopyButton({
   text,
@@ -21,6 +22,9 @@ export function CopyButton({
     if (!text || disabled) return;
     const ok = await copyTextToClipboard(text);
     if (ok) {
+      if (typeof window !== 'undefined' && window.__vjActiveToolSlug) {
+        trackToolEvent(window.__vjActiveToolSlug, 'copy');
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
