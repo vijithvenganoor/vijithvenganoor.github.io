@@ -186,10 +186,13 @@ export default function ProductsSection() {
     activeTab === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === activeTab);
 
   return (
-    <section id="products" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-20">
+    <section
+      id="products"
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto relative z-20 overflow-hidden"
+    >
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div className="space-y-3">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 min-w-0">
+        <div className="space-y-3 min-w-0">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-50 border border-terracotta-100 text-terracotta-600 text-xs font-mono font-semibold tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>SECTION 02 // BUILT &amp; SHIPPED</span>
@@ -202,8 +205,8 @@ export default function ProductsSection() {
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-parchment-200/80 border border-parchment-300">
+        {/* Filter Pills: single-row horizontal scroll on mobile */}
+        <div className="w-full md:w-auto flex overflow-x-auto no-scrollbar md:flex-wrap gap-1.5 p-1.5 rounded-2xl bg-parchment-200/80 border border-parchment-300">
           {(
             [
               { id: 'all', label: 'All Products' },
@@ -216,7 +219,7 @@ export default function ProductsSection() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
+              className={`shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
                 activeTab === tab.id
                   ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
                   : 'text-charcoal-600 hover:text-charcoal-900 hover:bg-parchment-100'
@@ -229,17 +232,17 @@ export default function ProductsSection() {
       </div>
 
       {/* Interactive Mini-Games Arcade Banner */}
-      <div className="mb-10 glass-panel rounded-3xl p-6 sm:p-7 border border-terracotta-200/80 bg-gradient-to-r from-parchment-100 via-terracotta-50/40 to-sage-50/40 shadow-watercolor flex flex-col lg:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-4">
-          <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-charcoal-900 text-cyan-400 flex items-center justify-center shadow-md shrink-0">
-            <Gamepad2 className="w-7 h-7" />
+      <div className="mb-10 glass-panel rounded-3xl p-5 sm:p-7 border border-terracotta-200/80 bg-gradient-to-r from-parchment-100 via-terracotta-50/40 to-sage-50/40 shadow-watercolor flex flex-col lg:flex-row lg:items-center justify-between gap-5 min-w-0">
+        <div className="flex items-center gap-4 min-w-0">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-charcoal-900 text-cyan-400 flex items-center justify-center shadow-md shrink-0">
+            <Gamepad2 className="w-6 h-6 sm:w-7 sm:h-7" />
           </div>
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2">
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-terracotta-600">
                 HTML5 Canvas Arcade Lab
               </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
             </div>
             <h3 className="text-lg sm:text-xl font-extrabold text-charcoal-900">
               Take a Break: Play 3 Built-In Mini-Games
@@ -250,28 +253,28 @@ export default function ProductsSection() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="w-full lg:w-auto flex overflow-x-auto no-scrollbar lg:flex-wrap items-center gap-2 pb-1 lg:pb-0 shrink-0">
           <button
             onClick={() => playGame('snake')}
-            className="px-3 py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
+            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
           >
             🐍 Snake
           </button>
           <button
             onClick={() => playGame('breakout')}
-            className="px-3 py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
+            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
           >
             🧱 Breakout
           </button>
           <button
             onClick={() => playGame('dodger')}
-            className="px-3 py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
+            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
           >
             🚀 Dodger
           </button>
           <button
             onClick={openHub}
-            className="px-3.5 py-1.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
+            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
           >
             Open Arcade Hub ↗
           </button>
@@ -279,14 +282,14 @@ export default function ProductsSection() {
       </div>
 
       {/* Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-w-0">
         {filteredProducts.map((product) => {
           const Icon = product.icon;
           return (
             <div
               key={product.id}
               onClick={() => setSelectedProduct(product)}
-              className={`glass-panel glass-panel-hover rounded-3xl p-6 border-l-4 ${product.accentColor} flex flex-col justify-between cursor-pointer group`}
+              className={`min-w-0 max-w-full glass-panel glass-panel-hover rounded-3xl p-6 border-l-4 ${product.accentColor} flex flex-col justify-between cursor-pointer group`}
             >
               <div className="space-y-4">
                 {/* Card Top */}

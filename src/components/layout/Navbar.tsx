@@ -18,11 +18,11 @@ interface NavItem {
 const NAV_LINKS: NavItem[] = [
   { name: 'About', href: '/#about' },
   { name: 'Engineering', mobileName: 'Architecture', href: '/#engineering' },
-  { name: 'Products', mobileName: 'Projects', href: '/#products' },
+  { name: 'Products', mobileName: 'Products', href: '/#products' },
   { name: 'Tools', href: '/tools/', isTools: true },
-  { name: 'Games', href: '#games', isArcade: true },
+  { name: 'Games', mobileName: 'Arcade', href: '#games', isArcade: true },
   { name: 'Life in Watercolor', mobileName: 'Beyond Code', href: '/#stories' },
-  { name: 'Contact', href: '/#contact' },
+  { name: 'Contact', mobileName: 'Contact', href: '/#contact' },
 ];
 
 export default function Navbar() {
@@ -43,27 +43,27 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 w-full max-w-full transition-all duration-300 ${
         scrolled || isToolsRoute || mobileMenuOpen
-          ? 'py-2.5 md:py-3 bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300/80 shadow-glass'
-          : 'py-3 md:py-5 bg-transparent'
+          ? 'bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300/80 shadow-glass'
+          : 'bg-parchment-100/80 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-auto md:py-3.5 flex items-center justify-between gap-2">
         {/* Brand */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 sm:gap-3 transition-transform duration-200 hover:scale-[1.02] shrink-0"
+          className="group flex items-center gap-2 sm:gap-3 transition-transform duration-200 hover:scale-[1.02] shrink-0 min-w-0"
           aria-label="Vijith V S - Home"
         >
-          <div className="w-9 h-9 rounded-full bg-sage-200 border border-sage-300 flex items-center justify-center font-serif text-lg font-bold text-sage-700 shadow-sm group-hover:bg-terracotta-50 group-hover:text-terracotta-600 group-hover:border-terracotta-500 transition-colors">
+          <div className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-sage-200 border border-sage-300 flex items-center justify-center font-serif text-base md:text-lg font-bold text-sage-700 shadow-sm group-hover:bg-terracotta-50 group-hover:text-terracotta-600 group-hover:border-terracotta-500 transition-colors shrink-0">
             V
           </div>
-          <div className="flex flex-col">
-            <span className="font-mono text-xs tracking-widest uppercase font-bold text-charcoal-900">
+          <div className="flex flex-col min-w-0">
+            <span className="font-mono text-xs tracking-widest uppercase font-bold text-charcoal-900 whitespace-nowrap">
               VIJITH V S
             </span>
-            <span className="text-[10px] text-charcoal-500 font-mono tracking-tight flex items-center gap-1.5">
+            <span className="hidden md:flex text-[10px] text-charcoal-500 font-mono tracking-tight items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot" />
               Kochi, Kerala
             </span>
@@ -144,23 +144,23 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile (< 768px) Compact Actions: Tools pill + Search icon + Hamburger */}
+        {/* Mobile (< 768px) Compact Actions: Tools (34) pill + Search icon + Hamburger */}
         <div className="flex lg:hidden items-center gap-1.5 shrink-0">
           <Link
             href="/tools/"
-            className={`md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-semibold border transition-colors shadow-sm ${
+            className={`md:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-mono font-semibold border transition-colors shadow-sm whitespace-nowrap ${
               isToolsRoute
                 ? 'bg-sage-700 text-parchment-50 border-sage-700'
                 : 'bg-sage-50 text-sage-800 border-sage-300 hover:bg-sage-100'
             }`}
           >
-            <Wrench className="w-3.5 h-3.5" />
-            <span>Tools</span>
+            <Wrench className="w-3 h-3 shrink-0" />
+            <span>Tools (34)</span>
           </Link>
 
           <button
             onClick={openPalette}
-            className="md:hidden p-2 rounded-full bg-parchment-200/80 border border-parchment-300 text-charcoal-800 hover:text-terracotta-600 transition-colors"
+            className="md:hidden w-9 h-9 flex items-center justify-center rounded-full bg-parchment-200/80 border border-parchment-300 text-charcoal-800 hover:text-terracotta-600 transition-colors shrink-0"
             aria-label="Quick search tools"
             title="Search Tools"
           >
@@ -169,7 +169,7 @@ export default function Navbar() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-charcoal-800 hover:bg-parchment-200 transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-lg text-charcoal-800 hover:bg-parchment-200 transition-colors shrink-0"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -180,8 +180,8 @@ export default function Navbar() {
 
       {/* Mobile / Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden px-4 pt-3 pb-5 bg-parchment-100/95 backdrop-blur-xl border-b border-parchment-300 shadow-xl space-y-2">
-          {NAV_LINKS.map((link) =>
+        <div className="lg:hidden px-4 pt-3 pb-5 bg-parchment-100/95 backdrop-blur-xl border-b border-parchment-300 shadow-xl space-y-1.5">
+          {NAV_LINKS.filter((l) => l.name !== 'About').map((link) =>
             link.isArcade ? (
               <button
                 key={link.name}
@@ -189,11 +189,11 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   openHub();
                 }}
-                className="w-full flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-mono font-bold text-terracotta-700 bg-terracotta-50 hover:bg-terracotta-100 transition-colors"
+                className="w-full min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-mono font-bold text-terracotta-700 bg-terracotta-50 hover:bg-terracotta-100 transition-colors"
               >
                 <span className="flex items-center gap-2">
                   <Gamepad2 className="w-4 h-4 text-terracotta-600" />
-                  <span>{link.name} (Arcade)</span>
+                  <span>Arcade</span>
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-terracotta-600 text-white font-semibold">
                   3 Games
@@ -204,11 +204,11 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-mono font-bold text-sage-800 bg-sage-50 hover:bg-sage-100 border border-sage-200 transition-colors"
+                className="w-full min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-mono font-bold text-sage-800 bg-sage-50 hover:bg-sage-100 border border-sage-200 transition-colors"
               >
                 <span className="flex items-center gap-2">
                   <Wrench className="w-4 h-4 text-sage-700" />
-                  <span>{link.name} (Utility Suite)</span>
+                  <span>Tools (Utility Suite)</span>
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sage-700 text-parchment-50 font-semibold">
                   34 Tools
@@ -219,10 +219,9 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-mono font-medium text-charcoal-800 hover:bg-parchment-200 transition-colors"
+                className="min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-mono font-medium text-charcoal-800 hover:bg-parchment-200 transition-colors"
               >
                 <span>{link.mobileName ?? link.name}</span>
-                <span className="text-[10px] font-mono text-charcoal-400">{link.name}</span>
               </Link>
             )
           )}
@@ -231,7 +230,7 @@ export default function Navbar() {
               href="https://github.com/vijithvenganoor"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50"
+              className="flex-1 min-h-[44px] flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50"
             >
               <Github className="w-4 h-4" />
               <span>GitHub</span>
@@ -241,7 +240,7 @@ export default function Navbar() {
               href="https://www.linkedin.com/in/vijithvs/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center p-2.5 rounded-lg border border-parchment-300 text-charcoal-700 hover:bg-parchment-200"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-xl border border-parchment-300 text-charcoal-700 hover:bg-parchment-200"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />

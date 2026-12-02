@@ -19,6 +19,12 @@
   --font-mono: 'JetBrains Mono', monospace;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 html {
   scroll-behavior: smooth;
   background-color: var(--color-parchment);
@@ -29,7 +35,6 @@ html {
 }
 
 body {
-  overflow-x: hidden;
   background: radial-gradient(
     circle at 50% 30%,
     #FAF7F2 0%,
@@ -39,6 +44,16 @@ body {
   );
   min-height: 100vh;
   position: relative;
+}
+
+pre,
+code {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+pre {
+  overflow-x: auto;
 }
 
 /* Subtle watercolor paper grain texture simulation */

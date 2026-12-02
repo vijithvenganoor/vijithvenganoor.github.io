@@ -82,10 +82,10 @@ export default function ToolsHubClient() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto space-y-10">
+      <main className="flex-1 pt-20 md:pt-28 pb-20 px-4 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto space-y-8 md:space-y-10 min-w-0">
         {/* Hero Header */}
         <section className="space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -156,12 +156,12 @@ export default function ToolsHubClient() {
               </button>
             </div>
 
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center gap-2">
+            {/* Category Filter Pills: horizontal scroll on mobile, wrap on md+ */}
+            <div className="flex overflow-x-auto no-scrollbar md:flex-wrap items-center gap-2 pb-1 md:pb-0">
               <button
                 type="button"
                 onClick={() => setActiveCategory('all')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
+                className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
                   activeCategory === 'all'
                     ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
                     : 'bg-parchment-200/70 text-charcoal-700 hover:bg-parchment-200 border border-parchment-300/80'
@@ -176,7 +176,7 @@ export default function ToolsHubClient() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
+                    className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
                       activeCategory === cat.id
                         ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
                         : 'bg-parchment-200/70 text-charcoal-700 hover:bg-parchment-200 border border-parchment-300/80'
@@ -263,17 +263,17 @@ export default function ToolsHubClient() {
                   <Link
                     key={tool.slug}
                     href={`/tools/${tool.slug}/`}
-                    className={`group glass-panel glass-panel-hover rounded-3xl p-5 border-l-4 ${
+                    className={`min-w-0 max-w-full group glass-panel glass-panel-hover rounded-3xl p-5 border-l-4 ${
                       accentBorderMap[tool.category]
                     } flex flex-col justify-between gap-4`}
                   >
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
+                    <div className="space-y-3 min-w-0">
+                      <div className="flex items-start justify-between gap-2 min-w-0">
+                        <div className="flex items-center gap-2.5 min-w-0">
                           <div className="w-10 h-10 rounded-xl bg-parchment-200 border border-parchment-300 text-charcoal-800 group-hover:bg-charcoal-900 group-hover:text-parchment-50 flex items-center justify-center transition-colors shrink-0">
                             <ToolIcon name={tool.iconName} className="w-4 h-4" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <span className="font-mono text-[10px] uppercase tracking-wider text-charcoal-500 block">
                               {cat.shortLabel}
                             </span>

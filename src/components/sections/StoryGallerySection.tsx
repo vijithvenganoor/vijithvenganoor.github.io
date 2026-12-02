@@ -141,7 +141,10 @@ export default function StoryGallerySection() {
   const active = STORIES[currentIndex];
 
   return (
-    <section id="stories" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-20">
+    <section
+      id="stories"
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto relative z-20 overflow-hidden"
+    >
       {/* Section Header */}
       <div className="space-y-3 mb-12">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-forest-700 text-xs font-mono font-semibold tracking-wider">
@@ -157,13 +160,13 @@ export default function StoryGallerySection() {
       </div>
 
       {/* Featured Story Spotlight Carousel Card */}
-      <div className="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 shadow-watercolor border border-parchment-300 relative overflow-hidden mb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 shadow-watercolor border border-parchment-300 relative overflow-hidden mb-8 sm:mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Illustration Preview with Click-to-Zoom */}
-          <div className="lg:col-span-5 relative group flex items-center justify-center">
+          <div className="lg:col-span-5 min-w-0 max-w-full relative group flex items-center justify-center">
             <div
               onClick={() => setZoomStory(active)}
-              className="relative w-full max-w-[340px] sm:max-w-[380px] h-[460px] sm:h-[520px] rounded-2xl overflow-hidden shadow-2xl border-2 border-parchment-300 bg-parchment-200 cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]"
+              className="relative w-full max-w-[340px] sm:max-w-[380px] h-[300px] sm:h-[440px] md:h-[520px] rounded-2xl overflow-hidden shadow-2xl border-2 border-parchment-300 bg-parchment-200 cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]"
             >
               <Image
                 src={active.image}
@@ -181,7 +184,7 @@ export default function StoryGallerySection() {
           </div>
 
           {/* Story Narrative & Metadata */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 min-w-0 max-w-full space-y-5 sm:space-y-6">
             <div className="flex flex-wrap items-center gap-3">
               <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta-50 border border-terracotta-100 text-terracotta-600 font-mono text-xs font-semibold">
                 <Clock className="w-3.5 h-3.5" />
@@ -246,14 +249,14 @@ export default function StoryGallerySection() {
       </div>
 
       {/* Horizontal Thumbnail Strip */}
-      <div className="flex gap-3 overflow-x-auto pb-4 no-scrollbar">
+      <div className="w-full max-w-full flex gap-3 overflow-x-auto px-1 pt-1 pb-4 no-scrollbar">
         {STORIES.map((item, idx) => (
           <button
             key={item.id}
             onClick={() => setCurrentIndex(idx)}
             className={`flex-shrink-0 w-28 sm:w-36 rounded-2xl overflow-hidden border-2 transition-all p-1.5 text-left ${
               currentIndex === idx
-                ? 'border-terracotta-600 bg-terracotta-50 shadow-md scale-105'
+                ? 'border-terracotta-600 bg-terracotta-50 shadow-md'
                 : 'border-parchment-300 bg-parchment-100 hover:border-charcoal-400 opacity-80 hover:opacity-100'
             }`}
           >

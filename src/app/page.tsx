@@ -7,7 +7,7 @@ import ContactFooter from '@/components/sections/ContactFooter';
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col justify-between">
+    <main className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col justify-between">
       <Navbar />
       <HeroSection />
       <EngineeringSection />

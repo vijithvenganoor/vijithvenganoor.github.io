@@ -50,10 +50,10 @@ export default function ToolShell({
   const category = getCategoryMeta(tool.category);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto">
+      <main className="flex-1 pt-20 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl w-full min-w-0 mx-auto">
         {/* Top Breadcrumbs + Quick Switcher */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-parchment-300/90">
           <nav
@@ -72,13 +72,13 @@ export default function ToolShell({
           </nav>
 
           {/* Switcher + Pin + Cmd+K */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+            <div className="relative min-w-0 max-w-full">
               <select
                 aria-label="Switch tool"
                 value={tool.slug}
                 onChange={(e) => router.push(`/tools/${e.target.value}/`)}
-                className="appearance-none pl-3 pr-8 py-1.5 rounded-xl bg-parchment-50 border border-parchment-300 text-xs font-mono font-medium text-charcoal-800 focus:outline-none focus:border-terracotta-600 cursor-pointer shadow-sm"
+                className="appearance-none max-w-full pl-3 pr-8 py-1.5 rounded-xl bg-parchment-50 border border-parchment-300 text-xs font-mono font-medium text-charcoal-800 focus:outline-none focus:border-terracotta-600 cursor-pointer shadow-sm"
               >
                 {TOOL_CATEGORIES.map((cat) => (
                   <optgroup key={cat.id} label={cat.label}>
@@ -153,7 +153,7 @@ export default function ToolShell({
         </div>
 
         {/* Interactive Tool Canvas */}
-        <section>{children}</section>
+        <section className="min-w-0 max-w-full">{children}</section>
       </main>
 
       {/* Subtle Footer */}

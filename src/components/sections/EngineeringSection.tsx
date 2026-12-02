@@ -99,7 +99,10 @@ export default function EngineeringSection() {
   const [activeCluster, setActiveCluster] = useState<string>('backend');
 
   return (
-    <section id="engineering" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-20">
+    <section
+      id="engineering"
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto relative z-20 overflow-hidden"
+    >
       {/* Section Header */}
       <div className="space-y-3 mb-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-forest-700 text-xs font-mono font-semibold tracking-wider">
@@ -120,7 +123,7 @@ export default function EngineeringSection() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-sage-200/40 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 min-w-0 max-w-full space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <span className="px-3 py-1 rounded-full bg-forest-700 text-parchment-50 font-mono text-xs font-bold tracking-wider">
                 CURRENT ROLE
@@ -171,7 +174,7 @@ export default function EngineeringSection() {
           </div>
 
           {/* Telemetry Column */}
-          <div className="lg:col-span-5 flex flex-col gap-3">
+          <div className="lg:col-span-5 min-w-0 max-w-full flex flex-col gap-3">
             <div className="p-4 rounded-2xl bg-parchment-200/90 border border-parchment-300 space-y-1">
               <div className="font-mono text-[10px] tracking-wider uppercase text-charcoal-500">
                 Enterprise Domain
@@ -212,9 +215,9 @@ export default function EngineeringSection() {
       </div>
 
       {/* Interactive 3D Skill Clusters */}
-      <div className="space-y-6">
-        {/* Cluster Tabs */}
-        <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-parchment-200/80 border border-parchment-300 max-w-fit">
+      <div className="space-y-6 min-w-0 max-w-full">
+        {/* Cluster Tabs: single-row horizontal strip on mobile */}
+        <div className="w-full md:w-fit flex overflow-x-auto no-scrollbar md:flex-wrap gap-2 p-1.5 rounded-2xl bg-parchment-200/80 border border-parchment-300">
           {TECH_CLUSTERS.map((cluster) => {
             const Icon = cluster.icon;
             const isActive = activeCluster === cluster.id;
@@ -222,13 +225,13 @@ export default function EngineeringSection() {
               <button
                 key={cluster.id}
                 onClick={() => setActiveCluster(cluster.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all duration-200 ${
+                className={`shrink-0 whitespace-nowrap flex items-center gap-2 px-3.5 md:px-4 py-2 min-h-[40px] rounded-xl text-xs font-mono font-semibold transition-all duration-200 ${
                   isActive
                     ? 'bg-charcoal-900 text-parchment-50 shadow-md'
                     : 'text-charcoal-700 hover:text-charcoal-900 hover:bg-parchment-100'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span>{cluster.title.split('&')[0]}</span>
               </button>
             );
