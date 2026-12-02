@@ -86,6 +86,36 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'timestamp-converter': dynamic(() => import('./impl/TimestampConverterTool'), {
     loading: ToolLoadingSkeleton,
   }),
+  'json-to-csharp-ts': dynamic(() => import('./impl/JsonToCsharpTsTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'play-store-graphic': dynamic(() => import('./impl/PlayStoreGraphicTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'android-dp-converter': dynamic(() => import('./impl/AndroidDpConverterTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'list-to-sql': dynamic(() => import('./impl/ListToSqlTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'cron-parser': dynamic(() => import('./impl/CronParserTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'position-size-calculator': dynamic(() => import('./impl/PositionSizeCalculatorTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'stock-average-calculator': dynamic(() => import('./impl/StockAverageCalculatorTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'ocr-image-to-text': dynamic(() => import('./impl/OcrImageToTextTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'manglish-to-malayalam': dynamic(() => import('./impl/ManglishToMalayalamTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'audio-trimmer': dynamic(() => import('./impl/AudioTrimmerTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
 };
 
 export default function ToolRenderer({ slug }: { slug: string }) {

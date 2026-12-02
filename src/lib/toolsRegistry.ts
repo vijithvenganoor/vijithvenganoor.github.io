@@ -1,4 +1,4 @@
-export type ToolCategoryId = 'developer' | 'image' | 'pdf' | 'finance';
+export type ToolCategoryId = 'developer' | 'image' | 'pdf' | 'finance' | 'media';
 
 export interface ToolCategoryMeta {
   id: ToolCategoryId;
@@ -40,7 +40,17 @@ export interface ToolDefinition {
     | 'Lock'
     | 'TrendingUp'
     | 'LineChart'
-    | 'Clock';
+    | 'Clock'
+    | 'FileCode2'
+    | 'MonitorSmartphone'
+    | 'Ruler'
+    | 'Database'
+    | 'CalendarClock'
+    | 'Calculator'
+    | 'Layers'
+    | 'ScanText'
+    | 'Languages'
+    | 'AudioWaveform';
   badge?: string;
 }
 
@@ -49,13 +59,13 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     id: 'developer',
     label: 'Developer',
     shortLabel: 'Dev & Data',
-    description: 'JSON, JWT, UUID, RegEx, Diff, Crypto Hash, URL & Code Formatters',
+    description: 'JSON, C#/TS, JWT, UUID, RegEx, Diff, SQL, Cron & Formatters',
   },
   {
     id: 'image',
     label: 'Image & Design',
     shortLabel: 'Image & SVG',
-    description: 'Canvas Format Converter, Compressor, App Icons, QR, SVG & Palettes',
+    description: 'Canvas Converter, Compressor, Play Store Graphics, DP, QR & SVG',
   },
   {
     id: 'pdf',
@@ -67,7 +77,13 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     id: 'finance',
     label: 'Finance & Math',
     shortLabel: 'Finance',
-    description: 'Indian Swing Trade P&L, SIP Compounding & IST/Unix Timestamps',
+    description: 'Swing Trade P&L, Position Sizing, Stock Average, SIP & IST Epoch',
+  },
+  {
+    id: 'media',
+    label: 'Text & Media',
+    shortLabel: 'Text & Media',
+    description: 'Offline OCR Image-to-Text, Manglish-to-Malayalam & Audio Trimmer',
   },
 ];
 
@@ -377,6 +393,136 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     keywords: ['timestamp', 'epoch', 'unix', 'ist', 'utc', 'date', 'time', 'milliseconds'],
     iconName: 'Clock',
     badge: 'IST + UTC',
+  },
+
+  // 10 Expanded Daily Utilities
+  {
+    slug: 'json-to-csharp-ts',
+    title: 'JSON to C# POCO & TypeScript',
+    shortTitle: 'JSON → C# / TS',
+    description: 'Generate C# POCOs ([JsonPropertyName], nullables) & TypeScript interfaces from JSON.',
+    seoTitle: 'JSON to C# Class & TypeScript Interface Generator — Client-Side',
+    seoDescription:
+      'Paste any JSON payload to generate C# POCO classes with optional [JsonPropertyName] attributes and nullable types alongside TypeScript interfaces.',
+    category: 'developer',
+    keywords: ['json', 'csharp', 'c#', 'poco', 'typescript', 'interface', 'type', 'dotnet', 'dto'],
+    iconName: 'FileCode2',
+    badge: 'C# + TS',
+  },
+  {
+    slug: 'play-store-graphic',
+    title: 'Play Store Feature Graphic Studio',
+    shortTitle: 'Play Store Graphic',
+    description: 'Create 1024×500 Play Store Feature Graphics & framed screenshots via Canvas.',
+    seoTitle: 'Google Play Store 1024x500 Feature Graphic & Screenshot Studio',
+    seoDescription:
+      'Design 1024x500 Google Play Store Feature Graphics and device-framed app screenshots with custom gradients, headlines, and instant PNG export.',
+    category: 'image',
+    keywords: ['play store', 'feature graphic', '1024x500', 'screenshot', 'android', 'canvas', 'gradient'],
+    iconName: 'MonitorSmartphone',
+    badge: '1024×500',
+  },
+  {
+    slug: 'android-dp-converter',
+    title: 'Android DP / PX / SP & Aspect Ratio',
+    shortTitle: 'Android DP Calc',
+    description: 'Convert px, dp & sp across mdpi–xxxhdpi densities and calculate aspect ratios.',
+    seoTitle: 'Android DP, PX & SP Density Converter & Aspect Ratio Calculator',
+    seoDescription:
+      'Convert pixel, dp, and sp values across all Android screen densities (mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi) with a screen aspect-ratio calculator.',
+    category: 'image',
+    keywords: ['android', 'dp', 'px', 'sp', 'mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi', 'aspect ratio'],
+    iconName: 'Ruler',
+  },
+  {
+    slug: 'list-to-sql',
+    title: 'List to SQL IN / INSERT & JSON',
+    shortTitle: 'List → SQL / JSON',
+    description: 'Turn newline or CSV lists into SQL IN clauses, INSERT scripts, or unique JSON.',
+    seoTitle: 'CSV & Newline List to SQL IN Clause, INSERT & JSON Converter',
+    seoDescription:
+      'Convert newline or comma-separated data into formatted SQL IN (...) clauses, multi-row SQL INSERT statements, or deduplicated JSON arrays.',
+    category: 'developer',
+    keywords: ['sql', 'in clause', 'insert', 'csv', 'list', 'dedupe', 'json array', 'query'],
+    iconName: 'Database',
+  },
+  {
+    slug: 'cron-parser',
+    title: 'Cron Builder & IST Trigger Explainer',
+    shortTitle: 'Cron Parser',
+    description: 'Build & explain 5-field Cron expressions with the next 10 triggers in IST.',
+    seoTitle: 'Cron Expression Builder, Explainer & Next 10 IST Triggers',
+    seoDescription:
+      'Interactive 5-field Cron expression builder and plain-English explainer displaying the next 10 scheduled trigger timestamps in IST (Asia/Kolkata).',
+    category: 'developer',
+    keywords: ['cron', 'schedule', 'crontab', 'ist', 'trigger', 'next run', 'timer'],
+    iconName: 'CalendarClock',
+    badge: 'IST',
+  },
+  {
+    slug: 'position-size-calculator',
+    title: 'Indian Swing Position Size Calculator',
+    shortTitle: 'Position Size Calc',
+    description: 'Compute exact share qty, position value, R:R ratio & breakeven in INR (₹).',
+    seoTitle: 'Indian Swing Trading Position Size & Risk-Reward Calculator (INR)',
+    seoDescription:
+      'Calculate exact share quantity, capital allocation, risk-to-reward ratio, and breakeven points from your capital, risk %, entry, stop-loss, and target in INR.',
+    category: 'finance',
+    keywords: ['position size', 'risk', 'stop loss', 'swing', 'trading', 'inr', 'ratio', 'swingharvest'],
+    iconName: 'Calculator',
+    badge: 'INR (₹)',
+  },
+  {
+    slug: 'stock-average-calculator',
+    title: 'Stock Average Price Calculator',
+    shortTitle: 'Stock Average Calc',
+    description: 'Average multiple buy tranches to see total shares, cost & breakeven % move.',
+    seoTitle: 'Multi-Tranche Stock Average Price & Breakeven Calculator (INR)',
+    seoDescription:
+      'Calculate new average buy price, total shares, total invested INR, and percentage move needed to break even across multiple stock buy tranches.',
+    category: 'finance',
+    keywords: ['stock average', 'averaging down', 'tranche', 'breakeven', 'shares', 'inr'],
+    iconName: 'Layers',
+    badge: 'INR (₹)',
+  },
+  {
+    slug: 'ocr-image-to-text',
+    title: 'Offline OCR Image-to-Text',
+    shortTitle: 'OCR Image to Text',
+    description: 'Extract text from screenshots & photos locally in-browser via Tesseract.js.',
+    seoTitle: 'Client-Side OCR Image to Text Extractor (Tesseract.js) — Zero Upload',
+    seoDescription:
+      'Extract editable text from images and screenshots 100% locally inside your browser using Tesseract.js WASM OCR with zero server uploads.',
+    category: 'media',
+    keywords: ['ocr', 'image to text', 'tesseract', 'extract text', 'screenshot', 'scan'],
+    iconName: 'ScanText',
+    badge: 'Tesseract.js',
+  },
+  {
+    slug: 'manglish-to-malayalam',
+    title: 'Manglish to Malayalam Transliterator',
+    shortTitle: 'Manglish → മലയാളം',
+    description: 'Real-time phonetic transliteration from English Manglish to Unicode Malayalam.',
+    seoTitle: 'Manglish to Malayalam Unicode Phonetic Transliterator — Client-Side',
+    seoDescription:
+      'Type phonetically in English (Manglish) and convert in real time to Unicode Malayalam (മലയാളം) script completely offline with one-click copy.',
+    category: 'media',
+    keywords: ['manglish', 'malayalam', 'transliterate', 'unicode', 'kerala', 'typing', 'font'],
+    iconName: 'Languages',
+    badge: 'മലയാളം',
+  },
+  {
+    slug: 'audio-trimmer',
+    title: 'Web Audio Waveform Trimmer',
+    shortTitle: 'Audio Trimmer',
+    description: 'Visualize audio waveforms, select start/end seconds & export trimmed WAV.',
+    seoTitle: 'Client-Side Web Audio Waveform Trimmer & WAV Exporter',
+    seoDescription:
+      'Trim MP3, WAV, OGG, or M4A audio files locally using the native Web Audio API with live waveform display, preview playback, and WAV download.',
+    category: 'media',
+    keywords: ['audio', 'trim', 'cut', 'waveform', 'wav', 'mp3', 'sound', 'webaudio'],
+    iconName: 'AudioWaveform',
+    badge: 'Web Audio',
   },
 ];
 

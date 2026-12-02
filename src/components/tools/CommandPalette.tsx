@@ -140,7 +140,7 @@ export default function CommandPalette() {
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment-50 border border-parchment-300 hover:border-terracotta-500 hover:text-terracotta-600 transition-colors font-semibold"
             >
               <LayoutGrid className="w-3 h-3" />
-              <span>All 24 Tools</span>
+              <span>All {TOOLS_REGISTRY.length} Tools</span>
             </button>
             <button
               onClick={() => navigateTo('/')}

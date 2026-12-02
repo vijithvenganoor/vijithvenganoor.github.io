@@ -88,7 +88,7 @@ export default function HeroSection() {
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </div>
                 <p className="text-[11px] text-charcoal-500 truncate">
-                  24 offline, zero-upload browser tools • Press ⌘K
+                  34 offline, zero-upload browser tools • Press ⌘K
                 </p>
               </div>
             </div>

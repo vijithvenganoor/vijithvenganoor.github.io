@@ -32,6 +32,7 @@
     "react-dom": "^18.3.1",
     "sql-formatter": "^15.10.0",
     "tailwind-merge": "^2.5.5",
+    "tesseract.js": "^7.0.0",
     "three": "^0.165.0"
   },
   "devDependencies": {

@@ -163,7 +163,7 @@ export default function ToolShell({
         </span>
         <div className="flex items-center gap-4">
           <Link href="/tools/" className="hover:text-terracotta-600 transition-colors">
-            All 24 Tools
+            All {TOOLS_REGISTRY.length} Tools
           </Link>
           <Link href="/" className="hover:text-terracotta-600 transition-colors">
             Vijith V S Portfolio

@@ -195,7 +195,7 @@ export default function Navbar() {
                   <span>{link.name} (Utility Suite)</span>
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sage-700 text-parchment-50 font-semibold">
-                  24 Tools
+                  34 Tools
                 </span>
               </Link>
             ) : (

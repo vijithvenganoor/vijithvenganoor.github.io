@@ -78,6 +78,7 @@ export default function ToolsHubClient() {
     image: 'border-l-terracotta-600',
     pdf: 'border-l-amber-600',
     finance: 'border-l-slateTeal',
+    media: 'border-l-terracotta-500',
   };
 
   return (
@@ -91,7 +92,7 @@ export default function ToolsHubClient() {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-50 border border-sage-200 text-sage-700 text-xs font-mono font-semibold tracking-wider">
                 <Wrench className="w-3.5 h-3.5" />
-                <span>BROWSER UTILITY SUITE // 24 OFFLINE TOOLS</span>
+                <span>BROWSER UTILITY SUITE // {TOOLS_REGISTRY.length} OFFLINE TOOLS</span>
               </div>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-charcoal-900 tracking-tight leading-tight">
                 Daily{' '}

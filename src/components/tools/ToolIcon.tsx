@@ -24,6 +24,16 @@ import {
   TrendingUp,
   LineChart,
   Clock,
+  FileCode2,
+  MonitorSmartphone,
+  Ruler,
+  Database,
+  CalendarClock,
+  Calculator,
+  Layers,
+  ScanText,
+  Languages,
+  AudioWaveform,
 } from 'lucide-react';
 import type { ToolDefinition } from '@/lib/toolsRegistry';
 
@@ -52,6 +62,16 @@ const ICON_MAP: Record<ToolDefinition['iconName'], React.ElementType> = {
   TrendingUp,
   LineChart,
   Clock,
+  FileCode2,
+  MonitorSmartphone,
+  Ruler,
+  Database,
+  CalendarClock,
+  Calculator,
+  Layers,
+  ScanText,
+  Languages,
+  AudioWaveform,
 };
 
 export function ToolIcon({
