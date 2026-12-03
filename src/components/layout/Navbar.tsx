@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Github, Linkedin, Menu, X, ArrowUpRight, Gamepad2, Wrench, Search } from 'lucide-react';
+import { Github, Linkedin, Menu, X, ArrowUpRight, Gamepad2, Wrench, Search, Headphones } from 'lucide-react';
 import { useArcade } from '@/context/ArcadeContext';
 import { useCommandPalette } from '@/context/CommandPaletteContext';
 
@@ -13,6 +13,7 @@ interface NavItem {
   href: string;
   isArcade?: boolean;
   isTools?: boolean;
+  isFocus?: boolean;
 }
 
 const NAV_LINKS: NavItem[] = [
@@ -20,6 +21,7 @@ const NAV_LINKS: NavItem[] = [
   { name: 'Engineering', mobileName: 'Architecture', href: '/#engineering' },
   { name: 'Products', mobileName: 'Products', href: '/#products' },
   { name: 'Tools', href: '/tools/', isTools: true },
+  { name: 'Focus', href: '/focus/', isFocus: true },
   { name: 'Games', mobileName: 'Arcade', href: '#games', isArcade: true },
   { name: 'Life in Watercolor', mobileName: 'Beyond Code', href: '/#stories' },
   { name: 'Contact', mobileName: 'Contact', href: '/#contact' },
@@ -32,6 +34,7 @@ export default function Navbar() {
   const { openPalette } = useCommandPalette();
   const pathname = usePathname();
   const isToolsRoute = pathname?.startsWith('/tools');
+  const isFocusRoute = pathname?.startsWith('/focus');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,7 +47,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 w-full max-w-full transition-all duration-300 ${
-        scrolled || isToolsRoute || mobileMenuOpen
+        scrolled || isToolsRoute || isFocusRoute || mobileMenuOpen
           ? 'bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300/80 shadow-glass'
           : 'bg-parchment-100/80 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none'
       }`}
@@ -94,6 +97,19 @@ export default function Navbar() {
                 }`}
               >
                 <Wrench className="w-3.5 h-3.5" />
+                <span>{link.name}</span>
+              </Link>
+            ) : link.isFocus ? (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
+                  isFocusRoute
+                    ? 'bg-terracotta-600 text-parchment-50 shadow-sm'
+                    : 'text-charcoal-800 hover:text-terracotta-600 hover:bg-parchment-50'
+                }`}
+              >
+                <Headphones className="w-3.5 h-3.5" />
                 <span>{link.name}</span>
               </Link>
             ) : (
@@ -212,6 +228,21 @@ export default function Navbar() {
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sage-700 text-parchment-50 font-semibold">
                   34 Tools
+                </span>
+              </Link>
+            ) : link.isFocus ? (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-mono font-bold text-charcoal-900 bg-parchment-200/80 hover:bg-terracotta-50 border border-parchment-300 transition-colors"
+              >
+                <span className="flex items-center gap-2">
+                  <Headphones className="w-4 h-4 text-terracotta-600" />
+                  <span>Focus (Ambience Studio)</span>
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-terracotta-600 text-parchment-50 font-semibold">
+                  6 Scenes
                 </span>
               </Link>
             ) : (
