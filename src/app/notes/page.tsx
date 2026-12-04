@@ -10,14 +10,14 @@ import { BookOpen, ArrowLeft } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Engineering Notes & Build Logs | Vijith V S',
   description:
-    'Practical lessons on .NET WealthTech architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
+    'Practical lessons on .NET backend architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
   alternates: {
     canonical: 'https://vijithvenganoor.github.io/notes/',
   },
   openGraph: {
     title: 'Engineering Notes & Build Logs | Vijith V S',
     description:
-      'Practical lessons on .NET WealthTech architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
+      'Practical lessons on .NET backend architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
     url: 'https://vijithvenganoor.github.io/notes/',
     type: 'website',
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Engineering Notes & Build Logs | Vijith V S',
     description:
-      'Practical lessons on .NET WealthTech architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
+      'Practical lessons on .NET backend architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
   },
 };
 
@@ -37,7 +37,7 @@ export default function NotesIndexPage() {
     '@type': 'CollectionPage',
     name: 'Engineering Notes & Build Logs',
     description:
-      'Practical lessons on .NET WealthTech architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
+      'Practical lessons on .NET backend architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
     url: 'https://vijithvenganoor.github.io/notes/',
     author: {
       '@type': 'Person',
@@ -97,8 +97,8 @@ export default function NotesIndexPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-charcoal-600 max-w-3xl leading-relaxed">
-            Practical lessons on .NET WealthTech architecture, Android native overlays, AI
-            workflows, and zero-backend web engineering.
+            Practical lessons on .NET backend architecture, Android native overlays, AI workflows,
+            and zero-backend web engineering.
           </p>
         </header>
 
