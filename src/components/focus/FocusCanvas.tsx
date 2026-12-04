@@ -1,614 +1,607 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import type { FocusSceneId } from '@/lib/focusScenes';
+import React, { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { FOCUS_SCENES, type FocusSceneId } from '@/lib/focusScenes';
 
-interface FocusCanvasProps {
-  scene: FocusSceneId;
+const SCENE_INDEX: Record<FocusSceneId, number> = {
+  calm: 0,
+  rain: 1,
+  fireplace: 2,
+  cosmos: 3,
+  stream: 4,
+  study: 5,
+};
+
+const VERTEX_SHADER = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position, 1.0);
+  }
+`;
+
+const FRAGMENT_SHADER = `
+  precision highp float;
+
+  varying vec2 vUv;
+
+  uniform sampler2D uTexFrom;
+  uniform sampler2D uTexTo;
+  uniform int uSceneFrom;
+  uniform int uSceneTo;
+  uniform float uMix;
+  uniform float uTime;
+  uniform vec2 uMouse;
+  uniform vec2 uResolution;
+  uniform float uTexAspect;
+  uniform float uMotionScale;
+
+  float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + vec2(1.0, 0.0));
+    float c = hash21(i + vec2(0.0, 1.0));
+    float d = hash21(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  // Cover-fit UV with organic camera breathing (1.0 -> 1.03) & subtle parallax
+  vec2 getCoverUv(vec2 uv) {
+    float viewAspect = uResolution.x / max(uResolution.y, 1.0);
+    vec2 centered = uv - 0.5;
+    if (viewAspect > uTexAspect) {
+      centered.y *= (uTexAspect / viewAspect);
+    } else {
+      centered.x *= (viewAspect / uTexAspect);
+    }
+    float breath = 1.0 + 0.015 * (1.0 + sin(uTime * 0.22)) * uMotionScale;
+    centered /= breath;
+    centered -= uMouse * 0.014 * uMotionScale;
+    return clamp(centered + 0.5, 0.002, 0.998);
+  }
+
+  // Realistic Rain-on-Glass droplets + trickling trails
+  vec3 rainLayer(vec2 uv, float t, float scale) {
+    vec2 aspect = vec2(2.0, 1.0);
+    vec2 st = uv * scale * aspect;
+    st.y += t * 0.25;
+    vec2 gv = fract(st) - 0.5;
+    vec2 id = floor(st);
+    float n = hash21(id);
+    t += n * 6.2831;
+
+    float w = uv.y * 10.0;
+    float x = (n - 0.5) * 0.8;
+    x += (0.4 - abs(x)) * sin(3.0 * w) * pow(sin(w), 6.0) * 0.45;
+    float y = -sin(t + sin(t + sin(t) * 0.5)) * 0.45;
+    y -= (gv.x - x) * (gv.x - x);
+
+    vec2 dropPos = (gv - vec2(x, y)) / aspect;
+    float drop = smoothstep(0.055, 0.025, length(dropPos));
+
+    vec2 trailPos = (gv - vec2(x, t * 0.25)) / aspect;
+    trailPos.y = (fract(trailPos.y * 8.0) - 0.5) / 8.0;
+    float trail = smoothstep(0.032, 0.012, length(trailPos));
+    float fogTrail = smoothstep(-0.05, 0.05, dropPos.y);
+    fogTrail *= smoothstep(0.5, y, gv.y);
+    trail *= fogTrail;
+    fogTrail *= smoothstep(0.05, 0.04, abs(dropPos.x));
+
+    vec2 offset = drop * dropPos * 28.0 + trail * trailPos * 14.0;
+    return vec3(offset, fogTrail);
+  }
+
+  vec3 sampleScene(sampler2D tex, int sceneId, vec2 uv) {
+    float t = uTime * uMotionScale;
+
+    // 0: CALM (Willow canopy wind + lower lake water ripple)
+    if (sceneId == 0) {
+      vec2 suv = uv;
+      float canopyMask = smoothstep(0.46, 0.86, uv.y);
+      float windX = sin(uv.y * 9.0 + uv.x * 5.0 - t * 1.15) * 0.0055
+                  + sin(uv.x * 16.0 + t * 0.7) * 0.0025;
+      float windY = cos(uv.x * 11.0 + t * 0.9) * 0.0022;
+      suv += vec2(windX, windY) * canopyMask;
+
+      float waterMask = smoothstep(0.46, 0.14, uv.y);
+      float rippleX = sin(uv.y * 85.0 - t * 2.1 + sin(uv.x * 14.0 + t * 0.8)) * 0.0038;
+      float rippleY = cos(uv.y * 65.0 - t * 1.7) * 0.0014;
+      suv += vec2(rippleX, rippleY) * waterMask;
+
+      vec3 col = texture2D(tex, clamp(suv, 0.002, 0.998)).rgb;
+      float shimmer = smoothstep(0.82, 1.0, sin(uv.x * 60.0 + t * 1.6) * sin(uv.y * 90.0 - t * 2.2));
+      col += vec3(0.24, 0.19, 0.10) * shimmer * waterMask * 0.25;
+      return col;
+    }
+
+    // 1: RAIN (Monsoon glass droplet refraction + soft distant lightning)
+    if (sceneId == 1) {
+      vec3 r1 = rainLayer(uv, t * 0.72, 14.0);
+      vec3 r2 = rainLayer(uv + vec2(0.37, 0.19), t * 0.95, 22.0);
+      vec2 dropOffset = (r1.xy + r2.xy * 0.65) * 0.016;
+      vec3 col = texture2D(tex, clamp(uv - dropOffset, 0.002, 0.998)).rgb;
+
+      // Subtle atmospheric lightning flash every ~21 seconds
+      float cycle = mod(t, 21.0);
+      float flash1 = exp(-pow((cycle - 14.2) * 8.5, 2.0));
+      float flash2 = exp(-pow((cycle - 14.48) * 11.0, 2.0)) * 0.6;
+      float lightning = (flash1 + flash2) * smoothstep(0.25, 0.95, uv.y);
+      col += vec3(0.62, 0.72, 0.86) * lightning * 0.24;
+      return col;
+    }
+
+    // 2: FIREPLACE (Heat-haze distortion + flickering amber firelight pulse)
+    if (sceneId == 2) {
+      float dx = uv.x - 0.5;
+      float dy = uv.y - 0.42;
+      float hearthMask = exp(-(dx * dx * 14.0 + dy * dy * 7.5)) * smoothstep(0.18, 0.55, uv.y);
+      float hazeX = (noise(vec2(uv.x * 18.0, uv.y * 12.0 - t * 3.4)) - 0.5) * 0.014;
+      float hazeY = (noise(vec2(uv.x * 14.0 + 4.1, uv.y * 16.0 - t * 4.2)) - 0.5) * 0.018;
+      vec2 huv = uv + vec2(hazeX, hazeY) * hearthMask;
+      vec3 col = texture2D(tex, clamp(huv, 0.002, 0.998)).rgb;
+
+      float flicker = 0.95 + 0.07 * sin(t * 6.8) + 0.05 * sin(t * 14.3) + 0.03 * cos(t * 23.0);
+      float glowMask = exp(-(dx * dx * 3.5 + (uv.y - 0.36) * (uv.y - 0.36) * 4.5));
+      col *= mix(1.0, flicker, glowMask * 0.85);
+      col += vec3(0.18, 0.07, 0.01) * (flicker - 0.95) * glowMask * 1.8;
+      return col;
+    }
+
+    // 3: COSMOS (Volumetric aurora/nebula drift over deep night sky)
+    if (sceneId == 3) {
+      vec3 col = texture2D(tex, uv).rgb;
+      float skyMask = smoothstep(0.26, 0.72, uv.y);
+      float wave1 = noise(vec2(uv.x * 3.2 + t * 0.05, uv.y * 2.5 - t * 0.03));
+      float wave2 = noise(vec2(uv.x * 5.0 - t * 0.04, uv.y * 3.8 + t * 0.02));
+      float aurora = smoothstep(0.45, 0.85, wave1 * 0.6 + wave2 * 0.4) * skyMask;
+      vec3 auroraCol = mix(vec3(0.06, 0.22, 0.32), vec3(0.18, 0.34, 0.28), wave2);
+      col += auroraCol * aurora * 0.26;
+      return col;
+    }
+
+    // 4: STREAM (Directional water flow distortion + sparkling sun caustics + light shafts)
+    if (sceneId == 4) {
+      float streamMask = smoothstep(0.55, 0.12, uv.y) * smoothstep(0.05, 0.35, uv.x) * smoothstep(0.98, 0.65, uv.x);
+      vec2 flowDir = normalize(vec2(0.55, -0.83));
+      float f1 = noise(uv * 18.0 - flowDir * t * 1.45);
+      float f2 = noise(uv * 28.0 - flowDir * t * 2.1 + 3.7);
+      vec2 fuv = uv + vec2(f1 - 0.5, f2 - 0.5) * 0.013 * streamMask;
+      vec3 col = texture2D(tex, clamp(fuv, 0.002, 0.998)).rgb;
+
+      float caustic = pow(max(0.0, f1 * f2 * 2.1), 3.0) * streamMask;
+      col += vec3(0.32, 0.28, 0.16) * caustic * 0.35;
+
+      // Subtle sunbeams breaking from upper center canopy
+      float beam = pow(max(0.0, sin((uv.x - 0.55 + (1.0 - uv.y) * 0.35) * 14.0 + t * 0.25)), 6.0);
+      col += vec3(0.16, 0.14, 0.07) * beam * smoothstep(0.25, 0.95, uv.y) * 0.22;
+      return col;
+    }
+
+    // 5: STUDY (Warm Edison lamp pulse + background window rain streaks)
+    vec2 suv = uv;
+    float winMask = smoothstep(0.56, 0.44, uv.x) * smoothstep(0.38, 0.52, uv.y);
+    if (winMask > 0.01) {
+      vec3 rWin = rainLayer(uv, t * 0.8, 16.0);
+      suv -= rWin.xy * 0.009 * winMask;
+    }
+    vec3 col = texture2D(tex, clamp(suv, 0.002, 0.998)).rgb;
+
+    float ldx = uv.x - 0.72;
+    float ldy = uv.y - 0.64;
+    float lampDist = exp(-(ldx * ldx * 6.0 + ldy * ldy * 5.0));
+    float warmPulse = 1.0 + 0.05 * sin(t * 1.6) + 0.025 * sin(t * 4.3);
+    col += vec3(0.14, 0.08, 0.02) * (warmPulse - 0.96) * lampDist * 2.2;
+    return col;
+  }
+
+  void main() {
+    vec2 uv = getCoverUv(vUv);
+    vec3 colTo = sampleScene(uTexTo, uSceneTo, uv);
+    vec3 col = colTo;
+    if (uMix < 0.999) {
+      vec3 colFrom = sampleScene(uTexFrom, uSceneFrom, uv);
+      col = mix(colFrom, colTo, smoothstep(0.0, 1.0, uMix));
+    }
+    // Gentle cinematic vignette
+    float dist = length(vUv - 0.5);
+    col *= smoothstep(0.95, 0.38, dist) * 0.18 + 0.82;
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
+
+function createSoftBokehTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 64;
+  c.height = 64;
+  const ctx = c.getContext('2d')!;
+  const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+  grad.addColorStop(0, 'rgba(255, 255, 255, 1.0)');
+  grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.55)');
+  grad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
 }
 
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  alpha: number;
-  phase: number;
-  life: number;
-  maxLife: number;
-}
+export default function FocusCanvas({ scene }: { scene: FocusSceneId }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [webglFailed, setWebglFailed] = useState(false);
+  const [loadedCount, setLoadedCount] = useState(0);
 
-interface Ripple {
-  x: number;
-  y: number;
-  r: number;
-  maxR: number;
-  alpha: number;
-}
+  const activeSceneRef = useRef<FocusSceneId>(scene);
+  const transitionRef = useRef<{
+    from: FocusSceneId;
+    to: FocusSceneId;
+    startTime: number;
+  }>({
+    from: scene,
+    to: scene,
+    startTime: -10,
+  });
 
-export default function FocusCanvas({ scene }: FocusCanvasProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const sceneRef = useRef<FocusSceneId>(scene);
-
+  // Update crossfade transition when scene prop changes
   useEffect(() => {
-    sceneRef.current = scene;
+    if (activeSceneRef.current !== scene) {
+      transitionRef.current = {
+        from: activeSceneRef.current,
+        to: scene,
+        startTime: performance.now(),
+      };
+      activeSceneRef.current = scene;
+    }
   }, [scene]);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    let width = 0;
-    let height = 0;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: false,
+        alpha: false,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      setWebglFailed(true);
+      return;
+    }
+
+    const isMobile = window.innerWidth < 768;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.display = 'block';
+    container.appendChild(renderer.domElement);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      setWebglFailed(true);
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+
+    const threeScene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 10);
+    camera.position.z = 5;
+
+    // Fallback 1x1 texture until images finish loading
+    const fallbackData = new Uint8Array([24, 24, 27, 255]);
+    const placeholderTex = new THREE.DataTexture(fallbackData, 1, 1, THREE.RGBAFormat);
+    placeholderTex.needsUpdate = true;
+
+    const textures: Partial<Record<FocusSceneId, THREE.Texture>> = {};
+    const loader = new THREE.TextureLoader();
+
+    FOCUS_SCENES.forEach((meta) => {
+      loader.load(
+        meta.imageSrc,
+        (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.minFilter = THREE.LinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.wrapS = THREE.ClampToEdgeWrapping;
+          tex.wrapT = THREE.ClampToEdgeWrapping;
+          textures[meta.id] = tex;
+          setLoadedCount((c) => c + 1);
+        },
+        undefined,
+        () => {
+          setLoadedCount((c) => c + 1);
+        }
+      );
+    });
+
+    const uniforms = {
+      uTexFrom: { value: placeholderTex as THREE.Texture },
+      uTexTo: { value: placeholderTex as THREE.Texture },
+      uSceneFrom: { value: SCENE_INDEX[activeSceneRef.current] },
+      uSceneTo: { value: SCENE_INDEX[activeSceneRef.current] },
+      uMix: { value: 1.0 },
+      uTime: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0, 0) },
+      uResolution: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) },
+      uTexAspect: { value: 16 / 9 },
+      uMotionScale: {
+        value: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.15 : 1.0,
+      },
+    };
+
+    const bgGeo = new THREE.PlaneGeometry(2, 2);
+    const bgMat = new THREE.ShaderMaterial({
+      vertexShader: VERTEX_SHADER,
+      fragmentShader: FRAGMENT_SHADER,
+      uniforms,
+      depthWrite: false,
+      depthTest: false,
+    });
+    const bgMesh = new THREE.Mesh(bgGeo, bgMat);
+    bgMesh.position.z = -1;
+    threeScene.add(bgMesh);
+
+    // Soft atmospheric bokeh / embers / stars / steam particles overlay
+    const PARTICLE_COUNT = 85;
+    const positions = new Float32Array(PARTICLE_COUNT * 3);
+    const seeds = new Float32Array(PARTICLE_COUNT);
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 2.0;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 2.0;
+      positions[i * 3 + 2] = 0.5;
+      seeds[i] = Math.random();
+    }
+
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+    const bokehTex = createSoftBokehTexture();
+    const particleMat = new THREE.PointsMaterial({
+      size: 0.045,
+      map: bokehTex,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      color: new THREE.Color('#FFD89B'),
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    threeScene.add(particles);
+
+    // Shooting star line for Cosmos
+    const shootGeo = new THREE.BufferGeometry();
+    const shootPos = new Float32Array([0, 0, 1, 0, 0, 1]);
+    shootGeo.setAttribute('position', new THREE.BufferAttribute(shootPos, 3));
+    const shootMat = new THREE.LineBasicMaterial({
+      color: 0xfff6dc,
+      transparent: true,
+      opacity: 0,
+    });
+    const shootLine = new THREE.Line(shootGeo, shootMat);
+    threeScene.add(shootLine);
+
+    const targetMouse = new THREE.Vector2(0, 0);
+    const onPointerMove = (e: PointerEvent) => {
+      targetMouse.x = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+      targetMouse.y = -(e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    const onResize = () => {
+      if (!container) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      const mobileNow = window.innerWidth < 768;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileNow ? 1.35 : 1.75));
+      renderer.setSize(w, h);
+      uniforms.uResolution.value.set(w, h);
+    };
+    window.addEventListener('resize', onResize);
+
+    let paused = document.visibilityState === 'hidden';
+    const onVisibility = () => {
+      paused = document.visibilityState === 'hidden';
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     let rafId = 0;
+    const startMs = performance.now();
+    let shootState = { active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, nextAt: 4.5 };
 
-    const resize = () => {
-      const parent = canvas.parentElement;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = parent ? parent.clientWidth : window.innerWidth;
-      height = parent ? parent.clientHeight : window.innerHeight;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
+    const animate = (nowMs: number) => {
+      rafId = requestAnimationFrame(animate);
+      if (paused) return;
 
-    resize();
-    window.addEventListener('resize', resize);
+      const t = (nowMs - startMs) / 1000;
+      uniforms.uTime.value = t;
+      uniforms.uMouse.value.lerp(targetMouse, 0.04);
 
-    // Pre-seeded particles & stars
-    const leaves: Particle[] = Array.from({ length: 34 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: 0.0004 + Math.random() * 0.0008,
-      vy: 0.0005 + Math.random() * 0.0009,
-      size: 4 + Math.random() * 6,
-      alpha: 0.35 + Math.random() * 0.45,
-      phase: Math.random() * Math.PI * 2,
-      life: 0,
-      maxLife: 1,
-    }));
+      const tr = transitionRef.current;
+      const texFrom = textures[tr.from] ?? textures[tr.to] ?? placeholderTex;
+      const texTo = textures[tr.to] ?? textures[tr.from] ?? placeholderTex;
+      uniforms.uTexFrom.value = texFrom;
+      uniforms.uTexTo.value = texTo;
+      uniforms.uSceneFrom.value = SCENE_INDEX[tr.from];
+      uniforms.uSceneTo.value = SCENE_INDEX[tr.to];
 
-    const motes: Particle[] = Array.from({ length: 45 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.0003,
-      vy: -0.0002 - Math.random() * 0.0004,
-      size: 1.5 + Math.random() * 3,
-      alpha: 0.25 + Math.random() * 0.45,
-      phase: Math.random() * Math.PI * 2,
-      life: 0,
-      maxLife: 1,
-    }));
+      const elapsedMix = tr.startTime < 0 ? 1 : Math.min(1, (nowMs - tr.startTime) / 800);
+      uniforms.uMix.value = elapsedMix;
 
-    const raindrops: Particle[] = Array.from({ length: 170 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: -0.003 - Math.random() * 0.002,
-      vy: 0.014 + Math.random() * 0.015,
-      size: 10 + Math.random() * 20,
-      alpha: 0.15 + Math.random() * 0.35,
-      phase: Math.random(),
-      life: 0,
-      maxLife: 1,
-    }));
+      // Update particle behavior per active scene
+      const active = activeSceneRef.current;
+      const posAttr = particleGeo.attributes.position as THREE.BufferAttribute;
+      const arr = posAttr.array as Float32Array;
 
-    const ripples: Ripple[] = Array.from({ length: 14 }, () => ({
-      x: Math.random(),
-      y: 0.65 + Math.random() * 0.32,
-      r: Math.random() * 45,
-      maxR: 28 + Math.random() * 45,
-      alpha: Math.random() * 0.5,
-    }));
-
-    const embers: Particle[] = Array.from({ length: 75 }, () => ({
-      x: 0.35 + Math.random() * 0.3,
-      y: 0.65 + Math.random() * 0.25,
-      vx: (Math.random() - 0.5) * 0.0012,
-      vy: -0.0018 - Math.random() * 0.0028,
-      size: 1.5 + Math.random() * 3.2,
-      alpha: 0.5 + Math.random() * 0.5,
-      phase: Math.random() * Math.PI * 2,
-      life: Math.random(),
-      maxLife: 1,
-    }));
-
-    const stars: Particle[] = Array.from({ length: 150 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: 0,
-      vy: 0,
-      size: 0.7 + Math.random() * 2.1,
-      alpha: 0.3 + Math.random() * 0.7,
-      phase: Math.random() * Math.PI * 2,
-      life: 0,
-      maxLife: 1,
-    }));
-
-    let shootingStar: { x: number; y: number; vx: number; vy: number; life: number } | null = null;
-    let lastShootingStar = 0;
-
-    // 1. CALM: Swaying Willow Breeze
-    const drawCalm = (t: number) => {
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, '#FAF7F2');
-      grad.addColorStop(0.55, '#EEF2EA');
-      grad.addColorStop(1, '#DCE3D8');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Warm watercolor sun halo
-      const sunX = width * 0.74;
-      const sunY = height * 0.28;
-      const halo = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(width, height) * 0.42);
-      halo.addColorStop(0, 'rgba(255, 232, 188, 0.72)');
-      halo.addColorStop(0.45, 'rgba(200, 90, 50, 0.12)');
-      halo.addColorStop(1, 'rgba(250, 247, 242, 0)');
-      ctx.fillStyle = halo;
-      ctx.fillRect(0, 0, width, height);
-
-      // Watercolor rolling sage hills at bottom
-      ctx.fillStyle = 'rgba(184, 199, 178, 0.45)';
-      ctx.beginPath();
-      ctx.moveTo(0, height * 0.82);
-      ctx.quadraticCurveTo(width * 0.3, height * 0.74, width * 0.65, height * 0.81);
-      ctx.quadraticCurveTo(width * 0.85, height * 0.85, width, height * 0.78);
-      ctx.lineTo(width, height);
-      ctx.lineTo(0, height);
-      ctx.closePath();
-      ctx.fill();
-
-      // Swaying weeping willow strands from top
-      const strandCount = Math.max(14, Math.floor(width / 55));
-      for (let i = 0; i < strandCount; i++) {
-        const baseX = (i / (strandCount - 1)) * width * 0.95 + width * 0.025;
-        const len = height * (0.42 + ((i * 37) % 10) * 0.042);
-        const sway = Math.sin(t * 0.9 + i * 0.6) * 28 + Math.sin(t * 0.45 + i) * 14;
-
-        ctx.strokeStyle = i % 3 === 0 ? 'rgba(58, 90, 64, 0.36)' : 'rgba(74, 107, 80, 0.28)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(baseX, -10);
-        ctx.quadraticCurveTo(baseX + sway * 0.45, len * 0.5, baseX + sway, len);
-        ctx.stroke();
-
-        // Leaves along each strand
-        const leafSteps = 10;
-        for (let k = 1; k <= leafSteps; k++) {
-          const p = k / leafSteps;
-          const inv = 1 - p;
-          const lx = inv * inv * baseX + 2 * inv * p * (baseX + sway * 0.45) + p * p * (baseX + sway);
-          const ly = inv * inv * -10 + 2 * inv * p * (len * 0.5) + p * p * len;
-          const leafAngle = Math.sin(t * 1.2 + i + k * 0.4) * 0.35 + (k % 2 === 0 ? 0.5 : -0.5);
-
-          ctx.save();
-          ctx.translate(lx, ly);
-          ctx.rotate(leafAngle);
-          ctx.fillStyle = k % 2 === 0 ? 'rgba(58, 90, 64, 0.42)' : 'rgba(116, 145, 108, 0.45)';
-          ctx.beginPath();
-          ctx.ellipse(0, 6, 3.5, 10, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
+      if (active === 'calm') {
+        particleMat.color.set('#FFE6AD');
+        particleMat.size = 0.036;
+        particleMat.opacity = 0.42;
+      } else if (active === 'rain') {
+        particleMat.color.set('#CFE2F3');
+        particleMat.size = 0.02;
+        particleMat.opacity = 0.14;
+      } else if (active === 'fireplace') {
+        particleMat.color.set('#FF9C47');
+        particleMat.size = 0.034;
+        particleMat.opacity = 0.72;
+      } else if (active === 'cosmos') {
+        particleMat.color.set('#F4F6FF');
+        particleMat.size = 0.022;
+        particleMat.opacity = 0.65;
+      } else if (active === 'stream') {
+        particleMat.color.set('#E6F5D6');
+        particleMat.size = 0.032;
+        particleMat.opacity = 0.38;
+      } else {
+        // study: soft steam wisps over mug + subtle warm dust
+        particleMat.color.set('#FFEAD0');
+        particleMat.size = 0.055;
+        particleMat.opacity = 0.18;
       }
 
-      // Drifting leaves & golden motes
-      leaves.forEach((l) => {
-        l.x += l.vx + Math.sin(t + l.phase) * 0.0004;
-        l.y += l.vy;
-        if (l.y > 1.05 || l.x > 1.08) {
-          l.x = Math.random() * 0.8;
-          l.y = -0.05;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const s = seeds[i];
+        let x = arr[i * 3];
+        let y = arr[i * 3 + 1];
+
+        if (active === 'fireplace') {
+          // Rising sparks from hearth center
+          y += (0.0022 + s * 0.0038) * uniforms.uMotionScale.value;
+          x += Math.sin(t * 2.2 + s * 20.0) * 0.0018 * uniforms.uMotionScale.value;
+          if (y > 0.75 || Math.abs(x) > 0.55) {
+            x = (Math.random() - 0.5) * 0.38;
+            y = -0.55 + Math.random() * 0.18;
+          }
+        } else if (active === 'study') {
+          // Delicate steam rising from left-side coffee mug (x ~ -0.5) + warm motes
+          if (i < 30) {
+            y += (0.0014 + s * 0.0016) * uniforms.uMotionScale.value;
+            x += Math.sin(t * 1.4 + s * 15.0) * 0.0009 * uniforms.uMotionScale.value;
+            if (y > 0.25 || x < -0.72 || x > -0.28) {
+              x = -0.51 + (Math.random() - 0.5) * 0.12;
+              y = -0.18 + Math.random() * 0.08;
+            }
+          } else {
+            y += 0.0004 * uniforms.uMotionScale.value;
+            x += Math.sin(t * 0.5 + s * 10.0) * 0.0004 * uniforms.uMotionScale.value;
+            if (y > 1.0) y = -1.0;
+          }
+        } else if (active === 'cosmos') {
+          // Gentle twinkling star drift
+          x += 0.00018 * (0.4 + s) * uniforms.uMotionScale.value;
+          if (x > 1.0) x = -1.0;
+          if (y < -0.3) y = 0.2 + Math.random() * 0.8;
+        } else {
+          // Calm / Stream / Rain gentle bokeh motes
+          y += (0.0006 + s * 0.0009) * uniforms.uMotionScale.value;
+          x += Math.sin(t * 0.7 + s * 12.0) * 0.0006 * uniforms.uMotionScale.value;
+          if (y > 1.05) {
+            y = -1.05;
+            x = (Math.random() - 0.5) * 2.0;
+          }
         }
-        ctx.save();
-        ctx.translate(l.x * width, l.y * height);
-        ctx.rotate(t * 0.8 + l.phase);
-        ctx.fillStyle = `rgba(58, 90, 64, ${l.alpha})`;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, l.size * 0.45, l.size * 1.15, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
 
-      motes.forEach((m) => {
-        m.x += m.vx;
-        m.y += m.vy;
-        if (m.y < -0.05) m.y = 1.05;
-        if (m.x < 0) m.x = 1;
-        if (m.x > 1) m.x = 0;
-        const glow = 0.4 + 0.6 * Math.abs(Math.sin(t * 1.3 + m.phase));
-        ctx.fillStyle = `rgba(218, 158, 72, ${m.alpha * glow})`;
-        ctx.beginPath();
-        ctx.arc(m.x * width, m.y * height, m.size, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    };
-
-    // 2. RAIN: Monsoon Window & Ripples
-    const drawRain = (t: number) => {
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, '#1E2A33');
-      grad.addColorStop(0.55, '#2C3E4C');
-      grad.addColorStop(1, '#364B59');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Misty atmospheric bands
-      const mist = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.45, width * 0.6);
-      mist.addColorStop(0, 'rgba(220, 227, 216, 0.14)');
-      mist.addColorStop(1, 'rgba(30, 42, 51, 0)');
-      ctx.fillStyle = mist;
-      ctx.fillRect(0, 0, width, height);
-
-      // Diagonal rainfall
-      ctx.lineCap = 'round';
-      raindrops.forEach((r) => {
-        r.x += r.vx;
-        r.y += r.vy;
-        if (r.y > 1.05) {
-          r.y = -0.05;
-          r.x = Math.random() * 1.15;
-        }
-        if (r.x < -0.05) r.x = 1.05;
-
-        const px = r.x * width;
-        const py = r.y * height;
-        ctx.strokeStyle = `rgba(226, 236, 244, ${r.alpha})`;
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(px + r.vx * 900, py + r.size);
-        ctx.stroke();
-      });
-
-      // Lower water surface tint
-      ctx.fillStyle = 'rgba(20, 31, 39, 0.42)';
-      ctx.fillRect(0, height * 0.64, width, height * 0.36);
-
-      // Concentric water ripples
-      ripples.forEach((rp) => {
-        rp.r += 0.45;
-        rp.alpha -= 0.0055;
-        if (rp.r >= rp.maxR || rp.alpha <= 0) {
-          rp.x = Math.random();
-          rp.y = 0.66 + Math.random() * 0.3;
-          rp.r = 2;
-          rp.maxR = 26 + Math.random() * 44;
-          rp.alpha = 0.42 + Math.random() * 0.25;
-        }
-        ctx.strokeStyle = `rgba(216, 232, 240, ${rp.alpha})`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.ellipse(rp.x * width, rp.y * height, rp.r, rp.r * 0.34, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      });
-
-      // Subtle lightning sheen on rare beat
-      if (Math.sin(t * 0.31) > 0.996) {
-        ctx.fillStyle = 'rgba(250, 247, 242, 0.08)';
-        ctx.fillRect(0, 0, width, height);
+        arr[i * 3] = x;
+        arr[i * 3 + 1] = y;
       }
-    };
+      posAttr.needsUpdate = true;
 
-    // 3. FIREPLACE: Chimney Hearth
-    const drawFireplace = (t: number) => {
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, '#120D0B');
-      grad.addColorStop(0.65, '#1D1411');
-      grad.addColorStop(1, '#261812');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      const cx = width * 0.5;
-      const baseH = height * 0.78;
-      const flicker = Math.sin(t * 7.5) * 14 + Math.cos(t * 13) * 8;
-
-      // Ambient hearth glow
-      const glow = ctx.createRadialGradient(cx, baseH - 60, 20, cx, baseH - 60, Math.max(width, height) * 0.55);
-      glow.addColorStop(0, 'rgba(235, 118, 52, 0.45)');
-      glow.addColorStop(0.4, 'rgba(200, 90, 50, 0.16)');
-      glow.addColorStop(1, 'rgba(18, 13, 11, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
-
-      // Subtle brick chimney arch silhouette
-      ctx.strokeStyle = 'rgba(232, 223, 209, 0.08)';
-      ctx.lineWidth = 2;
-      const archW = Math.min(440, width * 0.72);
-      const archH = Math.min(340, height * 0.56);
-      ctx.beginPath();
-      ctx.roundRect(cx - archW / 2, baseH - archH + 20, archW, archH, [archW * 0.35, archW * 0.35, 12, 12]);
-      ctx.stroke();
-
-      // Glowing charred logs
-      ctx.fillStyle = '#2C1B14';
-      ctx.beginPath();
-      ctx.roundRect(cx - 110, baseH - 28, 220, 30, 14);
-      ctx.fill();
-      ctx.save();
-      ctx.translate(cx, baseH - 22);
-      ctx.rotate(-0.14);
-      ctx.fillStyle = '#382219';
-      ctx.beginPath();
-      ctx.roundRect(-95, -14, 190, 26, 12);
-      ctx.fill();
-      ctx.restore();
-
-      // Layered flames (outer terracotta, mid amber, inner gold)
-      const drawFlameLayer = (w: number, h: number, color: string, speed: number, offset: number) => {
-        ctx.fillStyle = color;
-        for (let i = -2; i <= 2; i++) {
-          const fx = cx + i * (w * 0.22) + Math.sin(t * speed + i + offset) * 10;
-          const fh = h * (0.78 + 0.22 * Math.sin(t * (speed + 1.5) + i * 2)) + flicker * 0.5;
-          ctx.beginPath();
-          ctx.moveTo(fx - w * 0.28, baseH - 18);
-          ctx.quadraticCurveTo(fx - w * 0.25, baseH - fh * 0.55, fx + Math.sin(t * 5 + i) * 10, baseH - fh);
-          ctx.quadraticCurveTo(fx + w * 0.25, baseH - fh * 0.55, fx + w * 0.28, baseH - 18);
-          ctx.closePath();
-          ctx.fill();
+      // Shooting star animation in Cosmos
+      if (active === 'cosmos') {
+        if (!shootState.active && t > shootState.nextAt) {
+          shootState = {
+            active: true,
+            x: -0.6 + Math.random() * 1.0,
+            y: 0.35 + Math.random() * 0.5,
+            vx: 0.028,
+            vy: -0.015,
+            life: 1.0,
+            nextAt: t + 7 + Math.random() * 6,
+          };
         }
-      };
-
-      drawFlameLayer(180, 210, 'rgba(200, 90, 50, 0.72)', 4.2, 0);
-      drawFlameLayer(135, 165, 'rgba(235, 138, 52, 0.78)', 5.6, 1.5);
-      drawFlameLayer(90, 110, 'rgba(255, 214, 120, 0.85)', 7.0, 3.1);
-
-      // Rising glowing embers
-      embers.forEach((e) => {
-        e.x += e.vx + Math.sin(t * 2.5 + e.phase) * 0.0005;
-        e.y += e.vy;
-        e.life += 0.008;
-        if (e.y < 0.12 || e.life > 1) {
-          e.x = 0.4 + Math.random() * 0.2;
-          e.y = 0.74 + Math.random() * 0.06;
-          e.life = 0;
+        if (shootState.active) {
+          const sAttr = shootGeo.attributes.position as THREE.BufferAttribute;
+          const sa = sAttr.array as Float32Array;
+          sa[0] = shootState.x;
+          sa[1] = shootState.y;
+          sa[3] = shootState.x - shootState.vx * 3.2;
+          sa[4] = shootState.y - shootState.vy * 3.2;
+          sAttr.needsUpdate = true;
+          shootMat.opacity = shootState.life * 0.9;
+          shootState.x += shootState.vx;
+          shootState.y += shootState.vy;
+          shootState.life -= 0.032;
+          if (shootState.life <= 0) {
+            shootState.active = false;
+            shootMat.opacity = 0;
+          }
         }
-        const fade = (1 - e.life) * e.alpha;
-        ctx.fillStyle = `rgba(255, 178, 92, ${fade})`;
-        ctx.beginPath();
-        ctx.arc(e.x * width, e.y * height, e.size, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    };
-
-    // 4. COSMOS: Midnight Starlight
-    const drawCosmos = (t: number) => {
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, '#090D1A');
-      grad.addColorStop(0.55, '#11182F');
-      grad.addColorStop(1, '#19223E');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Subtle nebula wash
-      const neb = ctx.createRadialGradient(width * 0.35, height * 0.35, 20, width * 0.35, height * 0.35, width * 0.55);
-      neb.addColorStop(0, 'rgba(74, 107, 130, 0.16)');
-      neb.addColorStop(0.6, 'rgba(200, 90, 50, 0.06)');
-      neb.addColorStop(1, 'rgba(9, 13, 26, 0)');
-      ctx.fillStyle = neb;
-      ctx.fillRect(0, 0, width, height);
-
-      // Constellation lines connecting subset of stars
-      ctx.strokeStyle = 'rgba(232, 223, 209, 0.12)';
-      ctx.lineWidth = 0.8;
-      for (let i = 0; i < 18; i++) {
-        const a = stars[i];
-        const b = stars[(i + 1) % 18];
-        const dist = Math.hypot((a.x - b.x) * width, (a.y - b.y) * height);
-        if (dist < 240) {
-          ctx.beginPath();
-          ctx.moveTo(a.x * width, a.y * height);
-          ctx.lineTo(b.x * width, b.y * height);
-          ctx.stroke();
-        }
+      } else {
+        shootMat.opacity = 0;
       }
 
-      // Twinkling stars
-      stars.forEach((s) => {
-        const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.1 + s.phase));
-        ctx.fillStyle = `rgba(250, 247, 242, ${s.alpha * twinkle})`;
-        ctx.beginPath();
-        ctx.arc(s.x * width, s.y * height, s.size, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Occasional shooting star
-      if (!shootingStar && t - lastShootingStar > 5.5) {
-        lastShootingStar = t;
-        shootingStar = {
-          x: width * (0.2 + Math.random() * 0.6),
-          y: height * (0.08 + Math.random() * 0.25),
-          vx: 11,
-          vy: 5.5,
-          life: 1,
-        };
-      }
-      if (shootingStar) {
-        ctx.strokeStyle = `rgba(255, 244, 214, ${shootingStar.life})`;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(shootingStar.x, shootingStar.y);
-        ctx.lineTo(shootingStar.x - shootingStar.vx * 7, shootingStar.y - shootingStar.vy * 7);
-        ctx.stroke();
-        shootingStar.x += shootingStar.vx;
-        shootingStar.y += shootingStar.vy;
-        shootingStar.life -= 0.025;
-        if (shootingStar.life <= 0) shootingStar = null;
-      }
+      renderer.render(threeScene, camera);
     };
 
-    // 5. STREAM: Forest Brook
-    const drawStream = (t: number) => {
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, '#E8EFE5');
-      grad.addColorStop(0.5, '#CFE0D5');
-      grad.addColorStop(1, '#9EBCAF');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-
-      // Smooth submerged river stones
-      for (let i = 0; i < 12; i++) {
-        const sx = ((i * 173) % 100) / 100 * width;
-        const sy = ((i * 97) % 100) / 100 * height;
-        const rx = 28 + (i % 4) * 14;
-        const ry = 18 + (i % 3) * 9;
-        ctx.fillStyle = 'rgba(44, 62, 76, 0.12)';
-        ctx.beginPath();
-        ctx.ellipse(sx, sy, rx, ry, (i % 5) * 0.3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Flowing water current ribbons & sunlit caustics
-      for (let row = 0; row < 16; row++) {
-        const baseY = (row / 15) * height;
-        ctx.strokeStyle = row % 2 === 0 ? 'rgba(250, 247, 242, 0.42)' : 'rgba(58, 90, 64, 0.16)';
-        ctx.lineWidth = row % 3 === 0 ? 2.4 : 1.4;
-        ctx.beginPath();
-        for (let x = 0; x <= width; x += 24) {
-          const wave =
-            Math.sin(x * 0.012 - t * 1.7 + row) * 14 +
-            Math.cos(x * 0.025 - t * 1.1 + row * 0.7) * 7;
-          if (x === 0) ctx.moveTo(x, baseY + wave);
-          else ctx.lineTo(x, baseY + wave);
-        }
-        ctx.stroke();
-      }
-
-      // Drifting sage/terracotta leaves floating downstream
-      leaves.slice(0, 18).forEach((l, idx) => {
-        l.x += 0.0012 + (idx % 3) * 0.0003;
-        l.y += Math.sin(t + l.phase) * 0.0004;
-        if (l.x > 1.08) {
-          l.x = -0.05;
-          l.y = Math.random();
-        }
-        ctx.save();
-        ctx.translate(l.x * width, l.y * height);
-        ctx.rotate(Math.sin(t * 0.8 + l.phase) * 0.4);
-        ctx.fillStyle = idx % 3 === 0 ? 'rgba(200, 90, 50, 0.58)' : 'rgba(58, 90, 64, 0.55)';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, l.size * 0.55, l.size * 1.2, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-    };
-
-    // 6. STUDY: Late-Night Desk + Rain Outside Window
-    const drawStudy = (t: number) => {
-      ctx.fillStyle = '#141210';
-      ctx.fillRect(0, 0, width, height);
-
-      // Night window pane on left-center
-      const winW = Math.min(460, width * 0.56);
-      const winH = Math.min(380, height * 0.54);
-      const winX = width * 0.14;
-      const winY = height * 0.14;
-
-      const winGrad = ctx.createLinearGradient(winX, winY, winX, winY + winH);
-      winGrad.addColorStop(0, '#16202B');
-      winGrad.addColorStop(1, '#263645');
-      ctx.fillStyle = winGrad;
-      ctx.fillRect(winX, winY, winW, winH);
-
-      // Rain inside window clip
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(winX, winY, winW, winH);
-      ctx.clip();
-      raindrops.slice(0, 75).forEach((r) => {
-        r.x += r.vx;
-        r.y += r.vy;
-        if (r.y > 1.05) {
-          r.y = -0.05;
-          r.x = Math.random();
-        }
-        if (r.x < -0.05) r.x = 1.05;
-        const px = winX + r.x * winW;
-        const py = winY + r.y * winH;
-        ctx.strokeStyle = `rgba(210, 228, 242, ${r.alpha * 0.8})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(px - 3, py + r.size * 0.8);
-        ctx.stroke();
-      });
-      ctx.restore();
-
-      // Window mullions
-      ctx.strokeStyle = '#2A2420';
-      ctx.lineWidth = 8;
-      ctx.strokeRect(winX, winY, winW, winH);
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(winX + winW / 2, winY);
-      ctx.lineTo(winX + winW / 2, winY + winH);
-      ctx.moveTo(winX, winY + winH / 2);
-      ctx.lineTo(winX + winW, winY + winH / 2);
-      ctx.stroke();
-
-      // Warm desk lamp cone on right
-      const lampX = width * 0.74;
-      const lampY = height * 0.34;
-      const lampGlow = ctx.createRadialGradient(lampX, lampY + 70, 15, lampX, lampY + 120, Math.max(width, height) * 0.45);
-      lampGlow.addColorStop(0, 'rgba(255, 206, 130, 0.46)');
-      lampGlow.addColorStop(0.45, 'rgba(200, 90, 50, 0.16)');
-      lampGlow.addColorStop(1, 'rgba(20, 18, 16, 0)');
-      ctx.fillStyle = lampGlow;
-      ctx.fillRect(0, 0, width, height);
-
-      // Desk surface
-      ctx.fillStyle = '#241B15';
-      ctx.fillRect(0, height * 0.76, width, height * 0.24);
-
-      // Lamp shade silhouette
-      ctx.fillStyle = '#C85A32';
-      ctx.beginPath();
-      ctx.moveTo(lampX - 28, lampY - 24);
-      ctx.lineTo(lampX + 28, lampY - 24);
-      ctx.lineTo(lampX + 46, lampY + 12);
-      ctx.lineTo(lampX - 46, lampY + 12);
-      ctx.closePath();
-      ctx.fill();
-
-      // Rising warm dust / coffee steam motes near lamp
-      motes.forEach((m) => {
-        m.x += m.vx;
-        m.y += m.vy;
-        if (m.y < 0.25) m.y = 0.76;
-        if (m.x < 0.45) m.x = 0.92;
-        if (m.x > 0.95) m.x = 0.5;
-        const glow = 0.4 + 0.6 * Math.sin(t * 1.4 + m.phase);
-        ctx.fillStyle = `rgba(255, 218, 160, ${m.alpha * 0.7 * Math.abs(glow)})`;
-        ctx.beginPath();
-        ctx.arc(m.x * width, m.y * height, m.size, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    };
-
-    const startTime = performance.now();
-    const render = (now: number) => {
-      const t = (now - startTime) / 1000;
-      const active = sceneRef.current;
-
-      if (active === 'calm') drawCalm(t);
-      else if (active === 'rain') drawRain(t);
-      else if (active === 'fireplace') drawFireplace(t);
-      else if (active === 'cosmos') drawCosmos(t);
-      else if (active === 'stream') drawStream(t);
-      else drawStudy(t);
-
-      rafId = requestAnimationFrame(render);
-    };
-
-    rafId = requestAnimationFrame(render);
+    rafId = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVisibility);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+
+      bgGeo.dispose();
+      bgMat.dispose();
+      particleGeo.dispose();
+      particleMat.dispose();
+      shootGeo.dispose();
+      shootMat.dispose();
+      bokehTex.dispose();
+      placeholderTex.dispose();
+      Object.values(textures).forEach((tx) => tx?.dispose());
+      renderer.dispose();
+      if (renderer.domElement.parentElement === container) {
+        container.removeChild(renderer.domElement);
+      }
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="w-full h-full block" aria-hidden="true" />;
+  const activeMeta = FOCUS_SCENES.find((s) => s.id === scene) ?? FOCUS_SCENES[0];
+
+  if (webglFailed) {
+    return (
+      <div className="relative w-full h-full overflow-hidden bg-zinc-950">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={activeMeta.imageSrc}
+          alt={activeMeta.subtitle}
+          className="w-full h-full object-cover transition-opacity duration-700"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div ref={containerRef} className="relative w-full h-full overflow-hidden bg-zinc-950">
+      {loadedCount === 0 && (
+        <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/80 z-10 pointer-events-none">
+          <div className="px-4 py-2 rounded-full bg-zinc-900/90 border border-white/15 text-xs font-mono text-white/80">
+            Loading atmospheric scene...
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }

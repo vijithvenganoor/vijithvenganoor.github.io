@@ -23,7 +23,7 @@ const NAV_LINKS: NavItem[] = [
   { name: 'Tools', href: '/tools/', isTools: true },
   { name: 'Focus', href: '/focus/', isFocus: true },
   { name: 'Games', mobileName: 'Arcade', href: '#games', isArcade: true },
-  { name: 'Life in Watercolor', mobileName: 'Beyond Code', href: '/#stories' },
+  { name: 'Watercolor', mobileName: 'Beyond Code', href: '/#stories' },
   { name: 'Contact', mobileName: 'Contact', href: '/#contact' },
 ];
 
@@ -80,7 +80,7 @@ export default function Navbar() {
               <button
                 key={link.name}
                 onClick={openHub}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold text-charcoal-800 hover:text-white rounded-full bg-terracotta-50 hover:bg-terracotta-600 border border-terracotta-200/60 hover:border-terracotta-600 shadow-sm transition-all duration-200"
+                className="whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold text-charcoal-800 hover:text-white rounded-full bg-terracotta-50 hover:bg-terracotta-600 border border-terracotta-200/60 hover:border-terracotta-600 shadow-sm transition-all duration-200"
               >
                 <Gamepad2 className="w-3.5 h-3.5 text-terracotta-600" />
                 <span>{link.name}</span>
@@ -90,7 +90,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
+                className={`whitespace-nowrap flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
                   isToolsRoute
                     ? 'bg-sage-700 text-parchment-50 shadow-sm'
                     : 'text-charcoal-800 hover:text-sage-700 hover:bg-parchment-50'
@@ -103,7 +103,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
+                className={`whitespace-nowrap flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
                   isFocusRoute
                     ? 'bg-terracotta-600 text-parchment-50 shadow-sm'
                     : 'text-charcoal-800 hover:text-terracotta-600 hover:bg-parchment-50'
@@ -116,7 +116,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className="px-3.5 py-1.5 text-xs font-mono font-medium text-charcoal-700 hover:text-charcoal-900 rounded-full hover:bg-parchment-50 transition-all duration-200"
+                className="whitespace-nowrap px-3.5 py-1.5 text-xs font-mono font-medium text-charcoal-700 hover:text-charcoal-900 rounded-full hover:bg-parchment-50 transition-all duration-200"
               >
                 {link.name}
               </Link>

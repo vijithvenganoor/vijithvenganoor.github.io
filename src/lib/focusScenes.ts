@@ -11,6 +11,7 @@ export interface FocusSceneMeta {
   name: string;
   subtitle: string;
   audioLabel: string;
+  imageSrc: string;
   isDark: boolean;
   swatch: string;
 }
@@ -21,6 +22,7 @@ export const FOCUS_SCENES: FocusSceneMeta[] = [
     name: 'Calm',
     subtitle: 'Swaying Willow Breeze',
     audioLabel: 'Pentatonic Ambient Pad',
+    imageSrc: '/focus/calm-willow.webp',
     isDark: false,
     swatch: 'from-[#FAF7F2] to-[#DCE3D8]',
   },
@@ -29,6 +31,7 @@ export const FOCUS_SCENES: FocusSceneMeta[] = [
     name: 'Rain',
     subtitle: 'Monsoon Window & Ripples',
     audioLabel: 'Filtered Monsoon & Thunder',
+    imageSrc: '/focus/monsoon-rain.webp',
     isDark: true,
     swatch: 'from-[#2C3E4C] to-[#4A6070]',
   },
@@ -37,6 +40,7 @@ export const FOCUS_SCENES: FocusSceneMeta[] = [
     name: 'Fireplace',
     subtitle: 'Chimney Hearth',
     audioLabel: 'Hearth Rumble & Crackles',
+    imageSrc: '/focus/chimney-fireplace.webp',
     isDark: true,
     swatch: 'from-[#231410] to-[#C85A32]',
   },
@@ -45,6 +49,7 @@ export const FOCUS_SCENES: FocusSceneMeta[] = [
     name: 'Cosmos',
     subtitle: 'Midnight Starlight',
     audioLabel: 'Ethereal Harmonic Drone',
+    imageSrc: '/focus/cosmos-night.webp',
     isDark: true,
     swatch: 'from-[#0E1324] to-[#27335C]',
   },
@@ -53,6 +58,7 @@ export const FOCUS_SCENES: FocusSceneMeta[] = [
     name: 'Stream',
     subtitle: 'Forest Brook',
     audioLabel: 'Flowing Water Acoustics',
+    imageSrc: '/focus/forest-stream.webp',
     isDark: false,
     swatch: 'from-[#E7EFE4] to-[#7AA095]',
   },
@@ -61,6 +67,7 @@ export const FOCUS_SCENES: FocusSceneMeta[] = [
     name: 'Study',
     subtitle: 'Late-Night Desk',
     audioLabel: 'Warm Rhodes & Night Rain',
+    imageSrc: '/focus/study-desk.webp',
     isDark: true,
     swatch: 'from-[#1B1917] to-[#A96838]',
   },
