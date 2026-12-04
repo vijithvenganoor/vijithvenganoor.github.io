@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Github,
   Linkedin,
@@ -13,15 +13,44 @@ import {
   Send,
   Sparkles,
   Coffee,
+  AlertTriangle,
+  ExternalLink,
+  RotateCcw,
 } from 'lucide-react';
+
+const WEB3FORMS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY || 'df698606-ddd1-4667-8b28-505c29637781';
+
+const TOPIC_OPTIONS = [
+  'Collaboration / Indie Build',
+  'Freelance / Consulting',
+  'Product Feedback',
+  'Say Hello',
+] as const;
+
+type TopicOption = (typeof TOPIC_OPTIONS)[number];
+type TerminalStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function ContactFooter() {
   const [copied, setCopied] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [message, setMessage] = useState('');
+  const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
+  const [topic, setTopic] = useState<TopicOption>('Collaboration / Indie Build');
+  const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
+
+  const [status, setStatus] = useState<TerminalStatus>('idle');
+  const [transmitStep, setTransmitStep] = useState<1 | 2>(1);
+  const [errorDetail, setErrorDetail] = useState('');
+  const stepTimerRef = useRef<number | null>(null);
 
   const email = 'vijithvs92@gmail.com';
+
+  useEffect(() => {
+    return () => {
+      if (stepTimerRef.current) clearTimeout(stepTimerRef.current);
+    };
+  }, []);
 
   const copyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -33,16 +62,99 @@ export default function ContactFooter() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleMessageSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!message.trim()) return;
-    setFormSubmitted(true);
-    setTimeout(() => {
-      window.location.href = `mailto:${email}?subject=Collaboration%20Inquiry%20via%20Portfolio&body=${encodeURIComponent(
-        message + (senderEmail ? `\n\nFrom: ${senderEmail}` : '')
-      )}`;
-    }, 600);
+  const buildMailtoHref = () => {
+    const cleanName = name.trim() || 'Visitor';
+    const cleanTopic = topic;
+    const subject = `[vijithvenganoor.github.io] ${cleanTopic} — from ${cleanName}`;
+    const bodyLines = [
+      message.trim(),
+      '',
+      '---',
+      `From: ${cleanName}`,
+      senderEmail.trim() ? `Reply-To: ${senderEmail.trim()}` : '',
+      `Topic: ${cleanTopic}`,
+    ].filter(Boolean);
+    return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      bodyLines.join('\n')
+    )}`;
   };
+
+  const handleResetTerminal = () => {
+    setStatus('idle');
+    setErrorDetail('');
+    setTransmitStep(1);
+  };
+
+  const handleMessageSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    // Abort silently if honeypot checkbox was triggered by a spam bot
+    if (botcheck) {
+      return;
+    }
+
+    const trimmedName = name.trim();
+    const trimmedEmail = senderEmail.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || trimmedMessage.length < 10) {
+      setErrorDetail('Please provide your name, a valid email, and at least 10 characters.');
+      setStatus('error');
+      return;
+    }
+
+    setErrorDetail('');
+    setTransmitStep(1);
+    setStatus('submitting');
+
+    if (stepTimerRef.current) clearTimeout(stepTimerRef.current);
+    stepTimerRef.current = window.setTimeout(() => {
+      setTransmitStep(2);
+    }, 280);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `[vijithvenganoor.github.io] ${topic} — from ${trimmedName}`,
+          from_name: 'Vijith Portfolio Terminal',
+          name: trimmedName,
+          email: trimmedEmail,
+          topic,
+          message: trimmedMessage,
+          botcheck: false,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (!response.ok || !data?.success) {
+        throw new Error(data?.message || `HTTP ${response.status}`);
+      }
+
+      if (stepTimerRef.current) clearTimeout(stepTimerRef.current);
+      setName('');
+      setSenderEmail('');
+      setTopic('Collaboration / Indie Build');
+      setMessage('');
+      setStatus('success');
+    } catch (err) {
+      if (stepTimerRef.current) clearTimeout(stepTimerRef.current);
+      const reason = err instanceof Error ? err.message : 'Unable to reach api.web3forms.com';
+      setErrorDetail(reason);
+      setStatus('error');
+    }
+  };
+
+  const isSubmitting = status === 'submitting';
 
   return (
     <footer
@@ -61,11 +173,15 @@ export default function ContactFooter() {
 
             <h3 className="text-3xl sm:text-4xl font-extrabold text-charcoal-900 tracking-tight leading-tight">
               Let&apos;s build something <br />
-              <span className="font-serif italic text-forest-700 font-normal">remarkable together.</span>
+              <span className="font-serif italic text-forest-700 font-normal">
+                remarkable together.
+              </span>
             </h3>
 
             <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed">
-              Whether you want to discuss enterprise wealth management rebalancing architectures in .NET, jam on indie AI/mobile apps, or grab a pour-over coffee in Kochi—my inbox is always open.
+              Whether you want to discuss enterprise wealth management rebalancing architectures in
+              .NET, jam on indie AI/mobile apps, or grab a pour-over coffee in Kochi—my inbox is
+              always open.
             </p>
 
             <div className="space-y-3 pt-2">
@@ -88,77 +204,211 @@ export default function ContactFooter() {
                 </span>
               </div>
               <button
+                type="button"
                 onClick={copyEmail}
-                className="min-h-[44px] sm:min-h-0 flex items-center justify-center gap-1.5 px-4 py-2 sm:px-3 sm:py-1.5 rounded-xl sm:rounded-lg bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 text-[11px] font-mono transition-colors shrink-0 shadow-sm w-full sm:w-auto"
+                className="min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2 sm:px-3.5 rounded-xl bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 text-xs font-mono transition-colors shrink-0 shadow-sm w-full sm:w-auto"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Copied!' : 'Copy'}</span>
+                {copied ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+                <span>{copied ? 'Copied!' : 'Copy Email'}</span>
               </button>
             </div>
           </div>
 
           {/* Right Column: Interactive Drop-a-Message Terminal Card */}
           <div className="lg:col-span-7 min-w-0 max-w-full">
-            <div className="rounded-2xl bg-charcoal-900 text-parchment-100 p-5 sm:p-7 shadow-2xl border border-charcoal-800 space-y-4 overflow-hidden">
-              <div className="flex items-center justify-between border-b border-charcoal-800 pb-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-parchment-300">
-                  <Terminal className="w-4 h-4 text-emerald-400" />
-                  <span>terminal // indie-connect.sh</span>
+            <div className="w-full max-w-full overflow-hidden rounded-2xl bg-charcoal-900 text-parchment-100 p-5 sm:p-7 shadow-2xl border border-charcoal-800 space-y-4">
+              <div className="flex items-center justify-between border-b border-charcoal-800 pb-3 gap-2">
+                <div className="flex items-center gap-2 font-mono text-xs text-parchment-300 min-w-0">
+                  <Terminal className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span className="truncate">terminal // indie-connect.sh</span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 </div>
               </div>
 
-              {formSubmitted ? (
-                <div className="py-10 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
-                    <Check className="w-6 h-6" />
-                  </div>
-                  <div className="font-mono text-sm font-bold text-parchment-50">
-                    Preparing your message...
-                  </div>
-                  <p className="font-mono text-xs text-parchment-400 max-w-sm mx-auto">
-                    Opening your default mail client with your inquiry addressed to Vijith.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleMessageSubmit} className="space-y-4 font-mono text-xs">
-                  <div>
-                    <label className="block text-parchment-400 mb-1.5 text-[11px]">
-                      // Your Email or Handle
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. alex@company.com or @twitter"
-                      value={senderEmail}
-                      onChange={(e) => setSenderEmail(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700 text-parchment-100 placeholder:text-charcoal-500 focus:outline-none focus:border-terracotta-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-parchment-400 mb-1.5 text-[11px]">
-                      // Message or Project Concept
-                    </label>
-                    <textarea
-                      rows={4}
-                      placeholder="Hi Vijith, wanted to connect regarding WealthTech rebalancing engines / an indie build..."
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      required
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700 text-parchment-100 placeholder:text-charcoal-500 focus:outline-none focus:border-terracotta-500 resize-none"
-                    />
+              {status === 'success' ? (
+                <div className="py-6 sm:py-8 space-y-5 font-mono">
+                  <div className="rounded-2xl bg-sage-800/45 border border-sage-600/70 p-4 sm:p-5 space-y-2.5 text-left">
+                    <div className="flex items-center gap-2 text-emerald-300 font-bold text-sm sm:text-base break-words">
+                      <Check className="w-4 h-4 shrink-0" />
+                      <span>[200 OK] Payload delivered to Vijith&apos;s inbox.</span>
+                    </div>
+                    <p className="text-xs text-parchment-300 leading-relaxed break-words">
+                      &gt; Dispatch verified via api.web3forms.com. Expect a reply soon.
+                    </p>
                   </div>
 
                   <button
-                    type="submit"
-                    className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-parchment-50 font-bold tracking-wider transition-colors shadow-lg"
+                    type="button"
+                    onClick={handleResetTerminal}
+                    className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-600 text-parchment-50 text-base sm:text-sm font-bold transition-colors shadow-sm"
                   >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>TRANSMIT DISPATCH →</span>
+                    <RotateCcw className="w-4 h-4 shrink-0" />
+                    <span>Reset Terminal / Send Another →</span>
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleMessageSubmit} className="space-y-4 font-mono">
+                  {/* Hidden spam honeypot field */}
+                  <input
+                    type="checkbox"
+                    name="botcheck"
+                    checked={botcheck}
+                    onChange={(e) => setBotcheck(e.target.checked)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                    style={{ display: 'none' }}
+                  />
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="min-w-0">
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-parchment-400 mb-1.5 text-xs"
+                      >
+                        // Name *
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        required
+                        autoComplete="name"
+                        disabled={isSubmitting}
+                        placeholder="Alex Rivera"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700 text-base sm:text-sm text-parchment-100 placeholder:text-charcoal-500 focus:outline-none focus:border-terracotta-500 disabled:opacity-60"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-parchment-400 mb-1.5 text-xs"
+                      >
+                        // Email *
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        disabled={isSubmitting}
+                        placeholder="alex@company.com"
+                        value={senderEmail}
+                        onChange={(e) => setSenderEmail(e.target.value)}
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700 text-base sm:text-sm text-parchment-100 placeholder:text-charcoal-500 focus:outline-none focus:border-terracotta-500 disabled:opacity-60"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Topic Selector Pills */}
+                  <div className="min-w-0">
+                    <span className="block text-parchment-400 mb-2 text-xs">// Topic</span>
+                    <div
+                      role="radiogroup"
+                      aria-label="Inquiry topic"
+                      className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+                    >
+                      {TOPIC_OPTIONS.map((option) => {
+                        const selected = topic === option;
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            role="radio"
+                            aria-checked={selected}
+                            disabled={isSubmitting}
+                            onClick={() => setTopic(option)}
+                            className={`min-h-[44px] px-3 py-2 rounded-xl border text-left text-base sm:text-sm transition-colors break-words disabled:opacity-60 ${
+                              selected
+                                ? 'bg-terracotta-600/25 border-terracotta-500 text-parchment-50 font-semibold'
+                                : 'bg-charcoal-800/80 border-charcoal-700 text-parchment-300 hover:border-charcoal-500'
+                            }`}
+                          >
+                            {option}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-parchment-400 mb-1.5 text-xs"
+                    >
+                      // Message (min 10 chars) *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      rows={4}
+                      required
+                      minLength={10}
+                      disabled={isSubmitting}
+                      placeholder="Hi Vijith, wanted to connect regarding .NET architecture / an indie build..."
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      className="w-full min-h-[112px] px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700 text-base sm:text-sm text-parchment-100 placeholder:text-charcoal-500 focus:outline-none focus:border-terracotta-500 resize-y disabled:opacity-60"
+                    />
+                  </div>
+
+                  {/* Progressive Submitting Status Lines */}
+                  {isSubmitting && (
+                    <div
+                      aria-live="polite"
+                      className="rounded-xl bg-charcoal-800/90 border border-charcoal-700 p-3 space-y-1 text-xs text-emerald-300 break-words"
+                    >
+                      <div>&gt; Initializing TLS handshake with api.web3forms.com...</div>
+                      {transmitStep === 2 && (
+                        <div>&gt; Validating payload &amp; transmitting message...</div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Error & Offline Fallback Block */}
+                  {status === 'error' && (
+                    <div
+                      role="alert"
+                      className="rounded-xl bg-terracotta-700/25 border border-terracotta-500 p-3.5 space-y-3"
+                    >
+                      <div className="flex items-start gap-2 text-terracotta-100 text-xs sm:text-sm font-bold break-words">
+                        <AlertTriangle className="w-4 h-4 text-terracotta-500 shrink-0 mt-0.5" />
+                        <span>
+                          [ERR] Network transmission failed.
+                          {errorDetail ? ` (${errorDetail})` : ''}
+                        </span>
+                      </div>
+
+                      <a
+                        href={buildMailtoHref()}
+                        className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-parchment-50 text-base sm:text-sm font-bold transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4 shrink-0" />
+                        <span>Fallback: Open in Mail App →</span>
+                      </a>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 disabled:bg-charcoal-700 disabled:text-parchment-400 disabled:cursor-not-allowed text-parchment-50 text-base sm:text-sm font-bold tracking-wider transition-colors shadow-lg"
+                  >
+                    <Send className="w-4 h-4 shrink-0" />
+                    <span>{isSubmitting ? 'TRANSMITTING...' : 'TRANSMIT DISPATCH →'}</span>
                   </button>
                 </form>
               )}
@@ -170,7 +420,9 @@ export default function ContactFooter() {
       {/* Bottom Bar */}
       <div className="pt-8 border-t border-parchment-300 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-charcoal-500">
         <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-          <span className="font-bold text-charcoal-800">© {new Date().getFullYear()} Vijith V S.</span>
+          <span className="font-bold text-charcoal-800">
+            © {new Date().getFullYear()} Vijith V S.
+          </span>
           <span className="hidden sm:inline text-charcoal-300">•</span>
           <span>Crafted with Next.js, Three.js, GSAP &amp; Watercolor Arts</span>
         </div>
@@ -196,6 +448,7 @@ export default function ContactFooter() {
             <span>LinkedIn</span>
           </a>
           <button
+            type="button"
             onClick={scrollToTop}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-parchment-200 hover:bg-parchment-300 text-charcoal-800 transition-colors font-semibold"
             aria-label="Back to top"
