@@ -54,7 +54,7 @@ const FRAGMENT_SHADER = `
     return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
   }
 
-  // Cover-fit UV with organic camera breathing (1.0 -> 1.03) & subtle parallax
+  // Cover-fit UV with organic camera breathing (1.02 -> 1.05) & subtle parallax
   vec2 getCoverUv(vec2 uv) {
     float viewAspect = uResolution.x / max(uResolution.y, 1.0);
     vec2 centered = uv - 0.5;
@@ -63,7 +63,7 @@ const FRAGMENT_SHADER = `
     } else {
       centered.x *= (viewAspect / uTexAspect);
     }
-    float breath = 1.0 + 0.015 * (1.0 + sin(uTime * 0.22)) * uMotionScale;
+    float breath = 1.02 + 0.015 * (1.0 + sin(uTime * 0.22)) * uMotionScale;
     centered /= breath;
     centered -= uMouse * 0.014 * uMotionScale;
     return clamp(centered + 0.5, 0.002, 0.998);
@@ -278,9 +278,15 @@ export default function FocusCanvas({ scene }: { scene: FocusSceneId }) {
       return;
     }
 
+    const getContainerSize = () => ({
+      w: Math.max(container.clientWidth || window.innerWidth, 1),
+      h: Math.max(container.clientHeight || window.innerHeight, 1),
+    });
+
     const isMobile = window.innerWidth < 768;
+    const initSize = getContainerSize();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75));
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setSize(initSize.w, initSize.h, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -332,7 +338,7 @@ export default function FocusCanvas({ scene }: { scene: FocusSceneId }) {
       uMix: { value: 1.0 },
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
-      uResolution: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) },
+      uResolution: { value: new THREE.Vector2(initSize.w, initSize.h) },
       uTexAspect: { value: 16 / 9 },
       uMotionScale: {
         value: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.15 : 1.0,
@@ -399,14 +405,20 @@ export default function FocusCanvas({ scene }: { scene: FocusSceneId }) {
 
     const onResize = () => {
       if (!container) return;
-      const w = container.clientWidth;
-      const h = container.clientHeight;
+      const { w, h } = getContainerSize();
       const mobileNow = window.innerWidth < 768;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileNow ? 1.35 : 1.75));
-      renderer.setSize(w, h);
+      renderer.setSize(w, h, false);
       uniforms.uResolution.value.set(w, h);
     };
     window.addEventListener('resize', onResize);
+    window.visualViewport?.addEventListener('resize', onResize);
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(onResize);
+      resizeObserver.observe(container);
+    }
 
     let paused = document.visibilityState === 'hidden';
     const onVisibility = () => {
@@ -431,6 +443,10 @@ export default function FocusCanvas({ scene }: { scene: FocusSceneId }) {
       const texTo = textures[tr.to] ?? textures[tr.from] ?? placeholderTex;
       uniforms.uTexFrom.value = texFrom;
       uniforms.uTexTo.value = texTo;
+      const activeImg = texTo.image as { width?: number; height?: number } | undefined;
+      if (activeImg?.width && activeImg?.height) {
+        uniforms.uTexAspect.value = activeImg.width / activeImg.height;
+      }
       uniforms.uSceneFrom.value = SCENE_INDEX[tr.from];
       uniforms.uSceneTo.value = SCENE_INDEX[tr.to];
 
@@ -559,6 +575,8 @@ export default function FocusCanvas({ scene }: { scene: FocusSceneId }) {
       cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
+      window.visualViewport?.removeEventListener('resize', onResize);
+      resizeObserver?.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
 
@@ -582,7 +600,7 @@ export default function FocusCanvas({ scene }: { scene: FocusSceneId }) {
 
   if (webglFailed) {
     return (
-      <div className="relative w-full h-full overflow-hidden bg-zinc-950">
+      <div className="fixed inset-0 w-full h-[100dvh] z-0 overflow-hidden bg-zinc-950 pointer-events-none">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={activeMeta.imageSrc}
@@ -594,7 +612,10 @@ export default function FocusCanvas({ scene }: { scene: FocusSceneId }) {
   }
 
   return (
-    <div ref={containerRef} className="relative w-full h-full overflow-hidden bg-zinc-950">
+    <div
+      ref={containerRef}
+      className="fixed inset-0 w-full h-[100dvh] z-0 overflow-hidden bg-zinc-950 pointer-events-none"
+    >
       {loadedCount === 0 && (
         <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/80 z-10 pointer-events-none">
           <div className="px-4 py-2 rounded-full bg-zinc-900/90 border border-white/15 text-xs font-mono text-white/80">
