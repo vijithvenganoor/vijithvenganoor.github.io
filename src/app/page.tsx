@@ -2,9 +2,11 @@ import Navbar from '@/components/layout/Navbar';
 import HeroSection from '@/components/hero/HeroSection';
 import EngineeringSection from '@/components/sections/EngineeringSection';
 import ProductsSection from '@/components/sections/ProductsSection';
+import LatestNotesSection from '@/components/sections/LatestNotesSection';
 import StoryGallerySection from '@/components/sections/StoryGallerySection';
 import ContactFooter from '@/components/sections/ContactFooter';
 import JsonLd from '@/components/JsonLd';
+import { getAllNotesMeta } from '@/lib/notes';
 
 const PERSON_SCHEMA = {
   '@context': 'https://schema.org',
@@ -54,6 +56,8 @@ const WEBSITE_SCHEMA = {
 };
 
 export default function Home() {
+  const latestNotes = getAllNotesMeta().slice(0, 3);
+
   return (
     <main className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col justify-between">
       <JsonLd data={PERSON_SCHEMA} />
@@ -62,6 +66,7 @@ export default function Home() {
       <HeroSection />
       <EngineeringSection />
       <ProductsSection />
+      <LatestNotesSection notes={latestNotes} />
       <StoryGallerySection />
       <ContactFooter />
     </main>

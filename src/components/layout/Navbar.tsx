@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Github, Linkedin, Menu, X, ArrowUpRight, Gamepad2, Wrench, Search, Headphones } from 'lucide-react';
+import { Github, Linkedin, Menu, X, ArrowUpRight, Gamepad2, Wrench, Search, Headphones, BookOpen } from 'lucide-react';
 import { useArcade } from '@/context/ArcadeContext';
 import { useCommandPalette } from '@/context/CommandPaletteContext';
 
@@ -14,6 +14,7 @@ interface NavItem {
   isArcade?: boolean;
   isTools?: boolean;
   isFocus?: boolean;
+  isNotes?: boolean;
 }
 
 const NAV_LINKS: NavItem[] = [
@@ -22,6 +23,7 @@ const NAV_LINKS: NavItem[] = [
   { name: 'Products', mobileName: 'Products', href: '/#products' },
   { name: 'Tools', href: '/tools/', isTools: true },
   { name: 'Focus', href: '/focus/', isFocus: true },
+  { name: 'Notes', href: '/notes/', isNotes: true },
   { name: 'Games', mobileName: 'Arcade', href: '#games', isArcade: true },
   { name: 'Watercolor', mobileName: 'Beyond Code', href: '/#stories' },
   { name: 'Contact', mobileName: 'Contact', href: '/#contact' },
@@ -35,6 +37,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const isToolsRoute = pathname?.startsWith('/tools');
   const isFocusRoute = pathname?.startsWith('/focus');
+  const isNotesRoute = pathname?.startsWith('/notes');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,7 +50,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 w-full max-w-full transition-all duration-300 ${
-        scrolled || isToolsRoute || isFocusRoute || mobileMenuOpen
+        scrolled || isToolsRoute || isFocusRoute || isNotesRoute || mobileMenuOpen
           ? 'bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300/80 shadow-glass'
           : 'bg-parchment-100/80 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none'
       }`}
@@ -74,13 +77,13 @@ export default function Navbar() {
         </Link>
 
         {/* Center Desktop Links */}
-        <nav className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-parchment-200/70 border border-parchment-300/80 backdrop-blur-md shadow-sm">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full bg-parchment-200/70 border border-parchment-300/80 backdrop-blur-md shadow-sm">
           {NAV_LINKS.map((link) =>
             link.isArcade ? (
               <button
                 key={link.name}
                 onClick={openHub}
-                className="whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold text-charcoal-800 hover:text-white rounded-full bg-terracotta-50 hover:bg-terracotta-600 border border-terracotta-200/60 hover:border-terracotta-600 shadow-sm transition-all duration-200"
+                className="whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 text-xs font-mono font-bold text-charcoal-800 hover:text-white rounded-full bg-terracotta-50 hover:bg-terracotta-600 border border-terracotta-200/60 hover:border-terracotta-600 shadow-sm transition-all duration-200"
               >
                 <Gamepad2 className="w-3.5 h-3.5 text-terracotta-600" />
                 <span>{link.name}</span>
@@ -90,7 +93,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`whitespace-nowrap flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
+                className={`whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
                   isToolsRoute
                     ? 'bg-sage-700 text-parchment-50 shadow-sm'
                     : 'text-charcoal-800 hover:text-sage-700 hover:bg-parchment-50'
@@ -103,7 +106,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`whitespace-nowrap flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
+                className={`whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
                   isFocusRoute
                     ? 'bg-terracotta-600 text-parchment-50 shadow-sm'
                     : 'text-charcoal-800 hover:text-terracotta-600 hover:bg-parchment-50'
@@ -112,11 +115,24 @@ export default function Navbar() {
                 <Headphones className="w-3.5 h-3.5" />
                 <span>{link.name}</span>
               </Link>
+            ) : link.isNotes ? (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
+                  isNotesRoute
+                    ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                    : 'text-charcoal-800 hover:text-terracotta-600 hover:bg-parchment-50'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>{link.name}</span>
+              </Link>
             ) : (
               <Link
                 key={link.name}
                 href={link.href}
-                className="whitespace-nowrap px-3.5 py-1.5 text-xs font-mono font-medium text-charcoal-700 hover:text-charcoal-900 rounded-full hover:bg-parchment-50 transition-all duration-200"
+                className="whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 text-xs font-mono font-medium text-charcoal-700 hover:text-charcoal-900 rounded-full hover:bg-parchment-50 transition-all duration-200"
               >
                 {link.name}
               </Link>
@@ -243,6 +259,21 @@ export default function Navbar() {
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-terracotta-600 text-parchment-50 font-semibold">
                   6 Scenes
+                </span>
+              </Link>
+            ) : link.isNotes ? (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-mono font-bold text-charcoal-900 bg-parchment-50 hover:bg-sage-50 border border-parchment-300 transition-colors"
+              >
+                <span className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-sage-700" />
+                  <span>Notes (Engineering Blog)</span>
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-charcoal-900 text-parchment-50 font-semibold">
+                  Build Logs
                 </span>
               </Link>
             ) : (

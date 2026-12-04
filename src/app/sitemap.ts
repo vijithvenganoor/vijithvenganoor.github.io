@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { TOOLS_REGISTRY } from '@/lib/toolsRegistry';
+import { getAllNotesMeta } from '@/lib/notes';
 
 export const dynamic = 'force-static';
 
@@ -22,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${BASE_URL}/notes/`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${BASE_URL}/focus/`,
       lastModified: now,
       changeFrequency: 'monthly',
@@ -36,5 +43,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...toolRoutes];
+  const noteRoutes: MetadataRoute.Sitemap = getAllNotesMeta().map((note) => {
+    const updated = new Date(`${note.updatedAt}T00:00:00Z`);
+    return {
+      url: `${BASE_URL}/notes/${note.slug}/`,
+      lastModified: Number.isNaN(updated.getTime()) ? now : updated,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    };
+  });
+
+  return [...staticRoutes, ...toolRoutes, ...noteRoutes];
 }

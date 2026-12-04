@@ -1,0 +1,332 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Navbar from '@/components/layout/Navbar';
+import ContactFooter from '@/components/sections/ContactFooter';
+import JsonLd from '@/components/JsonLd';
+import NoteBodyClient from '@/components/notes/NoteBodyClient';
+import {
+  getAllNoteSlugs,
+  getNoteBySlug,
+  formatNoteDate,
+} from '@/lib/notes';
+import { TOOLS_REGISTRY } from '@/lib/toolsRegistry';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Clock,
+  ChevronRight,
+  ListTree,
+  Wrench,
+} from 'lucide-react';
+
+interface NotePageProps {
+  params: { slug: string };
+}
+
+export async function generateStaticParams() {
+  return getAllNoteSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: NotePageProps): Promise<Metadata> {
+  const article = await getNoteBySlug(params.slug);
+  if (!article) {
+    return {
+      title: 'Note Not Found | Vijith V S',
+    };
+  }
+
+  const canonicalUrl = `https://vijithvenganoor.github.io/notes/${article.slug}/`;
+
+  return {
+    title: `${article.title} | Vijith V S`,
+    description: article.summary,
+    keywords: article.tags,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: article.title,
+      description: article.summary,
+      url: canonicalUrl,
+      type: 'article',
+      publishedTime: article.date,
+      modifiedTime: article.updatedAt,
+      tags: article.tags,
+      authors: ['Vijith VS'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: article.title,
+      description: article.summary,
+    },
+  };
+}
+
+export default async function NoteArticlePage({ params }: NotePageProps) {
+  const article = await getNoteBySlug(params.slug);
+  if (!article) {
+    notFound();
+  }
+
+  const canonicalUrl = `https://vijithvenganoor.github.io/notes/${article.slug}/`;
+  const relatedToolDefs = article.relatedTools
+    .map((slug) => TOOLS_REGISTRY.find((t) => t.slug === slug))
+    .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool));
+
+  const techArticleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: article.title,
+    description: article.summary,
+    datePublished: article.date,
+    dateModified: article.updatedAt,
+    mainEntityOfPage: canonicalUrl,
+    author: {
+      '@type': 'Person',
+      name: 'Vijith VS',
+      url: 'https://vijithvenganoor.github.io/',
+    },
+    keywords: article.tags.join(', '),
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://vijithvenganoor.github.io/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Notes',
+        item: 'https://vijithvenganoor.github.io/notes/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: article.title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
+  return (
+    <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col">
+      <JsonLd data={techArticleSchema} />
+      <JsonLd data={breadcrumbSchema} />
+      <Navbar />
+
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 min-w-0">
+        {/* Breadcrumbs */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-charcoal-500 mb-6 min-w-0"
+        >
+          <Link href="/" className="hover:text-terracotta-700 transition-colors">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <Link href="/notes/" className="hover:text-terracotta-700 transition-colors">
+            Notes
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-charcoal-800 font-semibold truncate max-w-[260px] sm:max-w-md">
+            {article.title}
+          </span>
+        </nav>
+
+        <div className="flex flex-col lg:flex-row lg:items-start gap-10 min-w-0">
+          {/* Article Column */}
+          <article className="flex-1 min-w-0 max-w-3xl">
+            <header className="space-y-4 pb-8 mb-8 border-b border-parchment-300">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-sage-50 text-sage-800 border border-sage-200">
+                  {article.category}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-charcoal-600">
+                  <Calendar className="w-3.5 h-3.5 text-sage-700" />
+                  <time dateTime={article.date}>{formatNoteDate(article.date)}</time>
+                </span>
+                <span className="text-charcoal-400">•</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-charcoal-600">
+                  <Clock className="w-3.5 h-3.5 text-terracotta-600" />
+                  <span>{article.readingTimeLabel}</span>
+                </span>
+              </div>
+
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-charcoal-900 leading-tight">
+                {article.title}
+              </h1>
+
+              <p className="text-base sm:text-lg text-charcoal-600 leading-relaxed font-serif italic">
+                {article.summary}
+              </p>
+
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {article.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-parchment-200/80 text-charcoal-800 border border-parchment-300"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </header>
+
+            {/* Mobile Collapsible Table of Contents */}
+            {article.headings.length > 0 && (
+              <details className="lg:hidden mb-8 rounded-2xl bg-parchment-200/60 border border-parchment-300 p-4">
+                <summary className="cursor-pointer font-mono text-xs font-bold uppercase tracking-wider text-charcoal-900 flex items-center gap-2 select-none">
+                  <ListTree className="w-4 h-4 text-terracotta-600" />
+                  <span>On this page</span>
+                </summary>
+                <ul className="mt-3 space-y-2 border-t border-parchment-300 pt-3">
+                  {article.headings.map((h) => (
+                    <li key={h.id} className={h.level === 3 ? 'pl-4' : ''}>
+                      <a
+                        href={`#${h.id}`}
+                        className="block text-sm text-charcoal-700 hover:text-terracotta-700 transition-colors"
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+
+            {/* Compiled Sanitized Markdown Body */}
+            <NoteBodyClient html={article.html} />
+
+            {/* Related Live Tools Cards */}
+            {relatedToolDefs.length > 0 && (
+              <section className="mt-12 pt-8 border-t border-parchment-300 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Wrench className="w-4 h-4 text-sage-700" />
+                    <h2 className="text-lg font-extrabold text-charcoal-900">
+                      Try Related Live Tools
+                    </h2>
+                  </div>
+                  <Link
+                    href="/tools/"
+                    className="text-xs font-mono font-semibold text-terracotta-700 hover:underline"
+                  >
+                    All 44 Tools →
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  {relatedToolDefs.map((tool) => (
+                    <Link
+                      key={tool.slug}
+                      href={`/tools/${tool.slug}/`}
+                      className="group rounded-2xl p-4 bg-parchment-50/90 border border-parchment-300 hover:border-terracotta-500/60 hover:shadow-md transition-all flex flex-col justify-between gap-2 min-w-0"
+                    >
+                      <div className="space-y-1 min-w-0">
+                        <div className="text-xs font-mono font-bold text-sage-700 uppercase tracking-wider">
+                          {tool.category}
+                        </div>
+                        <div className="text-sm font-bold text-charcoal-900 group-hover:text-terracotta-700 transition-colors truncate">
+                          {tool.shortTitle}
+                        </div>
+                        <p className="text-xs text-charcoal-600 line-clamp-2 leading-relaxed">
+                          {tool.description}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-terracotta-700">
+                        <span>Launch Tool</span>
+                        <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Prev / Next Navigation Footer */}
+            <nav
+              aria-label="Article navigation"
+              className="mt-10 pt-8 border-t border-parchment-300 grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              {article.prevNote ? (
+                <Link
+                  href={`/notes/${article.prevNote.slug}/`}
+                  className="group rounded-2xl p-4 bg-parchment-50/80 border border-parchment-300 hover:border-terracotta-500/50 transition-all min-w-0"
+                >
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-charcoal-500 mb-1">
+                    <ArrowLeft className="w-3 h-3" />
+                    <span>Newer Note</span>
+                  </span>
+                  <div className="text-sm font-bold text-charcoal-900 group-hover:text-terracotta-700 transition-colors line-clamp-2">
+                    {article.prevNote.title}
+                  </div>
+                </Link>
+              ) : (
+                <div className="hidden sm:block" />
+              )}
+
+              {article.nextNote && (
+                <Link
+                  href={`/notes/${article.nextNote.slug}/`}
+                  className="group rounded-2xl p-4 bg-parchment-50/80 border border-parchment-300 hover:border-terracotta-500/50 transition-all text-left sm:text-right min-w-0"
+                >
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-charcoal-500 mb-1">
+                    <span>Older Note</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </span>
+                  <div className="text-sm font-bold text-charcoal-900 group-hover:text-terracotta-700 transition-colors line-clamp-2">
+                    {article.nextNote.title}
+                  </div>
+                </Link>
+              )}
+            </nav>
+
+            <div className="mt-8">
+              <Link
+                href="/notes/"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>All Engineering Notes</span>
+              </Link>
+            </div>
+          </article>
+
+          {/* Desktop Sticky Table of Contents Sidebar */}
+          {article.headings.length > 0 && (
+            <aside className="hidden lg:block w-64 shrink-0 sticky top-24">
+              <div className="rounded-2xl bg-parchment-50/85 backdrop-blur-md border border-parchment-300 p-5 space-y-3 shadow-sm">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-charcoal-900 pb-2 border-b border-parchment-300">
+                  <ListTree className="w-3.5 h-3.5 text-terracotta-600" />
+                  <span>On this page</span>
+                </div>
+                <ul className="space-y-2 text-xs leading-snug">
+                  {article.headings.map((h) => (
+                    <li key={h.id} className={h.level === 3 ? 'pl-3 border-l border-parchment-300' : ''}>
+                      <a
+                        href={`#${h.id}`}
+                        className="block text-charcoal-600 hover:text-terracotta-700 transition-colors py-0.5"
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          )}
+        </div>
+      </main>
+
+      <ContactFooter />
+    </div>
+  );
+}
