@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Plus, Trash2, Sparkles } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 const SAMPLE_URL =
   'https://vijithvenganoor.github.io/tools/qr-generator/?mode=upi&pa=vijith%40upi&pn=Vijith%20V%20S&cu=INR';
@@ -11,6 +12,16 @@ export default function UrlEncoderTool() {
   const [rawUrl, setRawUrl] = useState(SAMPLE_URL);
   const [encodeMode, setEncodeMode] = useState<'component' | 'full'>('component');
   const [textInput, setTextInput] = useState('https://example.com/search?q=coffee & code&city=Kochi');
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'text' && payload.text) {
+      const t = payload.text.trim();
+      setRawUrl(t);
+      setTextInput(t);
+    }
+  }, [consumeTransferPayload]);
 
   const encodedText = useMemo(() => {
     try {

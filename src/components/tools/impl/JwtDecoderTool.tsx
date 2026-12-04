@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { AlertCircle, Clock, ShieldCheck, Sparkles } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 const SAMPLE_JWT =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ2aWppdGhfdnMiLCJuYW1lIjoiVmlqaXRoIFYgUyIsInJvbGUiOiJTZW5pb3IgRW5naW5lZXIiLCJpYXQiOjE3MzMwMDAwMDAsImV4cCI6MTg5MzQ1NjAwMH0.demo_signature_offline_only';
@@ -30,6 +31,14 @@ function formatEpochISTAndUTC(sec: number) {
 
 export default function JwtDecoderTool() {
   const [token, setToken] = useState(SAMPLE_JWT);
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'text' && payload.text) {
+      setToken(payload.text.trim());
+    }
+  }, [consumeTransferPayload]);
 
   const decoded = useMemo(() => {
     const trimmed = token.trim();

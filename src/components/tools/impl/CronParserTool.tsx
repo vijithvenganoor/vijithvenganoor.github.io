@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { AlertCircle, Clock } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 const PRESETS = [
   { label: 'Every 5 min', expr: '*/5 * * * *' },
@@ -99,6 +100,14 @@ function formatISTDate(utcMs: number): string {
 
 export default function CronParserTool() {
   const [expr, setExpr] = useState('15 9 * * 1-5');
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'text' && payload.text) {
+      setExpr(payload.text.trim());
+    }
+  }, [consumeTransferPayload]);
 
   const parsed = useMemo(() => {
     const parts = expr.trim().split(/\s+/);

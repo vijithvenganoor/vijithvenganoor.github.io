@@ -116,6 +116,36 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'audio-trimmer': dynamic(() => import('./impl/AudioTrimmerTool'), {
     loading: ToolLoadingSkeleton,
   }),
+  'csv-studio': dynamic(() => import('./impl/CsvStudioTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'pdf-studio': dynamic(() => import('./impl/PdfStudioTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'image-metadata': dynamic(() => import('./impl/ImageMetadataTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'social-image-studio': dynamic(() => import('./impl/SocialImageStudioTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'zip-studio': dynamic(() => import('./impl/ZipStudioTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'video-frames': dynamic(() => import('./impl/VideoFramesTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'yaml-json': dynamic(() => import('./impl/YamlJsonTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'css-design-studio': dynamic(() => import('./impl/CssDesignStudioTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'invoice-generator': dynamic(() => import('./impl/InvoiceGeneratorTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
+  'file-inspector': dynamic(() => import('./impl/FileInspectorTool'), {
+    loading: ToolLoadingSkeleton,
+  }),
 };
 
 export default function ToolRenderer({ slug }: { slug: string }) {

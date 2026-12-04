@@ -482,6 +482,146 @@ const TOOL_FAQS: Record<string, ToolFaqItem[]> = {
       answer: 'Yes. Adjust the start and end sliders on the waveform and click Preview Selection to listen before exporting WAV.',
     },
   ],
+  'csv-studio': [
+    {
+      question: 'What data cleaning operations are built into CSV Studio?',
+      answer: 'You can search and sort columns, inspect inferred column types and missing counts, trim cell whitespace, remove duplicate rows, and export cleaned CSV or JSON.',
+    },
+    {
+      question: 'Can I visualize CSV columns as charts?',
+      answer: 'Yes. Select any label column and numeric value column to render an interactive bar or line chart directly in the browser.',
+    },
+    {
+      question: 'Are large CSV files uploaded anywhere?',
+      answer: 'Never. All parsing, profiling, deduplication, and chart rendering happen locally in browser memory.',
+    },
+  ],
+  'pdf-studio': [
+    {
+      question: 'How does PDF Studio edit pages without uploading my PDF?',
+      answer: 'It uses pdf-lib in JavaScript to load local PDFs in memory, merge multiple documents, reorder, rotate, delete pages, stamp watermarks or signatures, and export a new PDF.',
+    },
+    {
+      question: 'Can I draw a signature or add a diagonal watermark?',
+      answer: 'Yes. You can configure a custom diagonal text watermark and draw a signature on the built-in signature pad to stamp onto your PDF.',
+    },
+    {
+      question: 'Does it work on password-protected PDFs?',
+      answer: 'Unencrypted PDFs work out of the box; encrypted PDFs must be unlocked before editing locally.',
+    },
+  ],
+  'image-metadata': [
+    {
+      question: 'What metadata can this tool detect inside photos?',
+      answer: 'It reads EXIF/TIFF tags via exifr including camera make/model, lens, focal length, shutter speed, ISO, timestamps, and GPS coordinates when present.',
+    },
+    {
+      question: 'How does stripping metadata work?',
+      answer: 'Clicking Strip All Metadata re-draws the image pixels onto a fresh HTML5 Canvas and exports a brand-new PNG, JPG, or WebP with zero embedded EXIF/GPS headers.',
+    },
+    {
+      question: 'Are my private photos ever transmitted?',
+      answer: 'No. Both inspection and metadata stripping run 100% offline in your browser.',
+    },
+  ],
+  'social-image-studio': [
+    {
+      question: 'Which social platform presets are included?',
+      answer: 'Includes Instagram Post (1080×1080), Instagram Story/Reel (1080×1920), YouTube Thumbnail (1280×720), X Post (1600×900), LinkedIn Banner (1584×396), and OG Card (1200×630).',
+    },
+    {
+      question: 'What are the safe-area overlays for?',
+      answer: 'Toggleable safe-area guides show where profile icons, UI chrome, or cropping bars sit so headlines and subjects stay visible.',
+    },
+    {
+      question: 'Can I export in both PNG and WebP?',
+      answer: 'Yes. Adjust fit mode (Contain/Blur/Cover), padding, and optional headline text, then export crisp PNG or WebP files.',
+    },
+  ],
+  'zip-studio': [
+    {
+      question: 'Can I extract individual files from a ZIP without extracting everything?',
+      answer: 'Yes. In Extract Mode, browse the full archive tree with compressed/uncompressed sizes and download any individual file.',
+    },
+    {
+      question: 'Can I create a new ZIP archive from multiple local files?',
+      answer: 'Yes. Switch to Create Mode, drop multiple files, pick an archive filename, and generate a downloadable .zip via JSZip.',
+    },
+    {
+      question: 'Is there any server upload size limit?',
+      answer: 'Zero files are uploaded—archives are read and built entirely in your browser RAM.',
+    },
+  ],
+  'video-frames': [
+    {
+      question: 'Why does Video Frame Extractor work without ffmpeg.wasm or SharedArrayBuffer?',
+      answer: 'It decodes local MP4 and WebM videos using the browser’s native HTML5 <video> element and captures exact frames onto an HTML5 <canvas>.',
+    },
+    {
+      question: 'Can I capture both a single timestamp and a thumbnail grid?',
+      answer: 'Yes. Scrub to any second for a full-resolution PNG frame or auto-extract a grid of evenly spaced thumbnails downloadable individually or as a .zip.',
+    },
+    {
+      question: 'Are my videos uploaded to a server?',
+      answer: 'Never. Video playback and frame capture happen strictly inside your browser.',
+    },
+  ],
+  'yaml-json': [
+    {
+      question: 'What formats does this converter support?',
+      answer: 'Convert bidirectionally between YAML and JSON, or switch to .ENV mode to parse, validate, and convert .env files to JSON/YAML.',
+    },
+    {
+      question: 'Does it report line-level syntax errors?',
+      answer: 'Yes. Invalid YAML or JSON syntax immediately displays the parser error message and line position.',
+    },
+    {
+      question: 'Is it safe to paste config files and manifests?',
+      answer: 'Yes for offline inspection—everything runs purely in browser memory with zero network calls.',
+    },
+  ],
+  'css-design-studio': [
+    {
+      question: 'What can I build inside CSS Design Studio?',
+      answer: 'Design multi-layer box shadows, edit Linear/Radial/Conic gradients, and verify WCAG 2.1 AA/AAA color contrast ratios.',
+    },
+    {
+      question: 'Does it output both plain CSS and Tailwind classes?',
+      answer: 'Yes. Every shadow and gradient generates copy-ready CSS rules alongside Tailwind arbitrary-value snippets.',
+    },
+    {
+      question: 'How is WCAG 2.1 contrast calculated?',
+      answer: 'It computes relative luminance of foreground and background colors to report the exact contrast ratio (e.g., 12.4:1) and AA/AAA pass status for normal and large text.',
+    },
+  ],
+  'invoice-generator': [
+    {
+      question: 'How is the PDF invoice generated without a backend?',
+      answer: 'Invoices are rendered directly inside your browser using pdf-lib with your logo, seller/client details, line items, GST/tax, and discounts.',
+    },
+    {
+      question: 'Which currencies and tax formats are supported?',
+      answer: 'Switch instantly between INR (₹), USD ($), and EUR (€) with configurable GST/tax percentage and discount fields.',
+    },
+    {
+      question: 'Are my client billing details stored anywhere?',
+      answer: 'No. Everything stays in your active browser session and downloads directly as a PDF.',
+    },
+  ],
+  'file-inspector': [
+    {
+      question: 'What are magic-byte file signatures?',
+      answer: 'Magic bytes are the leading hex bytes in a file header (such as 89 50 4E 47 for PNG or 25 50 44 46 for PDF) that reveal the true file format regardless of its filename extension.',
+    },
+    {
+      question: 'What does the Hex + ASCII dump show?',
+      answer: 'It displays the first 256 bytes of any dropped file in classic 16-byte hexadecimal rows alongside printable ASCII characters.',
+    },
+    {
+      question: 'How is the SHA-256 checksum computed?',
+      answer: 'Using the browser’s native Web Crypto API (crypto.subtle.digest) completely offline.',
+    },
+  ],
 };
 
 export function getToolFaqs(tool: ToolDefinition): ToolFaqItem[] {

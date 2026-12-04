@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Clock, RefreshCw } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 function formatIST(date: Date): string {
   return new Intl.DateTimeFormat('en-IN', {
@@ -30,6 +31,14 @@ export default function TimestampConverterTool() {
 
   const [dateInput, setDateInput] = useState(() => toDatetimeLocalValue(new Date(), 'IST'));
   const [dateTz, setDateTz] = useState<'IST' | 'UTC'>('IST');
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'text' && payload.text) {
+      setEpochInput(payload.text.trim());
+    }
+  }, [consumeTransferPayload]);
 
   useEffect(() => {
     const id = setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);

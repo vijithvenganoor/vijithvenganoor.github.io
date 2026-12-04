@@ -34,6 +34,16 @@ import {
   ScanText,
   Languages,
   AudioWaveform,
+  Table2,
+  FileStack,
+  Camera,
+  Frame,
+  FolderArchive,
+  Film,
+  ArrowLeftRight,
+  Sparkles,
+  Receipt,
+  FileSearch,
 } from 'lucide-react';
 import type { ToolDefinition } from '@/lib/toolsRegistry';
 
@@ -72,6 +82,16 @@ const ICON_MAP: Record<ToolDefinition['iconName'], React.ElementType> = {
   ScanText,
   Languages,
   AudioWaveform,
+  Table2,
+  FileStack,
+  Camera,
+  Frame,
+  FolderArchive,
+  Film,
+  ArrowLeftRight,
+  Sparkles,
+  Receipt,
+  FileSearch,
 };
 
 export function ToolIcon({

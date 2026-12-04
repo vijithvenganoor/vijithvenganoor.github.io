@@ -50,7 +50,17 @@ export interface ToolDefinition {
     | 'Layers'
     | 'ScanText'
     | 'Languages'
-    | 'AudioWaveform';
+    | 'AudioWaveform'
+    | 'Table2'
+    | 'FileStack'
+    | 'Camera'
+    | 'Frame'
+    | 'FolderArchive'
+    | 'Film'
+    | 'ArrowLeftRight'
+    | 'Sparkles'
+    | 'Receipt'
+    | 'FileSearch';
   badge?: string;
 }
 
@@ -523,6 +533,138 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     keywords: ['audio', 'trim', 'cut', 'waveform', 'wav', 'mp3', 'sound', 'webaudio'],
     iconName: 'AudioWaveform',
     badge: 'Web Audio',
+  },
+
+  // 10 Studio Power Tools (35 -> 44)
+  {
+    slug: 'csv-studio',
+    title: 'CSV Studio, Profiler & Chart Builder',
+    shortTitle: 'CSV Studio',
+    description: 'Filter, sort, profile columns, deduplicate rows, chart data & export CSV/JSON.',
+    seoTitle: 'CSV Studio: Data Profiler, Cleaner & Chart Visualizer — Client-Side',
+    seoDescription:
+      'Upload or paste CSV data to search, sort, profile column types and missing values, remove duplicates, visualize bar/line charts, and export CSV or JSON locally.',
+    category: 'developer',
+    keywords: ['csv', 'table', 'profiler', 'deduplicate', 'chart', 'clean', 'json', 'spreadsheet'],
+    iconName: 'Table2',
+    badge: 'Studio',
+  },
+  {
+    slug: 'pdf-studio',
+    title: 'PDF Studio & Page Organizer',
+    shortTitle: 'PDF Studio',
+    description: 'Merge PDFs, reorder/rotate/delete pages, watermark & sign locally via pdf-lib.',
+    seoTitle: 'PDF Studio: Merge, Reorder, Rotate, Watermark & Sign PDFs Offline',
+    seoDescription:
+      'Load local PDFs to merge files, reorder, rotate or delete pages, stamp diagonal text watermarks or canvas signatures, and download updated PDFs offline.',
+    category: 'pdf',
+    keywords: ['pdf', 'merge', 'reorder', 'rotate', 'watermark', 'signature', 'organize', 'studio'],
+    iconName: 'FileStack',
+    badge: 'Studio',
+  },
+  {
+    slug: 'image-metadata',
+    title: 'EXIF Inspector & Metadata Stripper',
+    shortTitle: 'EXIF Stripper',
+    description: 'Inspect camera/GPS EXIF tags and strip all metadata cleanly via Canvas.',
+    seoTitle: 'EXIF Metadata Inspector & Privacy Stripper — Client-Side Tool',
+    seoDescription:
+      'Inspect hidden EXIF camera, lens, and GPS metadata inside photos and strip all metadata cleanly by re-encoding locally via HTML5 Canvas.',
+    category: 'image',
+    keywords: ['exif', 'metadata', 'gps', 'privacy', 'strip', 'remove', 'camera', 'photo'],
+    iconName: 'Camera',
+    badge: 'Privacy',
+  },
+  {
+    slug: 'social-image-studio',
+    title: 'Social Image & Safe-Area Studio',
+    shortTitle: 'Social Image Studio',
+    description: 'Frame images for Instagram, YouTube, X, LinkedIn & OG with safe-area guides.',
+    seoTitle: 'Social Media Image Resizer & Safe-Area Frame Studio — Client-Side',
+    seoDescription:
+      'Resize and frame images for Instagram Posts/Stories, YouTube Thumbnails, X Posts, LinkedIn Banners, and OpenGraph cards with blur padding and PNG/WebP export.',
+    category: 'image',
+    keywords: ['instagram', 'youtube', 'og', 'twitter', 'linkedin', 'social', 'banner', 'thumbnail'],
+    iconName: 'Frame',
+    badge: 'Studio',
+  },
+  {
+    slug: 'zip-studio',
+    title: 'ZIP Archive Explorer & Packager',
+    shortTitle: 'ZIP Studio',
+    description: 'Browse & extract files inside .zip archives or bundle files into a new .zip.',
+    seoTitle: 'Offline ZIP Archive Extractor & Creator — Client-Side Tool',
+    seoDescription:
+      'Inspect folder trees and extract individual files from .zip archives or bundle multiple local files into a compressed .zip entirely in your browser.',
+    category: 'pdf',
+    keywords: ['zip', 'archive', 'extract', 'compress', 'unzip', 'bundle', 'jszip'],
+    iconName: 'FolderArchive',
+    badge: 'Extract + Zip',
+  },
+  {
+    slug: 'video-frames',
+    title: 'Video Frame & Thumbnail Extractor',
+    shortTitle: 'Video Frames',
+    description: 'Scrub local MP4/WebM videos to capture PNG frames or a thumbnail ZIP grid.',
+    seoTitle: 'Video Frame & Thumbnail Grid Extractor (MP4 / WebM) — Client-Side',
+    seoDescription:
+      'Load local MP4 or WebM videos via native HTML5 Video and Canvas to scrub timestamps, capture crisp PNG frames, or export evenly spaced thumbnail grids as ZIP.',
+    category: 'media',
+    keywords: ['video', 'frame', 'thumbnail', 'mp4', 'webm', 'screenshot', 'extract', 'zip'],
+    iconName: 'Film',
+    badge: 'Zero FFmpeg',
+  },
+  {
+    slug: 'yaml-json',
+    title: 'YAML ⇄ JSON & .ENV Converter',
+    shortTitle: 'YAML ⇄ JSON / .ENV',
+    description: 'Convert bidirectionally between YAML and JSON or parse .env files with linting.',
+    seoTitle: 'Bidirectional YAML to JSON & .ENV Parser — Client-Side Tool',
+    seoDescription:
+      'Convert YAML to JSON, JSON to YAML, or parse and validate .env key-value files with instant syntax error detection completely offline.',
+    category: 'developer',
+    keywords: ['yaml', 'yml', 'json', 'env', 'dotenv', 'config', 'convert', 'kubernetes'],
+    iconName: 'ArrowLeftRight',
+    badge: 'YAML + .ENV',
+  },
+  {
+    slug: 'css-design-studio',
+    title: 'CSS Shadow, Gradient & Contrast Lab',
+    shortTitle: 'CSS Design Studio',
+    description: 'Build multi-layer box shadows, CSS gradients & WCAG 2.1 AA/AAA contrast ratios.',
+    seoTitle: 'CSS Box-Shadow, Gradient & WCAG 2.1 Contrast Studio — Client-Side',
+    seoDescription:
+      'Visual CSS generator featuring a multi-layer box-shadow builder, linear/radial/conic gradient editor, and WCAG 2.1 AA/AAA contrast checker with Tailwind export.',
+    category: 'image',
+    keywords: ['css', 'box-shadow', 'gradient', 'wcag', 'contrast', 'accessibility', 'tailwind'],
+    iconName: 'Sparkles',
+    badge: 'WCAG + CSS',
+  },
+  {
+    slug: 'invoice-generator',
+    title: 'Client-Side Invoice & Receipt Builder',
+    shortTitle: 'Invoice Generator',
+    description: 'Create GST/tax invoices with logo, INR/USD/EUR & direct PDF download.',
+    seoTitle: 'Free Invoice & Receipt PDF Generator (INR / USD / EUR) — Offline',
+    seoDescription:
+      'Build clean professional invoices with custom logo, seller/client details, line items, GST/tax & discount math, and direct client-side PDF download.',
+    category: 'finance',
+    keywords: ['invoice', 'receipt', 'pdf', 'gst', 'billing', 'inr', 'usd', 'freelance'],
+    iconName: 'Receipt',
+    badge: 'PDF Export',
+  },
+  {
+    slug: 'file-inspector',
+    title: 'Magic-Byte File & Hex Inspector',
+    shortTitle: 'File Inspector',
+    description: 'Detect true file signatures, inspect 256-byte Hex/ASCII dump & SHA-256 hash.',
+    seoTitle: 'Magic-Byte File Signature, Hex Dump & SHA-256 Inspector — Offline',
+    seoDescription:
+      'Analyze any local file to detect its true magic-byte signature vs. extension, inspect the first 256 bytes in Hex + ASCII, and compute its SHA-256 digest.',
+    category: 'developer',
+    keywords: ['hex', 'magic bytes', 'signature', 'mime', 'file', 'sha256', 'binary', 'inspect'],
+    iconName: 'FileSearch',
+    badge: 'Hex + Magic',
   },
 ];
 

@@ -76,7 +76,7 @@ export default function HeroSection() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-mono font-bold text-charcoal-900 group-hover:text-terracotta-600 transition-colors flex items-center gap-1.5">
-                  <span>Utility Suite — 34 Offline Browser Tools</span>
+                  <span>Utility Suite — 44 Offline Browser Tools</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </div>
                 <p className="hidden md:block text-[11px] text-charcoal-600 leading-snug">

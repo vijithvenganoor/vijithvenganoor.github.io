@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Sparkles } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 const STOP_WORDS = new Set([
   'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by',
@@ -16,6 +17,14 @@ Every tool in this Utility Suite runs strictly inside your browser with zero bac
 export default function WordCounterTool() {
   const [text, setText] = useState(SAMPLE_TEXT);
   const [ignoreStopWords, setIgnoreStopWords] = useState(true);
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'text' && payload.text) {
+      setText(payload.text);
+    }
+  }, [consumeTransferPayload]);
 
   const metrics = useMemo(() => {
     const chars = text.length;

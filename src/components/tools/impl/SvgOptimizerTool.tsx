@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Download, Sparkles } from 'lucide-react';
 import { CopyButton, DropZone, ToolPanel } from '../ToolUI';
 import { downloadTextFile, formatBytes } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 const SAMPLE_SVG = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
@@ -58,6 +59,16 @@ function svgToJsx(svg: string): string {
 export default function SvgOptimizerTool() {
   const [rawSvg, setRawSvg] = useState(SAMPLE_SVG);
   const [outputTab, setOutputTab] = useState<'svg' | 'jsx'>('svg');
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (!payload) return;
+    if (payload.type === 'text' && payload.text) setRawSvg(payload.text);
+    else if (payload.type === 'file' && payload.files?.[0]) {
+      payload.files[0].text().then((t) => setRawSvg(t)).catch(() => {});
+    }
+  }, [consumeTransferPayload]);
 
   const optimizedSvg = useMemo(() => (rawSvg.trim() ? optimizeSvg(rawSvg) : ''), [rawSvg]);
   const jsxOutput = useMemo(() => (optimizedSvg ? svgToJsx(optimizedSvg) : ''), [optimizedSvg]);

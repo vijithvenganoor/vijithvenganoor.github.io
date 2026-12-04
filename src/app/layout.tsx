@@ -3,6 +3,7 @@ import './globals.css';
 import SmoothScrollProvider from '@/components/providers/SmoothScrollProvider';
 import { ArcadeProvider } from '@/context/ArcadeContext';
 import { CommandPaletteProvider } from '@/context/CommandPaletteContext';
+import { ToolTransferProvider } from '@/context/ToolTransferContext';
 import ArcadeWindow from '@/components/games/ArcadeWindow';
 import CommandPalette from '@/components/tools/CommandPalette';
 import Analytics from '@/components/Analytics';
@@ -82,13 +83,15 @@ export default function RootLayout({
       <body className="antialiased selection:bg-terracotta-100 selection:text-terracotta-700 min-h-screen relative text-charcoal-900">
         <SmoothScrollProvider>
           <CommandPaletteProvider>
-            <ArcadeProvider>
-              <div className="fixed inset-0 pointer-events-none studio-vignette z-10" />
-              <div className="relative z-20">{children}</div>
-              <ArcadeWindow />
-              <CommandPalette />
-              <Analytics />
-            </ArcadeProvider>
+            <ToolTransferProvider>
+              <ArcadeProvider>
+                <div className="fixed inset-0 pointer-events-none studio-vignette z-10" />
+                <div className="relative z-20">{children}</div>
+                <ArcadeWindow />
+                <CommandPalette />
+                <Analytics />
+              </ArcadeProvider>
+            </ToolTransferProvider>
           </CommandPaletteProvider>
         </SmoothScrollProvider>
       </body>

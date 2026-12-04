@@ -5,6 +5,7 @@ import QRCode from 'qrcode';
 import { Download, Upload, X } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
 import { downloadBlob, downloadTextFile } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 type QrMode = 'url' | 'text' | 'wifi' | 'upi';
 type EccLevel = 'L' | 'M' | 'Q' | 'H';
@@ -31,6 +32,21 @@ export default function QrGeneratorTool() {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'text' && payload.text) {
+      const t = payload.text.trim();
+      if (/^https?:\/\//i.test(t)) {
+        setMode('url');
+        setUrlVal(t);
+      } else {
+        setMode('text');
+        setTextVal(t);
+      }
+    }
+  }, [consumeTransferPayload]);
 
   const payload = useMemo(() => {
     if (mode === 'url') return urlVal.trim() || 'https://vijithvenganoor.github.io/';

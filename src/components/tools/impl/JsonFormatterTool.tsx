@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Download, Sparkles, CheckCircle2, AlertCircle, ChevronRight, ChevronDown } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
 import { downloadTextFile } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
+import { useToolChain } from '../ToolShell';
 
 const SAMPLE_JSON = `{
   "service": "SwingHarvest Tax Engine",
@@ -96,6 +98,17 @@ export default function JsonFormatterTool() {
   const [indent, setIndent] = useState<2 | 4>(2);
   const [viewMode, setViewMode] = useState<'formatted' | 'minified' | 'tree'>('formatted');
 
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (!payload) return;
+    if (payload.type === 'text' && payload.text) setInput(payload.text);
+    else if (payload.type === 'file' && payload.files?.[0]) {
+      payload.files[0].text().then((t) => setInput(t)).catch(() => {});
+    }
+  }, [consumeTransferPayload]);
+
   const parsed = useMemo(() => {
     if (!input.trim()) {
       return { valid: false, empty: true, data: null as unknown, error: null as ReturnType<typeof getJsonLineError> | null };
@@ -114,6 +127,24 @@ export default function JsonFormatterTool() {
       ? JSON.stringify(parsed.data)
       : JSON.stringify(parsed.data, null, indent);
   }, [parsed, viewMode, indent]);
+
+  useToolChain(
+    parsed.valid
+      ? [
+          {
+            label: 'Generate C# / TS Models →',
+            targetSlug: 'json-to-csharp-ts',
+            getPayload: () => ({ type: 'text', text: outputText, detectedKind: 'JSON' }),
+          },
+          {
+            label: 'Convert to YAML →',
+            targetSlug: 'yaml-json',
+            getPayload: () => ({ type: 'text', text: outputText, detectedKind: 'JSON' }),
+          },
+        ]
+      : [],
+    [parsed.valid, outputText]
+  );
 
   const handleFormatClick = (spaces: 2 | 4) => {
     setIndent(spaces);

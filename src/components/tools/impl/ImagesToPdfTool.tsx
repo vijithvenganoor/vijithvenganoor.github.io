@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PDFDocument, PageSizes } from 'pdf-lib';
 import { ArrowUp, ArrowDown, Trash2, FileDown } from 'lucide-react';
 import { DropZone, ToolPanel } from '../ToolUI';
 import { downloadBlob, formatBytes } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 interface ImageItem {
   id: string;
@@ -43,6 +44,14 @@ export default function ImagesToPdfTool() {
   const [pageSize, setPageSize] = useState<PageSizeOption>('a4-portrait');
   const [marginPt, setMarginPt] = useState(24);
   const [building, setBuilding] = useState(false);
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'file' && payload.files?.length) {
+      handleFiles(payload.files);
+    }
+  }, [consumeTransferPayload]);
 
   const handleFiles = (files: File[]) => {
     const valid = files.filter((f) => f.type.startsWith('image/'));

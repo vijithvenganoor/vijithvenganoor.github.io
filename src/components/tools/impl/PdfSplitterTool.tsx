@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { Scissors, AlertCircle, FileCheck2 } from 'lucide-react';
 import { DropZone, ToolPanel } from '../ToolUI';
 import { downloadBlob, formatBytes } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
+import { useToolChain } from '../ToolShell';
 
 function parsePageRanges(spec: string, maxPages: number): { pages: number[]; error: string | null } {
   const trimmed = spec.trim();
@@ -56,6 +58,31 @@ export default function PdfSplitterTool() {
   const [rangeInput, setRangeInput] = useState('1');
   const [loadError, setLoadError] = useState<string | null>(null);
   const [extracting, setExtracting] = useState(false);
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'file' && payload.files?.[0]) {
+      handleFiles([payload.files[0]]);
+    }
+  }, [consumeTransferPayload]);
+
+  useToolChain(
+    pdfBytes && fileMeta
+      ? [
+          {
+            label: 'Open in PDF Studio →',
+            targetSlug: 'pdf-studio',
+            getPayload: () => ({
+              type: 'file',
+              files: [new File([new Uint8Array(pdfBytes)], fileMeta.name, { type: 'application/pdf' })],
+              detectedKind: 'PDF Document',
+            }),
+          },
+        ]
+      : [],
+    [pdfBytes, fileMeta]
+  );
 
   const handleFiles = async (files: File[]) => {
     const f = files[0];

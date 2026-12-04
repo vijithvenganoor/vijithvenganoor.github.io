@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Sparkles } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 function splitWords(input: string): string[] {
   return input
@@ -54,6 +55,14 @@ const CASES = [
 export default function CaseConverterTool() {
   const [input, setInput] = useState('portfolioRebalanceEngine\nswing_trade_calculator\nMasculine Watercolor Studio');
   const [selectedCase, setSelectedCase] = useState<(typeof CASES)[number]['id']>('snake');
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'text' && payload.text) {
+      setInput(payload.text);
+    }
+  }, [consumeTransferPayload]);
 
   const allOutputs = useMemo(() => {
     const lines = input.split('\n');

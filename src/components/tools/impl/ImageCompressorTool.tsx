@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
 import { DropZone, ToolPanel } from '../ToolUI';
 import { downloadBlob, formatBytes } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
+import { useToolChain } from '../ToolShell';
 
 export default function ImageCompressorTool() {
   const [file, setFile] = useState<File | null>(null);
@@ -20,6 +22,8 @@ export default function ImageCompressorTool() {
     height: number;
   } | null>(null);
 
+  const { consumeTransferPayload } = useToolTransfer();
+
   const handleFile = (files: File[]) => {
     const f = files[0];
     if (!f || !f.type.startsWith('image/')) return;
@@ -31,6 +35,47 @@ export default function ImageCompressorTool() {
     };
     img.src = url;
   };
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'file' && payload.files?.[0]) {
+      handleFile([payload.files[0]]);
+    }
+  }, [consumeTransferPayload]);
+
+  useToolChain(
+    file && compressed
+      ? [
+          {
+            label: 'Convert Format →',
+            targetSlug: 'image-converter',
+            getPayload: () => {
+              const ext = outputFormat === 'image/webp' ? 'webp' : 'jpg';
+              const base = file.name.replace(/\.[^.]+$/, '');
+              return {
+                type: 'file',
+                files: [new File([compressed.blob], `${base}-compressed.${ext}`, { type: outputFormat })],
+                detectedKind: 'Image',
+              };
+            },
+          },
+          {
+            label: 'Merge to PDF →',
+            targetSlug: 'images-to-pdf',
+            getPayload: () => {
+              const ext = outputFormat === 'image/webp' ? 'webp' : 'jpg';
+              const base = file.name.replace(/\.[^.]+$/, '');
+              return {
+                type: 'file',
+                files: [new File([compressed.blob], `${base}-compressed.${ext}`, { type: outputFormat })],
+                detectedKind: 'Image',
+              };
+            },
+          },
+        ]
+      : [],
+    [file, compressed, outputFormat]
+  );
 
   useEffect(() => {
     if (!file || !origInfo) return;

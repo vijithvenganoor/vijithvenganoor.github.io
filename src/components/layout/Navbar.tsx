@@ -171,7 +171,7 @@ export default function Navbar() {
             }`}
           >
             <Wrench className="w-3 h-3 shrink-0" />
-            <span>Tools (34)</span>
+            <span>Tools (44)</span>
           </Link>
 
           <button
@@ -227,7 +227,7 @@ export default function Navbar() {
                   <span>Tools (Utility Suite)</span>
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sage-700 text-parchment-50 font-semibold">
-                  34 Tools
+                  44 Tools
                 </span>
               </Link>
             ) : link.isFocus ? (

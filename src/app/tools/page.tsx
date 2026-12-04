@@ -4,14 +4,14 @@ import JsonLd from '@/components/JsonLd';
 import { TOOLS_REGISTRY } from '@/lib/toolsRegistry';
 
 export const metadata: Metadata = {
-  title: 'Browser Utility Suite — 34 Offline Client-Side Tools | Vijith V S',
+  title: 'Browser Utility Suite — 44 Offline Client-Side Tools | Vijith V S',
   description:
-    'A fast, ad-free, 100% client-side daily toolkit featuring 34 developer, image, SVG, PDF, media, and Indian finance utilities running locally in your browser.',
+    'A fast, ad-free, 100% client-side daily toolkit featuring 44 developer, image, SVG, PDF, media, and Indian finance utilities running locally in your browser.',
   alternates: {
     canonical: '/tools/',
   },
   openGraph: {
-    title: 'Browser Utility Suite — 34 Offline Client-Side Tools | Vijith V S',
+    title: 'Browser Utility Suite — 44 Offline Client-Side Tools | Vijith V S',
     description:
       'Fast, ad-free developer, image, PDF, media, and Indian finance utilities running 100% locally in your browser.',
     url: 'https://vijithvenganoor.github.io/tools/',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Browser Utility Suite — 34 Offline Client-Side Tools | Vijith V S',
+    title: 'Browser Utility Suite — 44 Offline Client-Side Tools | Vijith V S',
     description:
       'Fast, ad-free developer, image, PDF, media, and Indian finance utilities running 100% locally in your browser.',
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const TOOLS_COLLECTION_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Browser Utility Suite — 34 Client-Side Tools',
+  name: 'Browser Utility Suite — 44 Client-Side Tools',
   description:
     'A 100% client-side daily toolkit featuring developer, image, PDF, text & media, and Indian finance utilities running locally in your browser.',
   url: 'https://vijithvenganoor.github.io/tools/',

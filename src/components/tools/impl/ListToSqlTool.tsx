@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Download, Sparkles } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
 import { downloadTextFile } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 type OutputMode = 'sql-in' | 'sql-insert' | 'json';
 
@@ -21,6 +22,16 @@ export default function ListToSqlTool() {
   const [numericMode, setNumericMode] = useState(false);
   const [tableName, setTableName] = useState('watchlist_stocks');
   const [columnName, setColumnName] = useState('symbol');
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (!payload) return;
+    if (payload.type === 'text' && payload.text) setInput(payload.text);
+    else if (payload.type === 'file' && payload.files?.[0]) {
+      payload.files[0].text().then((t) => setInput(t)).catch(() => {});
+    }
+  }, [consumeTransferPayload]);
 
   const items = useMemo(() => {
     const raw = input

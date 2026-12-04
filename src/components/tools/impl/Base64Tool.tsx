@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowLeftRight, Download, Sparkles, AlertCircle } from 'lucide-react';
 import { CopyButton, DropZone, ToolPanel } from '../ToolUI';
 import { downloadTextFile, formatBytes } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 function encodeUtf8Base64(text: string): string {
   const bytes = new TextEncoder().encode(text);
@@ -27,6 +28,20 @@ export default function Base64Tool() {
   const [plainInput, setPlainInput] = useState('Vijith V S — Kochi, Kerala 🌴');
   const [fileDataUri, setFileDataUri] = useState('');
   const [fileMeta, setFileMeta] = useState<{ name: string; size: number; type: string } | null>(null);
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (!payload) return;
+    if (payload.type === 'text' && payload.text) {
+      setTab('text');
+      setDirection('decode');
+      setPlainInput(payload.text.trim());
+    } else if (payload.type === 'file' && payload.files?.[0]) {
+      setTab('file');
+      handleFileDrop([payload.files[0]]);
+    }
+  }, [consumeTransferPayload]);
 
   const { output, error } = (() => {
     if (!plainInput) return { output: '', error: null as string | null };

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { CheckCircle2, XCircle, Sparkles } from 'lucide-react';
 import { CopyButton, DropZone, ToolPanel } from '../ToolUI';
 import { formatBytes } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 const ALGOS = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'] as const;
 type Algo = (typeof ALGOS)[number];
@@ -27,6 +28,20 @@ export default function HashGeneratorTool() {
     'SHA-384': '',
     'SHA-512': '',
   });
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (!payload) return;
+    if (payload.type === 'text' && payload.text) {
+      setMode('text');
+      setTextInput(payload.text);
+    } else if (payload.type === 'file' && payload.files?.[0]) {
+      setMode('file');
+      handleFile([payload.files[0]]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [consumeTransferPayload]);
 
   const computeDigests = async (buffer: ArrayBuffer) => {
     const entries = await Promise.all(

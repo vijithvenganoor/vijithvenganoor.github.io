@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Download, ScanText, AlertCircle } from 'lucide-react';
 import { CopyButton, DropZone, ToolPanel } from '../ToolUI';
 import { downloadTextFile } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 export default function OcrImageToTextTool() {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -13,6 +14,15 @@ export default function OcrImageToTextTool() {
   const [running, setRunning] = useState(false);
   const [extractedText, setExtractedText] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'file' && payload.files?.[0]) {
+      handleFiles([payload.files[0]]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [consumeTransferPayload]);
 
   const runOcr = async (file: File, lang: string) => {
     setRunning(true);

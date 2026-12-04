@@ -5,6 +5,8 @@ import JSZip from 'jszip';
 import { Download, Trash2, Archive } from 'lucide-react';
 import { DropZone, ToolPanel } from '../ToolUI';
 import { downloadBlob, formatBytes } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
+import { useToolChain } from '../ToolShell';
 
 type TargetFormat = 'image/webp' | 'image/png' | 'image/jpeg';
 
@@ -81,6 +83,53 @@ export default function ImageConverterTool() {
   const [quality, setQuality] = useState(85);
   const [results, setResults] = useState<ConvertedItem[]>([]);
   const [processing, setProcessing] = useState(false);
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'file' && payload.files?.length) {
+      const valid = payload.files.filter((f) => f.type.startsWith('image/'));
+      if (valid.length > 0) setSourceFiles(valid);
+    }
+  }, [consumeTransferPayload]);
+
+  useToolChain(
+    results.length > 0
+      ? [
+          {
+            label: 'Compress Converted Image →',
+            targetSlug: 'image-compressor',
+            getPayload: () => {
+              const first = results[0];
+              if (!first) return null;
+              const ext = EXT_MAP[targetFormat];
+              const name = `${first.originalName.replace(/\.[^.]+$/, '')}.${ext}`;
+              return {
+                type: 'file',
+                files: [new File([first.convertedBlob], name, { type: targetFormat })],
+                detectedKind: 'Image',
+              };
+            },
+          },
+          {
+            label: 'Frame in Social Studio →',
+            targetSlug: 'social-image-studio',
+            getPayload: () => {
+              const first = results[0];
+              if (!first) return null;
+              const ext = EXT_MAP[targetFormat];
+              const name = `${first.originalName.replace(/\.[^.]+$/, '')}.${ext}`;
+              return {
+                type: 'file',
+                files: [new File([first.convertedBlob], name, { type: targetFormat })],
+                detectedKind: 'Image',
+              };
+            },
+          },
+        ]
+      : [],
+    [results, targetFormat]
+  );
 
   const processBatch = useCallback(
     async (files: File[], fmt: TargetFormat, q: number) => {

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Play, Square, Download } from 'lucide-react';
 import { DropZone, ToolPanel } from '../ToolUI';
 import { downloadBlob } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 function encodeWavFromAudioBuffer(buffer: AudioBuffer, startSec: number, endSec: number): Blob {
   const sampleRate = buffer.sampleRate;
@@ -60,6 +61,15 @@ export default function AudioTrimmerTool() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (payload?.type === 'file' && payload.files?.[0]) {
+      handleFiles([payload.files[0]]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [consumeTransferPayload]);
 
   const stopPlayback = () => {
     try {

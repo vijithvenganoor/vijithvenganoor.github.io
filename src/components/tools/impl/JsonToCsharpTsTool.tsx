@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Download, Sparkles, AlertCircle } from 'lucide-react';
 import { CopyButton, ToolPanel } from '../ToolUI';
 import { downloadTextFile } from '@/lib/toolUtils';
+import { useToolTransfer } from '@/context/ToolTransferContext';
 
 const SAMPLE_JSON = `{
   "orderId": "ORD-2026-8841",
@@ -158,6 +159,16 @@ export default function JsonToCsharpTsTool() {
   const [useNullable, setUseNullable] = useState(true);
   const [tsKind, setTsKind] = useState<'interface' | 'type'>('interface');
   const [activeTab, setActiveTab] = useState<'both' | 'csharp' | 'typescript'>('both');
+  const { consumeTransferPayload } = useToolTransfer();
+
+  useEffect(() => {
+    const payload = consumeTransferPayload();
+    if (!payload) return;
+    if (payload.type === 'text' && payload.text) setJsonInput(payload.text);
+    else if (payload.type === 'file' && payload.files?.[0]) {
+      payload.files[0].text().then((t) => setJsonInput(t)).catch(() => {});
+    }
+  }, [consumeTransferPayload]);
 
   const parsed = useMemo(() => {
     if (!jsonInput.trim()) return { ok: false as const, error: 'Paste a JSON object or array.' };
