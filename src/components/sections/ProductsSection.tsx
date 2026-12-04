@@ -8,7 +8,6 @@ import {
   Smartphone,
   TrendingUp,
   MapPin,
-  Moon,
   Gamepad2,
   Compass,
   Code2,
@@ -32,7 +31,7 @@ interface Product {
   accentColor: string;
   githubUrl?: string;
   liveUrl?: string;
-  playStoreUrl?: string;
+  liveLabel?: string;
 }
 
 const PRODUCTS: Product[] = [
@@ -54,69 +53,29 @@ const PRODUCTS: Product[] = [
       'Graduated intervention ladder from subtle reminders to fullscreen focus locks.',
       'Zero cloud dependency: 100% private on-device SQLite database.',
     ],
-    liveUrl: 'https://github.com/vijithvenganoor',
-    githubUrl: 'https://github.com/vijithvenganoor',
+    liveUrl: 'https://play.google.com/store/apps/details?id=com.vijithvs.bytebuddy',
+    liveLabel: 'Get it on Google Play',
   },
   {
     id: 'swingharvest',
     name: 'SwingHarvest',
-    badge: 'TAX AUTOMATION SAAS',
-    tagline: 'Automated tax-loss harvesting & capital gains analytics for Indian swing traders',
+    badge: 'FINTECH ANALYTICS SAAS',
+    tagline: 'Swing trading capital gains analytics & trade ledger intelligence for Indian equities',
     category: 'fintech',
     categoryLabel: 'FinTech & SaaS',
     icon: TrendingUp,
     accentColor: 'border-l-terracotta-600 bg-terracotta-50/60',
     stack: ['Next.js', 'Supabase', 'Cloudflare Pages', 'Cloudflare Workers', 'Tailwind CSS'],
     description:
-      'Engineered specifically for Indian retail equity traders on Zerodha, Groww, and Upstox to identify tax harvesting opportunities before financial year-end, calculating Short-Term and Long-Term Capital Gains (STCG/LTCG) with dividend ledger integration.',
+      'Engineered specifically for Indian retail equity traders on Zerodha, Groww, and Upstox to analyze realized Short-Term and Long-Term Capital Gains (STCG/LTCG), track swing trade expectancy, and reconcile multi-broker dividend ledgers.',
     features: [
       'Automated broker contract note parsing and trade ledger normalization.',
-      'Real-time FIFO/weighted average tax liability calculator factoring Section 111A and 112A rules.',
-      'Tax-loss harvesting simulator highlighting offsetting opportunities against realized gains.',
+      'Real-time FIFO/weighted average capital gains calculator factoring Section 111A and 112A rules.',
+      'Interactive trade journal analytics covering win rate, R-multiples, and drawdown.',
       'Deployed on Cloudflare Workers edge network with Supabase Row Level Security.',
     ],
-    liveUrl: 'https://github.com/vijithvenganoor',
-    githubUrl: 'https://github.com/vijithvenganoor',
-  },
-  {
-    id: 'moment-milestone',
-    name: 'Moment & Milestone Studio',
-    badge: 'CUSTOM ASTRONOMY & MAP STUDIO',
-    tagline: 'High-res street maps and night-sky star charts with automated print fulfillment',
-    category: 'web',
-    categoryLabel: 'Creative & Web',
-    icon: Moon,
-    accentColor: 'border-l-amber-600 bg-amber-50/60',
-    stack: ['Next.js', 'MapLibre GL', 'Custom Ephemeris Renderer', 'Qikink API', 'Vector SVG'],
-    description:
-      'An e-commerce personalization studio where users craft museum-quality vector star charts calculated from astronomical date coordinates, paired with custom street-grid maps and automated print-on-demand fulfillment.',
-    features: [
-      'Sub-second mathematical rendering of star coordinates and constellations for any historical date.',
-      'Vector tile styling with custom parchment, noir, and terracotta aesthetic presets.',
-      'Automated order pipeline connecting print-ready 300 DPI PDF generation to Qikink fulfillment APIs.',
-      'Client-side real-time live preview with interactive zoom and coordinate tuning.',
-    ],
-    liveUrl: 'https://github.com/vijithvenganoor',
-    githubUrl: 'https://github.com/vijithvenganoor',
-  },
-  {
-    id: 'ai-astrology',
-    name: 'AI Astrology & Swiss Ephemeris Engine',
-    badge: 'PRECISION HOROSCOPE & AI MEMORY',
-    tagline: 'Deterministic celestial mechanics combined with conversational AI memory',
-    category: 'mobile',
-    categoryLabel: 'Mobile & AI Companion',
-    icon: Sparkles,
-    accentColor: 'border-l-purple-600 bg-purple-50/60',
-    stack: ['Expo React Native', '.NET Core Swiss Ephemeris', 'Async AI Pipeline', 'Vector Store'],
-    description:
-      'A cross-platform mobile application combining the gold-standard C# Swiss Ephemeris library for planetary degree calculation with an asynchronous conversational AI memory pipeline for continuous life insights.',
-    features: [
-      'Sub-arcsecond celestial longitude and latitude planetary calculations in .NET.',
-      'Long-term context memory pipeline linking life milestones to planetary transits.',
-      'Native fluid UI with custom astrological mandala chart drawing.',
-    ],
-    githubUrl: 'https://github.com/vijithvenganoor',
+    liveUrl: 'https://swingharvest.com',
+    liveLabel: 'Open Live Project',
   },
   {
     id: 'toms-adventure',
@@ -135,7 +94,8 @@ const PRODUCTS: Product[] = [
       'Custom level tilemaps, particle systems, and retro audio design.',
       'Published and maintained on Google Play Store with thousands of level plays.',
     ],
-    playStoreUrl: 'https://github.com/vijithvenganoor',
+    liveUrl: 'https://play.google.com/store/apps/details?id=com.vijithvs.tomsadventureworld',
+    liveLabel: 'Get it on Google Play',
   },
   {
     id: 'azhimala-guide',
@@ -155,6 +115,7 @@ const PRODUCTS: Product[] = [
       'Automated edge deployment via Cloudflare Pages with zero server overhead.',
     ],
     liveUrl: 'https://azhimalaguide.com',
+    liveLabel: 'Open Live Project',
   },
   {
     id: 'queryhelper',
@@ -201,7 +162,7 @@ export default function ProductsSection() {
             Indie Products &amp; <span className="font-serif italic font-normal text-forest-700">Digital Builds</span>
           </h2>
           <p className="text-charcoal-500 max-w-2xl text-sm sm:text-base leading-relaxed">
-            From native Android wellbeing companions with on-screen pet state machines to Indian equity tax-loss harvesting engines and astronomy studios.
+            From native Android wellbeing companions with on-screen pet state machines to swing-trading analytics platforms and coastal travel portals.
           </p>
         </div>
 
@@ -409,30 +370,32 @@ export default function ProductsSection() {
             </div>
 
             {/* Actions */}
-            <div className="pt-4 border-t border-parchment-300 flex items-center justify-end gap-3">
-              {selectedProduct.githubUrl && (
-                <a
-                  href={selectedProduct.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-parchment-200 hover:bg-parchment-300 text-charcoal-900 text-xs font-mono font-semibold transition-colors"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                  <span>GitHub Repository</span>
-                </a>
-              )}
-              {selectedProduct.liveUrl && (
-                <a
-                  href={selectedProduct.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 text-xs font-mono font-semibold transition-colors"
-                >
-                  <span>Open Live Project</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
-            </div>
+            {(selectedProduct.githubUrl || selectedProduct.liveUrl) && (
+              <div className="pt-4 border-t border-parchment-300 flex flex-wrap items-center justify-end gap-3">
+                {selectedProduct.githubUrl && (
+                  <a
+                    href={selectedProduct.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-parchment-200 hover:bg-parchment-300 text-charcoal-900 text-xs font-mono font-semibold transition-colors"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    <span>GitHub Repository</span>
+                  </a>
+                )}
+                {selectedProduct.liveUrl && (
+                  <a
+                    href={selectedProduct.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 text-xs font-mono font-semibold transition-colors"
+                  >
+                    <span>{selectedProduct.liveLabel || 'Open Live Project'}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

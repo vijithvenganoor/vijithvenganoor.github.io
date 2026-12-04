@@ -42,9 +42,10 @@ export default function ContactFooter() {
   const [status, setStatus] = useState<TerminalStatus>('idle');
   const [transmitStep, setTransmitStep] = useState<1 | 2>(1);
   const [errorDetail, setErrorDetail] = useState('');
+  const [receiptMeta, setReceiptMeta] = useState<{ ticketId: string; istTime: string } | null>(null);
   const stepTimerRef = useRef<number | null>(null);
 
-  const email = 'vijithvs92@gmail.com';
+  const email = 'vijithagent@gmail.com';
 
   useEffect(() => {
     return () => {
@@ -141,6 +142,17 @@ export default function ContactFooter() {
       }
 
       if (stepTimerRef.current) clearTimeout(stepTimerRef.current);
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const istTime = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).format(new Date());
+      setReceiptMeta({
+        ticketId: `#VJ-${randomDigits}`,
+        istTime,
+      });
       setName('');
       setSenderEmail('');
       setTopic('Collaboration / Indie Build');
@@ -179,9 +191,8 @@ export default function ContactFooter() {
             </h3>
 
             <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed">
-              Whether you want to discuss enterprise wealth management rebalancing architectures in
-              .NET, jam on indie AI/mobile apps, or grab a pour-over coffee in Kochi—my inbox is
-              always open.
+              Whether you want to discuss scalable .NET backend architectures, collaborate on indie
+              AI/mobile apps, or grab a pour-over coffee in Kochi—my inbox is always open.
             </p>
 
             <div className="space-y-3 pt-2">
@@ -241,7 +252,9 @@ export default function ContactFooter() {
                       <span>[200 OK] Payload delivered to Vijith&apos;s inbox.</span>
                     </div>
                     <p className="text-xs text-parchment-300 leading-relaxed break-words">
-                      &gt; Dispatch verified via api.web3forms.com. Expect a reply soon.
+                      &gt; Ticket {receiptMeta?.ticketId ?? '#VJ-1024'} logged • Routed to Kochi
+                      inbox ({receiptMeta?.istTime ? `${receiptMeta.istTime} IST` : 'IST'}). Expect
+                      a reply soon.
                     </p>
                   </div>
 

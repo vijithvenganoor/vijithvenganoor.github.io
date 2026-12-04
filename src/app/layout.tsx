@@ -7,23 +7,22 @@ import { ToolTransferProvider } from '@/context/ToolTransferContext';
 import ArcadeWindow from '@/components/games/ArcadeWindow';
 import CommandPalette from '@/components/tools/CommandPalette';
 import Analytics from '@/components/Analytics';
+import PwaRegistrar from '@/components/providers/PwaRegistrar';
 
 export const metadata: Metadata = {
   title: 'Vijith V S | Senior Software Engineer & Indie Product Builder',
   description:
-    'Senior Software Engineer at RedBlack Software (Infopark Kochi). Enterprise WealthTech in .NET, automated portfolio rebalancing, high-scale financial engines, and shipping AI & mobile apps.',
+    'Senior Software Engineer at RedBlack Software (Infopark Kochi). Enterprise financial platforms in .NET Core, high-throughput SQL Server backend systems, and shipping AI & mobile apps.',
   keywords: [
     'Vijith V S',
     'Vijith Venganoor',
     'Senior Software Engineer',
     'RedBlack Software',
-    'Intelliflo',
     'Infopark Kochi',
     'Kerala Software Engineer',
     'C#',
     '.NET Core',
-    'WealthTech',
-    'Portfolio Rebalancing',
+    'Backend Systems',
     'React Native',
     'Next.js',
     'Three.js',
@@ -34,13 +33,19 @@ export const metadata: Metadata = {
   authors: [{ name: 'Vijith V S', url: 'https://vijithvenganoor.github.io/' }],
   creator: 'Vijith V S',
   metadataBase: new URL('https://vijithvenganoor.github.io'),
+  manifest: '/manifest.json',
   alternates: {
     canonical: '/',
+    types: {
+      'application/rss+xml': [
+        { url: '/feed.xml', title: 'Vijith V S — Engineering Notes' },
+      ],
+    },
   },
   openGraph: {
     title: 'Vijith V S — Senior Software Engineer & Indie Product Builder',
     description:
-      'Enterprise WealthTech in .NET by day. Shipping AI apps, SaaS tools, and serverless products by night from Kochi, Kerala.',
+      'Enterprise financial platforms in .NET by day. Shipping AI apps, SaaS tools, and serverless products by night from Kochi, Kerala.',
     url: 'https://vijithvenganoor.github.io/',
     siteName: 'Vijith V S Portfolio',
     locale: 'en_US',
@@ -50,7 +55,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Vijith V S — Senior Software Engineer & Indie Product Builder',
     description:
-      'Enterprise WealthTech in .NET by day. Shipping AI apps, SaaS tools, and serverless products by night from Kochi, Kerala.',
+      'Enterprise financial platforms in .NET by day. Shipping AI apps, SaaS tools, and serverless products by night from Kochi, Kerala.',
     creator: '@vijithvs',
   },
   robots: {
@@ -61,13 +66,17 @@ export const metadata: Metadata = {
     google: 'Y4_PDW7jBsl2BMC9Pw1n2Pbc8hPkVDREW0kf40_ErT0',
   },
   icons: {
-    icon: '/favicon.svg',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: '/icons/icon-192.png',
     shortcut: '/favicon.svg',
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#FAF7F2',
+  themeColor: '#18181B',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -90,6 +99,7 @@ export default function RootLayout({
                 <ArcadeWindow />
                 <CommandPalette />
                 <Analytics />
+                <PwaRegistrar />
               </ArcadeProvider>
             </ToolTransferProvider>
           </CommandPaletteProvider>

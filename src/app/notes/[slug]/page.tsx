@@ -5,6 +5,7 @@ import Navbar from '@/components/layout/Navbar';
 import ContactFooter from '@/components/sections/ContactFooter';
 import JsonLd from '@/components/JsonLd';
 import NoteBodyClient from '@/components/notes/NoteBodyClient';
+import NoteShareBar from '@/components/notes/NoteShareBar';
 import {
   getAllNoteSlugs,
   getNoteBySlug,
@@ -204,6 +205,9 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
 
             {/* Compiled Sanitized Markdown Body */}
             <NoteBodyClient html={article.html} />
+
+            {/* Share Bar */}
+            <NoteShareBar title={article.title} slug={article.slug} />
 
             {/* Related Live Tools Cards */}
             {relatedToolDefs.length > 0 && (

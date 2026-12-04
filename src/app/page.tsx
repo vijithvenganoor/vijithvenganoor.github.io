@@ -12,6 +12,7 @@ const PERSON_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Vijith VS',
+  email: 'vijithagent@gmail.com',
   url: 'https://vijithvenganoor.github.io/',
   jobTitle: 'Senior Software Engineer & Indie Product Builder',
   worksFor: {
@@ -31,7 +32,7 @@ const PERSON_SCHEMA = {
     'React Native',
     'Kotlin',
     'Cloudflare Workers',
-    'Enterprise WealthTech',
+    'Enterprise Backend Systems',
     'Android App Development',
   ],
   sameAs: [

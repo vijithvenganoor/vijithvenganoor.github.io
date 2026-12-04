@@ -32,18 +32,17 @@ const TECH_CLUSTERS = [
     skills: [
       { name: 'C# / .NET Core', category: 'Core Language', highlight: true },
       { name: '.NET Web APIs & Microservices', category: 'Architecture', highlight: true },
-      { name: 'Automated Portfolio Rebalancing', category: 'WealthTech', highlight: true },
-      { name: 'Tax-Aware Trading Engines', category: 'WealthTech', highlight: true },
+      { name: 'High-Throughput Batch Pipelines', category: 'Backend', highlight: true },
+      { name: 'Distributed Caching & Resilience', category: 'Reliability', highlight: true },
       { name: 'ASP.NET MVC', category: 'Framework' },
       { name: 'ADO.NET High-Perf Data Access', category: 'Database' },
       { name: 'SQL Server & Query Optimization', category: 'Database', highlight: true },
       { name: 'PostgreSQL', category: 'Database' },
-      { name: 'Swiss Ephemeris Astronomical Engine', category: 'Precision Math', highlight: true },
     ],
     architectureHighlights: [
-      'Engineered automated rebalancing pipelines handling high-volume equity and mutual fund rebalancing for institutional RIAs.',
-      'Designed tax-loss harvesting engines calculating wash-sale rules, short-term vs long-term capital gains, and tax drag mitigation.',
-      'Refactored legacy stored procedures and query pipelines into ultra-fast zero-allocation data querying routines.',
+      'Reduced core .NET Web API latency under high institutional concurrency via async pipeline optimization and distributed caching.',
+      'Tuned high-throughput SQL Server queries, composite indexes, and legacy stored procedures for predictable batch execution.',
+      'Refactored hot data-access paths into zero-allocation ADO.NET and Span<T> routines backed by automated regression suites.',
     ],
   },
   {
@@ -66,7 +65,7 @@ const TECH_CLUSTERS = [
     ],
     architectureHighlights: [
       'Developed foreground floating Android companion overlay with Kotlin WindowManager and state machines in ByteBuddy.',
-      'Built custom interactive 3D WebGL experiences and SVG star-chart generators with sub-second vector renders.',
+      'Built custom interactive 3D WebGL experiences, GLSL cinemagraph shaders, and offline HTML5 Canvas tools.',
       'Architected cross-platform mobile apps with offline-first SQLite synchronization and seamless background telemetry.',
     ],
   },
@@ -90,7 +89,7 @@ const TECH_CLUSTERS = [
     architectureHighlights: [
       'Deployed zero-cold-start edge APIs on Cloudflare Workers handling global requests with <30ms latency.',
       'Created self-hosted n8n workflows connecting transactional WhatsApp alerts, payment webhooks, and customer notifications.',
-      'Integrated local and cloud LLM memory pipelines for conversational context recall in astrology and productivity apps.',
+      'Integrated local and cloud LLM memory pipelines for conversational context recall in mobile companion and productivity apps.',
     ],
   },
 ];
@@ -113,7 +112,7 @@ export default function EngineeringSection() {
           Enterprise Systems &amp; <span className="font-serif italic font-normal text-terracotta-600">Technical Arsenal</span>
         </h2>
         <p className="text-charcoal-500 max-w-2xl text-sm sm:text-base leading-relaxed">
-          Over a decade of architecting high-reliability wealth management engines in enterprise .NET, combined with modern TypeScript, Android native overlays, and edge serverless ecosystems.
+          Over a decade of architecting high-reliability financial systems in enterprise .NET, combined with modern TypeScript, Android native overlays, and edge serverless ecosystems.
         </p>
       </div>
 
@@ -138,36 +137,36 @@ export default function EngineeringSection() {
               <span className="text-forest-700 font-serif italic font-normal">@ RedBlack Software</span>
             </h3>
             <p className="text-xs font-mono text-charcoal-500 uppercase tracking-wider">
-              (Formerly Intelliflo // Enterprise WealthTech &amp; Portfolio Management)
+              (Enterprise Financial Platforms &amp; .NET Backend Systems)
             </p>
 
             <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed pt-1">
-              Driving core architecture for institutional wealth management platforms. Spearheading the development of automated portfolio rebalancing engines, high-scale trade generation pipelines, and tax-loss harvesting engines that power billions of dollars in client assets.
+              Driving core backend architecture for institutional financial platforms. Engineering high-scale C# / .NET Core Web APIs, low-latency batch processing pipelines, and high-throughput SQL Server data layers.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-parchment-50/80 border border-parchment-300/80">
                 <CheckCircle2 className="w-4 h-4 text-forest-700 mt-0.5 shrink-0" />
                 <span className="text-xs text-charcoal-700 font-medium">
-                  Deterministic rebalancing algorithms with multi-account householding.
+                  C# .NET Core Web APIs &amp; microservices optimized for low-latency throughput.
                 </span>
               </div>
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-parchment-50/80 border border-parchment-300/80">
                 <CheckCircle2 className="w-4 h-4 text-forest-700 mt-0.5 shrink-0" />
                 <span className="text-xs text-charcoal-700 font-medium">
-                  Tax-aware trading engine factoring wash-sale constraints and capital gains.
+                  Asynchronous batch &amp; event-driven processing pipelines at enterprise scale.
                 </span>
               </div>
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-parchment-50/80 border border-parchment-300/80">
                 <CheckCircle2 className="w-4 h-4 text-forest-700 mt-0.5 shrink-0" />
                 <span className="text-xs text-charcoal-700 font-medium">
-                  C# .NET Core Web APIs optimized for low-latency batch processing.
+                  High-throughput SQL Server database tuning, indexing &amp; execution plan optimization.
                 </span>
               </div>
               <div className="flex items-start gap-2.5 p-3 rounded-xl bg-parchment-50/80 border border-parchment-300/80">
                 <CheckCircle2 className="w-4 h-4 text-forest-700 mt-0.5 shrink-0" />
                 <span className="text-xs text-charcoal-700 font-medium">
-                  High-throughput SQL Server database tuning &amp; execution plans.
+                  Zero-allocation ADO.NET &amp; Span&lt;T&gt; data access with automated regression suites.
                 </span>
               </div>
             </div>
@@ -180,10 +179,10 @@ export default function EngineeringSection() {
                 Enterprise Domain
               </div>
               <div className="text-sm font-bold text-charcoal-900">
-                Wealth Management &amp; Institutional Rebalancing
+                Enterprise Financial Platforms
               </div>
               <div className="text-xs text-charcoal-600">
-                Tax-loss harvesting, model portfolio alignment, and order generation.
+                Core backend services, high-volume data pipelines, and resilient API integrations.
               </div>
             </div>
 

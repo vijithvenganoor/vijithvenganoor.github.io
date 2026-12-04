@@ -101,7 +101,7 @@ export default function HeroSection() {
             </div>
             <div className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-parchment-200/80 border border-parchment-300 text-[11px] font-mono text-charcoal-700 whitespace-nowrap">
               <Flame className="w-3.5 h-3.5 text-amber-600" />
-              <span>7+ Indie Products</span>
+              <span>5+ Indie Products</span>
             </div>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function HeroSection() {
         <div className="flex items-center gap-2 min-w-0">
           <span className="w-2 h-2 rounded-full bg-sage-700 shrink-0" />
           <span className="font-medium text-charcoal-600 truncate">
-            Enterprise .NET &amp; High-Frequency Rebalancing
+            Enterprise .NET &amp; High-Throughput Backend Systems
           </span>
         </div>
         <button

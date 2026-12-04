@@ -1,0 +1,54 @@
+{
+  "name": "Vijith V S — Engineering & Utility Suite",
+  "short_name": "Vijith Suite",
+  "description": "Senior Software Engineer portfolio, 44 offline browser developer/media tools, WebGL Focus Studio, and Engineering Notes.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#18181B",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Utility Suite",
+      "short_name": "Tools",
+      "description": "44 offline zero-backend browser tools",
+      "url": "/tools/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Focus Studio",
+      "short_name": "Focus",
+      "description": "WebGL cinemagraph scenes & ambient soundscapes",
+      "url": "/focus/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Engineering Notes",
+      "short_name": "Notes",
+      "description": "Technical architecture & build logs",
+      "url": "/notes/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
