@@ -10,9 +10,9 @@ import Analytics from '@/components/Analytics';
 import PwaRegistrar from '@/components/providers/PwaRegistrar';
 
 export const metadata: Metadata = {
-  title: 'Vijith V S | Senior Software Engineer & Indie Product Builder',
+  title: 'Vijith V S | Systems, Mobile & AI Product Engineer',
   description:
-    'Senior Software Engineer at RedBlack Software (Infopark Kochi). Enterprise financial platforms in .NET Core, high-throughput SQL Server backend systems, and shipping AI & mobile apps.',
+    'Architecting high-throughput .NET backends, native Android experiences, and zero-backend AI web tools from zero to production.',
   keywords: [
     'Vijith V S',
     'Vijith Venganoor',
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Vijith V S — Senior Software Engineer & Indie Product Builder',
+    title: 'Vijith V S — Systems, Mobile & AI Product Engineer',
     description:
-      'Enterprise financial platforms in .NET by day. Shipping AI apps, SaaS tools, and serverless products by night from Kochi, Kerala.',
+      'Architecting high-throughput .NET backends, native Android experiences, and zero-backend AI web tools from zero to production.',
     url: 'https://vijithvenganoor.github.io/',
     siteName: 'Vijith V S Portfolio',
     locale: 'en_US',
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vijith V S — Senior Software Engineer & Indie Product Builder',
+    title: 'Vijith V S — Systems, Mobile & AI Product Engineer',
     description:
-      'Enterprise financial platforms in .NET by day. Shipping AI apps, SaaS tools, and serverless products by night from Kochi, Kerala.',
+      'Architecting high-throughput .NET backends, native Android experiences, and zero-backend AI web tools from zero to production.',
     creator: '@vijithvs',
   },
   robots: {

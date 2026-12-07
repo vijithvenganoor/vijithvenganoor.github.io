@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vijith-suite-v1';
+const CACHE_NAME = 'vijith-suite-v2';
 
 const TOOL_SLUGS = [
   'json-formatter',

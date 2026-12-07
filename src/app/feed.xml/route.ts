@@ -44,7 +44,7 @@ ${categoriesXml}
   <channel>
     <title>Vijith V S — Engineering Notes</title>
     <link>${BASE_URL}/notes/</link>
-    <description>Practical lessons on .NET backend architecture, Android native overlays, AI workflows, and zero-backend web engineering.</description>
+    <description>Practical lessons on distributed systems, .NET backend architecture, Android native overlays, AI workflows, and zero-backend web engineering.</description>
     <language>en-us</language>
     <lastBuildDate>${buildDate}</lastBuildDate>
     <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />

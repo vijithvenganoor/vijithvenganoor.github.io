@@ -14,7 +14,7 @@ const PERSON_SCHEMA = {
   name: 'Vijith VS',
   email: 'vijithagent@gmail.com',
   url: 'https://vijithvenganoor.github.io/',
-  jobTitle: 'Senior Software Engineer & Indie Product Builder',
+  jobTitle: 'Systems, Mobile & AI Product Engineer',
   worksFor: {
     '@type': 'Organization',
     name: 'RedBlack Software',

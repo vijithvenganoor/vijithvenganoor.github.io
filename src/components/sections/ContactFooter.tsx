@@ -191,7 +191,7 @@ export default function ContactFooter() {
             </h3>
 
             <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed">
-              Whether you want to discuss scalable .NET backend architectures, collaborate on indie
+              Whether you want to discuss scalable backend architectures, collaborate on indie
               AI/mobile apps, or grab a pour-over coffee in Kochi—my inbox is always open.
             </p>
 

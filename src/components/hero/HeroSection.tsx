@@ -49,8 +49,7 @@ export default function HeroSection() {
 
           {/* Role Subtitle */}
           <div className="font-mono text-[10px] sm:text-sm font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase text-sage-700 leading-snug max-w-md">
-            <span className="md:hidden">SENIOR SOFTWARE ENGINEER • INDIE BUILDER</span>
-            <span className="hidden md:inline">SENIOR SOFTWARE ENGINEER &amp; INDIE PRODUCT BUILDER</span>
+            Systems, Mobile &amp; AI Product Engineer
           </div>
         </div>
 
@@ -62,7 +61,7 @@ export default function HeroSection() {
         {/* Block 3: Bio + Utility Suite Bar + Credential Pills */}
         <div className="min-w-0 max-w-full lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start flex flex-col space-y-3 sm:space-y-5 pb-1 lg:pb-8">
           <p className="text-xs sm:text-base text-charcoal-500 leading-relaxed max-w-lg font-normal">
-            Architecting enterprise WealthTech in <span className="font-semibold text-charcoal-800">.NET</span> by day. Shipping AI apps, SaaS tools, and serverless products by night from Kochi, Kerala.
+            Architecting high-throughput <span className="font-semibold text-charcoal-800">.NET</span> backends, native Android experiences, and zero-backend AI web tools from zero to production.
           </p>
 
           {/* Full-width non-truncated Utility Suite bar */}

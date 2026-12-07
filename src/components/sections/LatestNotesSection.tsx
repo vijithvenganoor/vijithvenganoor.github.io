@@ -25,8 +25,8 @@ export default function LatestNotesSection({ notes }: LatestNotesSectionProps) {
             <span className="font-serif italic font-normal text-terracotta-600">Notes</span>
           </h2>
           <p className="text-sm sm:text-base text-charcoal-600 max-w-2xl">
-            Deep dives into static browser architecture, Android Kotlin overlays, and high-precision
-            .NET financial systems.
+            Deep dives into distributed systems, .NET backend architecture, Android Kotlin overlays,
+            and zero-backend web engineering.
           </p>
         </div>
 
