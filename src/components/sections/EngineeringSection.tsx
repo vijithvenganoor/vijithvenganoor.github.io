@@ -75,7 +75,7 @@ const TECH_CLUSTERS = [
     subtitle: 'Serverless compute, edge data pipelines & local LLM agents',
     icon: Cloud,
     color: 'border-l-amber-600',
-    tagColor: 'bg-amber-50 text-amber-800 border-amber-200',
+    tagColor: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-[#2A2218] dark:text-[#F0C27B] dark:border-[#4A3B28]',
     skills: [
       { name: 'Cloudflare Workers & Pages', category: 'Serverless Edge', highlight: true },
       { name: 'Supabase (Auth, DB, Realtime)', category: 'Backend-as-a-Service', highlight: true },

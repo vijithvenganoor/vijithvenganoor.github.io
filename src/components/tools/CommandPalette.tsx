@@ -11,14 +11,23 @@ import {
   LayoutGrid,
   Home,
   Pin,
+  Sun,
+  Moon,
+  Monitor,
 } from 'lucide-react';
 import { TOOLS_REGISTRY, getCategoryMeta, type ToolDefinition } from '@/lib/toolsRegistry';
 import { getPinnedToolSlugs, getRecentToolSlugs } from '@/lib/toolStorage';
 import { useCommandPalette } from '@/context/CommandPaletteContext';
+import { useTheme } from '@/components/ThemeProvider';
 import { ToolIcon } from './ToolIcon';
+
+type PaletteItem =
+  | { kind: 'theme' }
+  | { kind: 'tool'; tool: ToolDefinition };
 
 export default function CommandPalette() {
   const { isOpen, closePalette } = useCommandPalette();
+  const { theme, resolvedTheme, cycleTheme, mounted } = useTheme();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [pinnedSlugs, setPinnedSlugs] = useState<string[]>([]);
@@ -26,6 +35,17 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+
+  const themeBadgeLabel = !mounted
+    ? 'System'
+    : theme === 'system'
+    ? `System (${resolvedTheme === 'dark' ? 'Dark' : 'Light'})`
+    : theme === 'dark'
+    ? 'Dark'
+    : 'Light';
+
+  const ThemeStatusIcon =
+    !mounted || theme === 'system' ? Monitor : theme === 'dark' ? Moon : Sun;
 
   useEffect(() => {
     if (isOpen) {
@@ -37,8 +57,12 @@ export default function CommandPalette() {
     }
   }, [isOpen]);
 
-  const results = useMemo(() => {
+  const items: PaletteItem[] = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const themeHaystack = 'switch theme light dark system warm espresso appearance mode color';
+    const matchesTheme =
+      q.length > 0 && q.split(/\s+/).every((part) => themeHaystack.includes(part));
+
     if (!q) {
       // Prioritize pinned & recent tools first, then remaining registry
       const prioritySet = new Set([...pinnedSlugs, ...recentSlugs]);
@@ -48,14 +72,16 @@ export default function CommandPalette() {
         if (found) prioritized.push(found);
       });
       const rest = TOOLS_REGISTRY.filter((t) => !prioritySet.has(t.slug));
-      return [...prioritized, ...rest];
+      return [...prioritized, ...rest].map((tool) => ({ kind: 'tool' as const, tool }));
     }
 
-    return TOOLS_REGISTRY.filter((tool) => {
+    const matchingTools: PaletteItem[] = TOOLS_REGISTRY.filter((tool) => {
       const cat = getCategoryMeta(tool.category);
       const haystack = `${tool.title} ${tool.shortTitle} ${tool.slug} ${tool.description} ${cat.label} ${tool.keywords.join(' ')}`.toLowerCase();
       return q.split(/\s+/).every((part) => haystack.includes(part));
-    });
+    }).map((tool) => ({ kind: 'tool' as const, tool }));
+
+    return matchesTheme ? [{ kind: 'theme' as const }, ...matchingTools] : matchingTools;
   }, [query, pinnedSlugs, recentSlugs]);
 
   useEffect(() => {
@@ -81,19 +107,24 @@ export default function CommandPalette() {
     }
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setSelectedIndex((prev) => (results.length === 0 ? 0 : (prev + 1) % results.length));
+      setSelectedIndex((prev) => (items.length === 0 ? 0 : (prev + 1) % items.length));
       return;
     }
     if (e.key === 'ArrowUp') {
       e.preventDefault();
       setSelectedIndex((prev) =>
-        results.length === 0 ? 0 : (prev - 1 + results.length) % results.length
+        items.length === 0 ? 0 : (prev - 1 + items.length) % items.length
       );
       return;
     }
-    if (e.key === 'Enter' && results[selectedIndex]) {
+    if (e.key === 'Enter' && items[selectedIndex]) {
       e.preventDefault();
-      navigateTo(`/tools/${results[selectedIndex].slug}/`);
+      const selected = items[selectedIndex];
+      if (selected.kind === 'theme') {
+        cycleTheme();
+      } else {
+        navigateTo(`/tools/${selected.tool.slug}/`);
+      }
     }
   };
 
@@ -101,7 +132,7 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] sm:pt-[14vh] px-4 bg-charcoal-900/55 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] sm:pt-[14vh] px-4 bg-[#18181B]/55 dark:bg-black/75 backdrop-blur-sm"
       onClick={closePalette}
       role="dialog"
       aria-modal="true"
@@ -120,7 +151,7 @@ export default function CommandPalette() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to a tool (e.g. json, webp, qr, uuid, pdf, sip)..."
+            placeholder="Jump to a tool or switch theme (e.g. json, webp, theme, pdf)..."
             className="w-full bg-transparent text-sm sm:text-base text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none font-sans"
           />
           <button
@@ -132,9 +163,9 @@ export default function CommandPalette() {
           </button>
         </div>
 
-        {/* Quick Links Row */}
-        <div className="px-5 py-2 bg-parchment-200/60 border-b border-parchment-300/70 flex items-center justify-between gap-2 text-[11px] font-mono text-charcoal-600">
-          <div className="flex items-center gap-2">
+        {/* Quick Links & Theme Action Row */}
+        <div className="px-5 py-2 bg-parchment-200/60 border-b border-parchment-300/70 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-charcoal-600">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => navigateTo('/tools/')}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment-50 border border-parchment-300 hover:border-terracotta-500 hover:text-terracotta-600 transition-colors font-semibold"
@@ -149,8 +180,17 @@ export default function CommandPalette() {
               <Home className="w-3 h-3" />
               <span>Portfolio Home</span>
             </button>
+            <button
+              type="button"
+              onClick={cycleTheme}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment-50 border border-parchment-300 hover:border-terracotta-500 hover:text-terracotta-600 transition-colors font-semibold"
+              title="Switch Theme (Light / Dark / System)"
+            >
+              <ThemeStatusIcon className="w-3 h-3 text-terracotta-600" />
+              <span>Switch Theme: {themeBadgeLabel}</span>
+            </button>
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1 text-sage-700 font-semibold">
+          <span className="hidden md:inline-flex items-center gap-1 text-sage-700 font-semibold">
             <ShieldCheck className="w-3.5 h-3.5" />
             100% Client-Side
           </span>
@@ -158,18 +198,70 @@ export default function CommandPalette() {
 
         {/* Results List */}
         <div ref={listRef} className="overflow-y-auto p-2.5 space-y-1 flex-1">
-          {results.length === 0 ? (
+          {items.length === 0 ? (
             <div className="py-12 text-center space-y-2">
               <p className="text-sm font-medium text-charcoal-700">
                 No utility matches &ldquo;{query}&rdquo;
               </p>
               <p className="text-xs font-mono text-charcoal-400">
-                Try searching json, jwt, base64, qr, pdf, sip, or timestamp
+                Try searching json, jwt, base64, qr, pdf, sip, or theme
               </p>
             </div>
           ) : (
-            results.map((tool, idx) => {
+            items.map((item, idx) => {
               const isSelected = idx === selectedIndex;
+
+              if (item.kind === 'theme') {
+                return (
+                  <button
+                    key="action-switch-theme"
+                    type="button"
+                    data-idx={idx}
+                    onMouseEnter={() => setSelectedIndex(idx)}
+                    onClick={cycleTheme}
+                    className={`w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl transition-all ${
+                      isSelected
+                        ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                        : 'text-charcoal-800 hover:bg-parchment-200/70'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                          isSelected
+                            ? 'bg-terracotta-600 text-parchment-50'
+                            : 'bg-parchment-200 text-charcoal-800 border border-parchment-300'
+                        }`}
+                      >
+                        <ThemeStatusIcon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="font-semibold text-sm truncate">
+                          Switch Theme (Light / Dark / System)
+                        </div>
+                        <p
+                          className={`text-xs truncate ${
+                            isSelected ? 'text-parchment-300 dark:text-[#2F2A25]/80' : 'text-charcoal-500'
+                          }`}
+                        >
+                          Current: {themeBadgeLabel} • Press Enter or click to cycle
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md shrink-0 ${
+                        isSelected
+                          ? 'bg-charcoal-800 text-parchment-300 dark:bg-[#2F2A25]/15 dark:text-[#1E1B18]'
+                          : 'bg-parchment-200 text-charcoal-500'
+                      }`}
+                    >
+                      Theme
+                    </span>
+                  </button>
+                );
+              }
+
+              const tool = item.tool;
               const isPinned = pinnedSlugs.includes(tool.slug);
               const isRecent = !isPinned && recentSlugs.includes(tool.slug);
               const cat = getCategoryMeta(tool.category);
@@ -189,7 +281,7 @@ export default function CommandPalette() {
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                         isSelected
-                          ? 'bg-terracotta-600 text-white'
+                          ? 'bg-terracotta-600 text-parchment-50'
                           : 'bg-parchment-200 text-charcoal-800 border border-parchment-300'
                       }`}
                     >
@@ -202,7 +294,7 @@ export default function CommandPalette() {
                           <span
                             className={`inline-flex items-center gap-0.5 text-[10px] font-mono px-1.5 py-0.5 rounded ${
                               isSelected
-                                ? 'bg-terracotta-500/25 text-terracotta-100'
+                                ? 'bg-terracotta-500/25 text-terracotta-100 dark:bg-[#C85A32]/20 dark:text-[#7D2E12]'
                                 : 'bg-terracotta-50 text-terracotta-600'
                             }`}
                           >
@@ -214,7 +306,7 @@ export default function CommandPalette() {
                           <span
                             className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
                               isSelected
-                                ? 'bg-parchment-50/15 text-parchment-200'
+                                ? 'bg-parchment-50/15 text-parchment-200 dark:bg-[#2F2A25]/15 dark:text-[#1E1B18]'
                                 : 'bg-sage-50 text-sage-700'
                             }`}
                           >
@@ -224,7 +316,9 @@ export default function CommandPalette() {
                       </div>
                       <p
                         className={`text-xs truncate ${
-                          isSelected ? 'text-parchment-300' : 'text-charcoal-500'
+                          isSelected
+                            ? 'text-parchment-300 dark:text-[#2F2A25]/80'
+                            : 'text-charcoal-500'
                         }`}
                       >
                         {tool.description}
@@ -235,7 +329,7 @@ export default function CommandPalette() {
                     <span
                       className={`hidden sm:inline font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md ${
                         isSelected
-                          ? 'bg-charcoal-800 text-parchment-300'
+                          ? 'bg-charcoal-800 text-parchment-300 dark:bg-[#2F2A25]/15 dark:text-[#1E1B18]'
                           : 'bg-parchment-200 text-charcoal-500'
                       }`}
                     >
@@ -243,7 +337,9 @@ export default function CommandPalette() {
                     </span>
                     <ArrowRight
                       className={`w-4 h-4 ${
-                        isSelected ? 'text-terracotta-400' : 'text-charcoal-400 opacity-60'
+                        isSelected
+                          ? 'text-terracotta-400 dark:text-[#C85A32]'
+                          : 'text-charcoal-400 opacity-60'
                       }`}
                     />
                   </div>
@@ -275,7 +371,7 @@ export default function CommandPalette() {
               close
             </span>
           </div>
-          <span>{results.length} tools</span>
+          <span>{items.length} items</span>
         </div>
       </div>
     </div>

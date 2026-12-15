@@ -5,6 +5,8 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+
   --color-parchment: #FAF7F2;
   --color-sage: #DCE3D8;
   --color-sand: #E8DFD1;
@@ -14,9 +16,96 @@
   --color-forest: #3A5A40;
   --color-slate-teal: rgba(44, 62, 76, 0.08);
 
+  /* Light Mode RGB Tokens (100% preserved) */
+  --parchment-50: 253 251 247;
+  --parchment-100: 250 247 242;
+  --parchment-200: 243 237 226;
+  --parchment-300: 232 223 209;
+  --parchment-400: 213 200 180;
+
+  --sage-50: 244 247 242;
+  --sage-100: 231 239 228;
+  --sage-200: 220 227 216;
+  --sage-300: 184 199 178;
+  --sage-600: 74 107 80;
+  --sage-700: 58 90 64;
+  --sage-800: 44 68 48;
+
+  --terracotta-50: 253 245 242;
+  --terracotta-100: 249 231 223;
+  --terracotta-200: 242 207 192;
+  --terracotta-400: 234 140 104;
+  --terracotta-500: 220 108 67;
+  --terracotta-600: 200 90 50;
+  --terracotta-700: 169 71 35;
+
+  --charcoal-900: 24 24 27;
+  --charcoal-800: 39 39 42;
+  --charcoal-700: 63 63 70;
+  --charcoal-600: 82 82 91;
+  --charcoal-500: 82 82 91;
+  --charcoal-400: 113 113 122;
+  --charcoal-300: 212 212 216;
+  --charcoal-200: 228 228 231;
+
+  --slate-teal: 44 62 76;
+
+  --shadow-watercolor: 0 20px 40px -15px rgba(44, 62, 76, 0.08), 0 0 25px rgba(232, 223, 209, 0.45);
+  --shadow-glass: 0 8px 32px 0 rgba(44, 62, 76, 0.06);
+
   --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --color-parchment: #141210;
+  --color-sage: #2F3E32;
+  --color-sand: #2F2A25;
+  --color-charcoal: #F2ECE1;
+  --color-slate: #A8A095;
+  --color-terracotta: #E07A52;
+  --color-forest: #6B9B76;
+  --color-slate-teal: rgba(20, 18, 16, 0.5);
+
+  /* Warm Espresso Studio Dark Mode RGB Tokens */
+  --parchment-50: 30 27 24;     /* #1E1B18 Elevated card/surface */
+  --parchment-100: 20 18 16;    /* #141210 Page bg & recessed fields */
+  --parchment-200: 38 34 30;    /* #26221E Secondary chips / hover surfaces */
+  --parchment-300: 47 42 37;    /* #2F2A25 Subtle borders */
+  --parchment-400: 66 59 52;    /* #423B34 Dashed / stronger borders */
+
+  --sage-50: 28 36 30;          /* #1C241E Subtle sage pill bg */
+  --sage-100: 34 45 37;         /* #222D25 Sage surface */
+  --sage-200: 47 62 50;         /* #2F3E32 Sage border */
+  --sage-300: 64 86 68;         /* #405644 Stronger sage border */
+  --sage-600: 120 168 131;      /* #78A883 */
+  --sage-700: 107 155 118;      /* #6B9B76 Forest sage accent */
+  --sage-800: 136 184 146;      /* #88B892 High-contrast sage text */
+
+  --terracotta-50: 41 29 25;    /* #291D19 Subtle terracotta pill bg */
+  --terracotta-100: 56 36 30;   /* #38241E Terracotta surface */
+  --terracotta-200: 77 48 38;   /* #4D3026 Terracotta border */
+  --terracotta-400: 235 145 110;
+  --terracotta-500: 232 139 102;
+  --terracotta-600: 224 122 82; /* #E07A52 Terracotta accent */
+  --terracotta-700: 238 152 117;/* #EE9875 High-contrast terracotta text */
+
+  --charcoal-900: 242 236 225;  /* #F2ECE1 Primary ink */
+  --charcoal-800: 226 219 208;  /* #E2DBD0 Strong secondary ink */
+  --charcoal-700: 207 198 185;  /* #CFC6B9 Body ink */
+  --charcoal-600: 184 176 164;  /* #B8B0A4 Mid muted ink */
+  --charcoal-500: 168 160 149;  /* #A8A095 Muted ink */
+  --charcoal-400: 140 132 121;  /* #8C8479 Subtle ink */
+  --charcoal-300: 74 67 60;     /* #4A433C Divider */
+  --charcoal-200: 56 50 44;     /* #38322C */
+
+  --slate-teal: 107 155 118;
+
+  --shadow-watercolor: 0 22px 44px -15px rgba(0, 0, 0, 0.55), 0 0 28px rgba(224, 122, 82, 0.06);
+  --shadow-glass: 0 10px 32px 0 rgba(0, 0, 0, 0.4);
 }
 
 html,
@@ -46,6 +135,15 @@ body {
   position: relative;
 }
 
+html.dark body {
+  background: radial-gradient(
+    circle at 50% 25%,
+    #1B1815 0%,
+    #141210 55%,
+    #100E0C 100%
+  );
+}
+
 pre,
 code {
   max-width: 100%;
@@ -68,6 +166,11 @@ body::before {
   background-size: 24px 24px;
 }
 
+html.dark body::before {
+  opacity: 0.03;
+  background-image: radial-gradient(#F2ECE1 1px, transparent 1px);
+}
+
 /* Studio parchment vignette around viewport edges */
 .studio-vignette {
   background: radial-gradient(
@@ -75,6 +178,15 @@ body::before {
     transparent 55%,
     rgba(220, 227, 216, 0.4) 85%,
     rgba(44, 62, 76, 0.08) 100%
+  );
+}
+
+html.dark .studio-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(20, 18, 16, 0.35) 85%,
+    rgba(10, 9, 8, 0.65) 100%
   );
 }
 
@@ -90,6 +202,15 @@ body::before {
   filter: blur(40px);
 }
 
+html.dark .character-halo {
+  background: radial-gradient(
+    circle at center,
+    rgba(224, 122, 82, 0.18) 0%,
+    rgba(107, 155, 118, 0.08) 48%,
+    transparent 78%
+  );
+}
+
 /* Glassmorphism callouts */
 .glass-panel {
   background: rgba(250, 247, 242, 0.78);
@@ -97,6 +218,12 @@ body::before {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(232, 223, 209, 0.85);
   box-shadow: 0 16px 36px -12px rgba(44, 62, 76, 0.07), 0 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+html.dark .glass-panel {
+  background: rgba(30, 27, 24, 0.84);
+  border: 1px solid rgba(47, 42, 37, 0.95);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(242, 236, 225, 0.05);
 }
 
 .glass-panel-hover {
@@ -107,6 +234,12 @@ body::before {
   transform: translateY(-3px);
   box-shadow: 0 24px 48px -12px rgba(44, 62, 76, 0.12), 0 0 1px 1px rgba(255, 255, 255, 0.9);
   border-color: rgba(200, 90, 50, 0.35);
+}
+
+html.dark .glass-panel-hover:hover {
+  background: rgba(38, 34, 30, 0.94);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(242, 236, 225, 0.08);
+  border-color: rgba(224, 122, 82, 0.45);
 }
 
 /* Custom scrollbar */
@@ -122,6 +255,16 @@ body::before {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #C85A32;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #141210;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2F2A25;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #E07A52;
 }
 
 @keyframes pulse-dot {
@@ -370,4 +513,75 @@ body::before {
 .hljs-variable,
 .hljs-subst {
   color: #e7e5e4;
+}
+
+/* Warm Espresso Dark Mode Typography & Table Overrides for /notes */
+html.dark .note-prose {
+  color: #CFC6B9;
+}
+
+html.dark .note-prose h2 {
+  color: #F2ECE1;
+  border-bottom-color: #2F2A25;
+}
+
+html.dark .note-prose h3 {
+  color: #F2ECE1;
+}
+
+html.dark .note-prose .heading-anchor:hover {
+  color: #E07A52;
+}
+
+html.dark .note-prose li > strong,
+html.dark .note-prose strong {
+  color: #F2ECE1;
+}
+
+html.dark .note-prose a:not(.heading-anchor) {
+  color: #E07A52;
+  text-decoration-color: rgba(224, 122, 82, 0.45);
+}
+
+html.dark .note-prose a:not(.heading-anchor):hover {
+  color: #EE9875;
+  text-decoration-color: #EE9875;
+}
+
+html.dark .note-prose blockquote {
+  border-left-color: #E07A52;
+  background: rgba(38, 34, 30, 0.85);
+  color: #E2DBD0;
+}
+
+html.dark .note-prose :not(pre) > code {
+  background: #26221E;
+  border-color: #2F2A25;
+  color: #F2ECE1;
+}
+
+html.dark .note-prose .note-code-shell {
+  border-color: #2F2A25;
+  background: #0D0C0B;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+}
+
+html.dark .note-prose pre {
+  background: #0D0C0B;
+  color: #F2ECE1;
+}
+
+html.dark .note-prose table {
+  background: #1E1B18;
+  color: #E2DBD0;
+}
+
+html.dark .note-prose th,
+html.dark .note-prose td {
+  border-color: #2F2A25;
+}
+
+html.dark .note-prose th {
+  background: #26221E;
+  color: #F2ECE1;
 }

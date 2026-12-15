@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Github, Linkedin, Menu, X, ArrowUpRight, Gamepad2, Wrench, Search, Headphones, BookOpen } from 'lucide-react';
+import { Github, Linkedin, Menu, X, ArrowUpRight, Gamepad2, Wrench, Search, Headphones, BookOpen, Sun, Moon, Monitor } from 'lucide-react';
 import { useArcade } from '@/context/ArcadeContext';
 import { useCommandPalette } from '@/context/CommandPaletteContext';
+import { useTheme, type ThemePreference } from '@/components/ThemeProvider';
 
 interface NavItem {
   name: string;
@@ -34,10 +35,29 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { openHub } = useArcade();
   const { openPalette } = useCommandPalette();
+  const { theme, resolvedTheme, setTheme, cycleTheme, mounted } = useTheme();
   const pathname = usePathname();
   const isToolsRoute = pathname?.startsWith('/tools');
   const isFocusRoute = pathname?.startsWith('/focus');
   const isNotesRoute = pathname?.startsWith('/notes');
+
+  const themeTooltip = !mounted
+    ? 'Switch theme (Light / Dark / System)'
+    : theme === 'system'
+    ? `Theme: System (${resolvedTheme === 'dark' ? 'Dark' : 'Light'}) — Click to switch`
+    : theme === 'dark'
+    ? 'Theme: Dark (Warm Espresso) — Click to switch'
+    : 'Theme: Light — Click to switch';
+
+  const renderThemeIcon = () => {
+    if (!mounted || theme === 'system') {
+      return <Monitor className="w-4 h-4" />;
+    }
+    if (theme === 'dark') {
+      return <Moon className="w-4 h-4 text-terracotta-600" />;
+    }
+    return <Sun className="w-4 h-4 text-terracotta-600" />;
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,7 +75,7 @@ export default function Navbar() {
           : 'bg-parchment-100/80 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none'
       }`}
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-auto md:py-3.5 flex items-center justify-between gap-2">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-auto md:py-3.5 flex flex-nowrap items-center justify-between gap-2">
         {/* Brand */}
         <Link
           href="/"
@@ -83,7 +103,7 @@ export default function Navbar() {
               <button
                 key={link.name}
                 onClick={openHub}
-                className="whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 text-xs font-mono font-bold text-charcoal-800 hover:text-white rounded-full bg-terracotta-50 hover:bg-terracotta-600 border border-terracotta-200/60 hover:border-terracotta-600 shadow-sm transition-all duration-200"
+                className="whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 text-xs font-mono font-bold text-charcoal-800 hover:text-parchment-50 rounded-full bg-terracotta-50 hover:bg-terracotta-600 border border-terracotta-200/60 hover:border-terracotta-600 shadow-sm transition-all duration-200"
               >
                 <Gamepad2 className="w-3.5 h-3.5 text-terracotta-600" />
                 <span>{link.name}</span>
@@ -141,10 +161,10 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop / Tablet (>= 768px) Right Action Buttons */}
-        <div className="hidden md:flex items-center gap-2 shrink-0">
+        <div className="hidden md:flex items-center gap-1.5 lg:gap-2 shrink-0 whitespace-nowrap">
           <button
             onClick={openPalette}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono text-charcoal-700 bg-parchment-200/80 hover:bg-parchment-50 border border-parchment-300 hover:border-terracotta-500/60 transition-colors shadow-sm"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono text-charcoal-700 bg-parchment-200/80 hover:bg-parchment-50 border border-parchment-300 hover:border-terracotta-500/60 transition-colors shadow-sm whitespace-nowrap"
             aria-label="Open quick tool search (Ctrl+K)"
             title="Quick Search Tools (Ctrl+K / Cmd+K)"
           >
@@ -155,11 +175,21 @@ export default function Navbar() {
             </kbd>
           </button>
 
+          <button
+            type="button"
+            onClick={cycleTheme}
+            className="p-2 rounded-full text-charcoal-600 hover:text-charcoal-900 hover:bg-parchment-200 border border-transparent hover:border-parchment-300 transition-colors shrink-0"
+            aria-label={themeTooltip}
+            title={themeTooltip}
+          >
+            {renderThemeIcon()}
+          </button>
+
           <a
             href="https://www.linkedin.com/in/vijithvs/"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-full text-charcoal-500 hover:text-charcoal-900 hover:bg-parchment-200 transition-colors"
+            className="p-2 rounded-full text-charcoal-500 hover:text-charcoal-900 hover:bg-parchment-200 transition-colors shrink-0"
             aria-label="LinkedIn Profile"
           >
             <Linkedin className="w-4 h-4" />
@@ -168,7 +198,7 @@ export default function Navbar() {
             href="https://github.com/vijithvenganoor"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 transition-colors shadow-sm whitespace-nowrap shrink-0"
           >
             <Github className="w-3.5 h-3.5" />
             <span>GitHub</span>
@@ -227,7 +257,7 @@ export default function Navbar() {
                   <Gamepad2 className="w-4 h-4 text-terracotta-600" />
                   <span>Arcade</span>
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-terracotta-600 text-white font-semibold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-terracotta-600 text-parchment-50 font-semibold">
                   3 Games
                 </span>
               </button>
@@ -287,6 +317,40 @@ export default function Navbar() {
               </Link>
             )
           )}
+          {/* Theme Mode Selector */}
+          <div className="pt-2">
+            <div
+              role="group"
+              aria-label="Theme selection"
+              className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-parchment-200/80 border border-parchment-300"
+            >
+              {(
+                [
+                  { id: 'light', label: 'Light', Icon: Sun },
+                  { id: 'dark', label: 'Dark', Icon: Moon },
+                  { id: 'system', label: 'System', Icon: Monitor },
+                ] as { id: ThemePreference; label: string; Icon: React.ElementType }[]
+              ).map(({ id, label, Icon }) => {
+                const active = mounted && theme === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setTheme(id)}
+                    className={`min-h-[40px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
+                      active
+                        ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                        : 'text-charcoal-700 hover:bg-parchment-100'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="pt-2 flex items-center gap-3">
             <a
               href="https://github.com/vijithvenganoor"

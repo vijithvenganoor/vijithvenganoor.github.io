@@ -57,7 +57,7 @@ export default function NoteBodyClient({ html }: NoteBodyClientProps) {
 
       const bar = document.createElement('div');
       bar.className =
-        'flex items-center justify-between px-3.5 py-2 bg-[#262220] border-b border-stone-700/70 text-[11px] font-mono text-stone-300';
+        'flex items-center justify-between px-3.5 py-2 bg-[#262220] dark:bg-[#191614] border-b border-stone-700/70 dark:border-[#2F2A25] text-[11px] font-mono text-stone-300';
 
       const badge = document.createElement('span');
       badge.className = 'uppercase tracking-wider font-semibold text-amber-300/90';

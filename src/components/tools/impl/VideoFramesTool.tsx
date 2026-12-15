@@ -137,7 +137,7 @@ export default function VideoFramesTool() {
                 setDuration(v.duration || 0);
                 setDims({ w: v.videoWidth, h: v.videoHeight });
               }}
-              className="w-full rounded-xl bg-charcoal-900 max-h-[380px]"
+              className="w-full rounded-xl bg-[#18181B] dark:bg-[#0D0C0B] max-h-[380px]"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">

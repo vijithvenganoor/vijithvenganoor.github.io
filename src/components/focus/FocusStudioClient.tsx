@@ -335,7 +335,7 @@ export default function FocusStudioClient() {
                     <h1 className="text-sm font-extrabold text-white truncate leading-tight">
                       {currentSceneMeta.name}
                     </h1>
-                    <p className="font-serif italic text-xs text-parchment-200 truncate leading-tight mt-0.5">
+                    <p className="font-serif italic text-xs text-[#F3EDE2] truncate leading-tight mt-0.5">
                       {currentSceneMeta.subtitle}
                     </p>
                   </div>
@@ -365,7 +365,7 @@ export default function FocusStudioClient() {
                       aria-label="Toggle Sound Mixer"
                       className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-2.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
                         mixerOpen
-                          ? 'bg-terracotta-600 text-white border-terracotta-500'
+                          ? 'bg-[#C85A32] text-white border-[#DC6C43]'
                           : 'bg-white/10 text-white border-white/15 hover:bg-white/20'
                       }`}
                     >
@@ -426,7 +426,7 @@ export default function FocusStudioClient() {
                   <button
                     type="button"
                     onClick={() => setPomoRunning((r) => !r)}
-                    className="min-h-[36px] px-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white text-[10px] font-mono font-bold transition-colors shrink-0"
+                    className="min-h-[36px] px-2 rounded-xl bg-[#C85A32] hover:bg-[#DC6C43] text-white text-[10px] font-mono font-bold transition-colors shrink-0"
                   >
                     {pomoRunning ? 'Pause' : 'Start'}
                   </button>
@@ -498,7 +498,7 @@ export default function FocusStudioClient() {
                       </span>
                       <h1 className="text-base font-extrabold text-white truncate">
                         {currentSceneMeta.name} —{' '}
-                        <span className="font-serif italic font-normal text-parchment-200">
+                        <span className="font-serif italic font-normal text-[#F3EDE2]">
                           {currentSceneMeta.subtitle}
                         </span>
                       </h1>
@@ -538,7 +538,7 @@ export default function FocusStudioClient() {
                           onClick={() => setMixerOpen((o) => !o)}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-semibold border transition-colors ${
                             mixerOpen
-                              ? 'bg-terracotta-600 text-white border-terracotta-500'
+                              ? 'bg-[#C85A32] text-white border-[#DC6C43]'
                               : 'bg-white/10 text-white border-white/15 hover:bg-white/20'
                           }`}
                         >
@@ -633,7 +633,7 @@ export default function FocusStudioClient() {
                         <button
                           type="button"
                           onClick={() => setPomoRunning((r) => !r)}
-                          className="px-3.5 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white text-xs font-mono font-bold transition-colors"
+                          className="px-3.5 py-2 rounded-xl bg-[#C85A32] hover:bg-[#DC6C43] text-white text-xs font-mono font-bold transition-colors"
                         >
                           {pomoRunning ? 'Pause' : 'Start'}
                         </button>
@@ -685,7 +685,7 @@ export default function FocusStudioClient() {
                       setMixerOpen(false);
                       setZenMode(true);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-semibold bg-terracotta-600/80 text-white border border-terracotta-500/50 hover:bg-terracotta-600 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-semibold bg-[#C85A32]/80 text-white border border-[#DC6C43]/50 hover:bg-[#C85A32] transition-colors"
                   >
                     <EyeOff className="w-3.5 h-3.5" />
                     <span>Hide Controls</span>

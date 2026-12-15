@@ -85,7 +85,7 @@ const PRODUCTS: Product[] = [
     category: 'mobile',
     categoryLabel: 'Game Development',
     icon: Gamepad2,
-    accentColor: 'border-l-emerald-600 bg-emerald-50/60',
+    accentColor: 'border-l-emerald-600 bg-emerald-50/60 dark:bg-[#19241E]/85',
     stack: ['Unity 2D', 'C#', 'Android SDK', 'Google Play Store'],
     description:
       'A classic side-scrolling platformer featuring custom physics, responsive touch controls, multi-world level progression, and enemy pathfinding algorithms published to the Google Play Store.',
@@ -105,7 +105,7 @@ const PRODUCTS: Product[] = [
     category: 'web',
     categoryLabel: 'Creative & Web',
     icon: Compass,
-    accentColor: 'border-l-blue-600 bg-blue-50/60',
+    accentColor: 'border-l-blue-600 bg-blue-50/60 dark:bg-[#192028]/85',
     stack: ['Next.js', 'Cloudflare Pages', 'SEO Architecture', 'Affiliate Engine'],
     description:
       'A high-performance regional guide dedicated to the monumental 58-ft Azhimala Shiva statue and southern Kerala coastline, ranking organically for regional travel and hospitality queries.',
@@ -195,7 +195,7 @@ export default function ProductsSection() {
       {/* Interactive Mini-Games Arcade Banner */}
       <div className="mb-10 glass-panel rounded-3xl p-5 sm:p-7 border border-terracotta-200/80 bg-gradient-to-r from-parchment-100 via-terracotta-50/40 to-sage-50/40 shadow-watercolor flex flex-col lg:flex-row lg:items-center justify-between gap-5 min-w-0">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-charcoal-900 text-cyan-400 flex items-center justify-center shadow-md shrink-0">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#18181B] dark:bg-[#0D0C0B] border border-transparent dark:border-[#2F2A25] text-cyan-400 flex items-center justify-center shadow-md shrink-0">
             <Gamepad2 className="w-6 h-6 sm:w-7 sm:h-7" />
           </div>
           <div className="space-y-1 min-w-0">
@@ -305,7 +305,7 @@ export default function ProductsSection() {
       {/* Product Architecture Modal */}
       {selectedProduct && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal-900/50 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#18181B]/50 dark:bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
           onClick={() => setSelectedProduct(null)}
         >
           <div

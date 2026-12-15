@@ -5,6 +5,7 @@ import { Play, Square, Download } from 'lucide-react';
 import { DropZone, ToolPanel } from '../ToolUI';
 import { downloadBlob } from '@/lib/toolUtils';
 import { useToolTransfer } from '@/context/ToolTransferContext';
+import { useTheme } from '@/components/ThemeProvider';
 
 function encodeWavFromAudioBuffer(buffer: AudioBuffer, startSec: number, endSec: number): Blob {
   const sampleRate = buffer.sampleRate;
@@ -62,6 +63,8 @@ export default function AudioTrimmerTool() {
   const ctxRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<AudioBufferSourceNode | null>(null);
   const { consumeTransferPayload } = useToolTransfer();
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
 
   useEffect(() => {
     const payload = consumeTransferPayload();
@@ -113,7 +116,7 @@ export default function AudioTrimmerTool() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    ctx.fillStyle = '#FAF7F2';
+    ctx.fillStyle = isDark ? '#141210' : '#FAF7F2';
     ctx.fillRect(0, 0, width, height);
 
     const data = audioBuffer.getChannelData(0);
@@ -126,7 +129,7 @@ export default function AudioTrimmerTool() {
     const selX2 = endRatio * width;
 
     // Highlight selected region
-    ctx.fillStyle = 'rgba(200, 90, 50, 0.14)';
+    ctx.fillStyle = isDark ? 'rgba(224, 122, 82, 0.18)' : 'rgba(200, 90, 50, 0.14)';
     ctx.fillRect(selX1, 0, Math.max(2, selX2 - selX1), height);
 
     for (let x = 0; x < width; x++) {
@@ -139,17 +142,23 @@ export default function AudioTrimmerTool() {
         if (v > max) max = v;
       }
       const inSelection = x >= selX1 && x <= selX2;
-      ctx.fillStyle = inSelection ? '#C85A32' : '#A8A29E';
+      ctx.fillStyle = inSelection
+        ? isDark
+          ? '#E07A52'
+          : '#C85A32'
+        : isDark
+        ? '#5C544B'
+        : '#A8A29E';
       const y1 = (1 + min) * mid;
       const y2 = (1 + max) * mid;
       ctx.fillRect(x, y1, 1, Math.max(1, y2 - y1));
     }
 
     // Draw start & end handles
-    ctx.fillStyle = '#3A5A40';
+    ctx.fillStyle = isDark ? '#6B9B76' : '#3A5A40';
     ctx.fillRect(selX1, 0, 2, height);
     ctx.fillRect(Math.max(0, selX2 - 2), 0, 2, height);
-  }, [audioBuffer, startSec, endSec]);
+  }, [audioBuffer, startSec, endSec, isDark]);
 
   const togglePlay = async () => {
     if (!audioBuffer) return;

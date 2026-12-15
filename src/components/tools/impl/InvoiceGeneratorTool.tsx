@@ -336,46 +336,46 @@ export default function InvoiceGeneratorTool() {
 
       {/* Live Print Preview + PDF Download */}
       <ToolPanel className="lg:col-span-6 flex flex-col justify-between gap-4">
-        <div className="rounded-2xl bg-white border border-parchment-300 p-5 sm:p-6 space-y-5 shadow-sm text-charcoal-900">
+        <div className="rounded-2xl bg-white border border-parchment-300 dark:border-[#D5C8B4] p-5 sm:p-6 space-y-5 shadow-sm text-[#18181B]">
           <div className="flex items-start justify-between gap-4">
             {logoDataUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={logoDataUrl} alt="Seller logo" className="h-11 w-auto object-contain" />
             ) : (
-              <div className="font-serif italic text-xl font-bold text-charcoal-900">
+              <div className="font-serif italic text-xl font-bold text-[#18181B]">
                 {sellerName}
               </div>
             )}
             <div className="text-right font-mono">
-              <div className="text-lg font-extrabold text-terracotta-600">INVOICE</div>
-              <div className="text-xs text-charcoal-600">#{invoiceNo}</div>
-              <div className="text-[11px] text-charcoal-500">{invoiceDate}</div>
+              <div className="text-lg font-extrabold text-[#C85A32]">INVOICE</div>
+              <div className="text-xs text-[#52525B]">#{invoiceNo}</div>
+              <div className="text-[11px] text-[#52525B]">{invoiceDate}</div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 text-xs border-y border-parchment-200 py-3">
+          <div className="grid grid-cols-2 gap-4 text-xs border-y border-[#E8DFD1] py-3">
             <div>
-              <div className="font-mono text-[10px] uppercase text-charcoal-400 font-bold">From</div>
+              <div className="font-mono text-[10px] uppercase text-[#71717A] font-bold">From</div>
               <div className="font-bold">{sellerName}</div>
-              <div className="text-charcoal-600 whitespace-pre-line">{sellerAddress}</div>
+              <div className="text-[#52525B] whitespace-pre-line">{sellerAddress}</div>
             </div>
             <div>
-              <div className="font-mono text-[10px] uppercase text-charcoal-400 font-bold">Bill To</div>
+              <div className="font-mono text-[10px] uppercase text-[#71717A] font-bold">Bill To</div>
               <div className="font-bold">{clientName}</div>
-              <div className="text-charcoal-600 whitespace-pre-line">{clientAddress}</div>
+              <div className="text-[#52525B] whitespace-pre-line">{clientAddress}</div>
             </div>
           </div>
 
           <table className="w-full text-xs">
             <thead>
-              <tr className="border-b border-parchment-300 font-mono text-[11px] text-charcoal-500 text-left">
+              <tr className="border-b border-[#E8DFD1] font-mono text-[11px] text-[#52525B] text-left">
                 <th className="py-1.5">Description</th>
                 <th className="py-1.5 text-right">Qty</th>
                 <th className="py-1.5 text-right">Rate</th>
                 <th className="py-1.5 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-parchment-200">
+            <tbody className="divide-y divide-[#F3EDE2]">
               {items.map((it) => (
                 <tr key={it.id}>
                   <td className="py-2 pr-2">{it.desc}</td>
@@ -390,20 +390,20 @@ export default function InvoiceGeneratorTool() {
           <div className="flex justify-end">
             <div className="w-56 space-y-1 text-xs font-mono">
               <div className="flex justify-between">
-                <span className="text-charcoal-500">Subtotal</span>
+                <span className="text-[#52525B]">Subtotal</span>
                 <span>{fmtUi(totals.subtotal)}</span>
               </div>
               {totals.discount > 0 && (
-                <div className="flex justify-between text-terracotta-600">
+                <div className="flex justify-between text-[#C85A32]">
                   <span>Discount ({discountPct}%)</span>
                   <span>-{fmtUi(totals.discount)}</span>
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-charcoal-500">Tax ({taxPct}%)</span>
+                <span className="text-[#52525B]">Tax ({taxPct}%)</span>
                 <span>{fmtUi(totals.tax)}</span>
               </div>
-              <div className="flex justify-between pt-1.5 border-t border-parchment-300 text-sm font-extrabold text-sage-800">
+              <div className="flex justify-between pt-1.5 border-t border-[#E8DFD1] text-sm font-extrabold text-[#2C4430]">
                 <span>Total</span>
                 <span>{fmtUi(totals.grandTotal)}</span>
               </div>
@@ -414,7 +414,7 @@ export default function InvoiceGeneratorTool() {
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full text-[11px] text-charcoal-500 border-t border-parchment-200 pt-2 bg-transparent focus:outline-none"
+            className="w-full text-[11px] text-[#52525B] border-t border-[#F3EDE2] pt-2 bg-transparent focus:outline-none"
           />
         </div>
 

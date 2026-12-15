@@ -137,20 +137,20 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full max-w-[380px] sm:max-w-[440px] md:max-w-none mx-auto h-[255px] sm:h-[300px] md:h-[620px] lg:h-[720px] flex items-center justify-center select-none rounded-2xl md:rounded-none overflow-hidden md:overflow-visible bg-parchment-50/45 md:bg-transparent border border-parchment-300/70 md:border-none shadow-sm md:shadow-none"
+      className="relative w-full max-w-[380px] sm:max-w-[440px] md:max-w-none mx-auto h-[255px] sm:h-[300px] md:h-[620px] lg:h-[720px] flex items-center justify-center select-none rounded-2xl md:rounded-none overflow-hidden md:overflow-visible bg-parchment-50/45 dark:bg-[#1E1B18]/75 md:bg-transparent md:dark:bg-transparent border border-parchment-300/70 dark:border-[#342E28] md:border-none shadow-sm md:shadow-none"
     >
       {/* Sunlight Halo Behind Character */}
       <div className="absolute w-[220px] sm:w-[300px] md:w-[500px] h-[220px] sm:h-[300px] md:h-[500px] rounded-full character-halo pointer-events-none -translate-y-3 md:-translate-y-6" />
 
       {/* Mode Switcher Pill: centered on mobile, top-right on md+ */}
       <div className="absolute top-2.5 inset-x-0 flex justify-center md:inset-x-auto md:top-2 md:right-4 z-30 pointer-events-none">
-        <div className="pointer-events-auto flex items-center gap-1 p-1 rounded-full bg-[#FAF7F2]/95 border border-stone-300/90 backdrop-blur-md shadow-sm text-[11px] font-mono">
+        <div className="pointer-events-auto flex items-center gap-1 p-1 rounded-full bg-[#FAF7F2]/95 dark:bg-[#1E1B18]/95 border border-stone-300/90 dark:border-[#342E28] backdrop-blur-md shadow-sm text-[11px] font-mono">
           <button
             onClick={() => setRenderMode('2.5d')}
             className={`px-2.5 md:px-3 py-0.5 md:py-1 rounded-full transition-all whitespace-nowrap ${
               renderMode === '2.5d'
-                ? 'bg-[#3A5A40] text-[#FAF7F2] shadow-sm font-semibold'
-                : 'text-[#18181B] hover:bg-[#E8DFD1]/70 font-medium'
+                ? 'bg-[#3A5A40] dark:bg-[#6B9B76] text-[#FAF7F2] dark:text-[#141210] shadow-sm font-semibold'
+                : 'text-[#18181B] dark:text-[#F2ECE1] hover:bg-[#E8DFD1]/70 dark:hover:bg-[#2F2A25]/80 font-medium'
             }`}
             title="Generative 2.5D Depth Rig"
           >
@@ -161,8 +161,8 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
             onClick={() => setRenderMode('frames')}
             className={`px-2.5 md:px-3 py-0.5 md:py-1 rounded-full transition-all whitespace-nowrap ${
               renderMode === 'frames'
-                ? 'bg-[#18181B] text-[#FAF7F2] shadow-sm font-semibold'
-                : 'text-[#18181B] hover:bg-[#E8DFD1]/70 font-medium'
+                ? 'bg-[#18181B] dark:bg-[#F2ECE1] text-[#FAF7F2] dark:text-[#141210] shadow-sm font-semibold'
+                : 'text-[#18181B] dark:text-[#F2ECE1] hover:bg-[#E8DFD1]/70 dark:hover:bg-[#2F2A25]/80 font-medium'
             }`}
             title="90-Frame Scrubbed Sequence"
           >
@@ -200,7 +200,7 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
       >
         {renderMode === '2.5d' ? (
           /* 2.5D Generative Watercolor States with Crossfade */
-          <div className="relative w-full h-[96%] max-h-[660px]">
+          <div className="relative h-[96%] max-h-[660px] aspect-[768/1376] max-w-full mx-auto dark:rounded-3xl dark:overflow-hidden dark:border dark:border-[#342E28] dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.72)]">
             {(['working', 'left', 'right', 'greeting', 'pointing'] as CharacterState[]).map((state) => (
               <div
                 key={state}
@@ -214,22 +214,22 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
                   fill
                   priority={state === 'working'}
                   sizes="(max-width: 768px) 340px, (max-width: 1200px) 440px, 490px"
-                  className="object-contain object-bottom drop-shadow-xl"
+                  className="object-contain object-bottom drop-shadow-xl dark:brightness-[0.92] dark:contrast-[1.03]"
                 />
               </div>
             ))}
           </div>
         ) : (
           /* Frame Sequence Scrubbing Mode (frame_001.webp - frame_090.webp) */
-          <div className="relative w-full h-[96%] max-h-[660px]">
+          <div className="relative h-[96%] max-h-[660px] aspect-[768/1376] max-w-full mx-auto dark:rounded-3xl dark:overflow-hidden dark:border dark:border-[#342E28] dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.72)]">
             <Image
               src={`/frames/frame_${paddedFrame}.webp`}
               alt={`Vijith V S - Frame ${paddedFrame}`}
               fill
               unoptimized
-              className="object-contain object-bottom drop-shadow-xl"
+              className="object-contain object-bottom drop-shadow-xl dark:brightness-[0.92] dark:contrast-[1.03]"
             />
-            <div className="absolute bottom-4 left-4 z-20 px-2 py-1 rounded bg-charcoal-900/80 text-parchment-100 font-mono text-[10px]">
+            <div className="absolute bottom-4 left-4 z-20 px-2 py-1 rounded bg-[#18181B]/80 dark:bg-[#1E1B18]/90 text-[#FAF7F2] dark:text-[#F2ECE1] border border-transparent dark:border-[#342E28] font-mono text-[10px]">
               Frame: {paddedFrame} / 090
             </div>
           </div>
@@ -322,18 +322,18 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
       </div>
 
       {/* Zone Indicator Dots at Bottom */}
-      <div className="absolute bottom-2 md:bottom-0 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 sm:gap-4 py-1 md:py-1.5 px-3 md:px-3.5 rounded-full bg-[#FAF7F2]/90 backdrop-blur-md border border-stone-300/80 shadow-sm text-[10px] font-mono text-charcoal-700 whitespace-nowrap">
-        <span className={activeZone === 'left' ? 'text-[#3A5A40] font-bold' : ''}>
+      <div className="absolute bottom-2 md:bottom-0 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 sm:gap-4 py-1 md:py-1.5 px-3 md:px-3.5 rounded-full bg-[#FAF7F2]/90 dark:bg-[#1E1B18]/90 backdrop-blur-md border border-stone-300/80 dark:border-[#342E28] shadow-sm text-[10px] font-mono text-charcoal-700 whitespace-nowrap">
+        <span className={activeZone === 'left' ? 'text-[#3A5A40] dark:text-[#6B9B76] font-bold' : ''}>
           <span className="md:hidden">← Left</span>
           <span className="hidden md:inline">← 0–33%</span>
         </span>
         <span className="text-charcoal-400">•</span>
-        <span className={activeZone === 'center' ? 'text-[#C85A32] font-bold' : ''}>
+        <span className={activeZone === 'center' ? 'text-[#C85A32] dark:text-[#E07A52] font-bold' : ''}>
           <span className="md:hidden">Center</span>
           <span className="hidden md:inline">33–67% Focus</span>
         </span>
         <span className="text-charcoal-400">•</span>
-        <span className={activeZone === 'right' ? 'text-[#3A5A40] font-bold' : ''}>
+        <span className={activeZone === 'right' ? 'text-[#3A5A40] dark:text-[#6B9B76] font-bold' : ''}>
           <span className="md:hidden">Right →</span>
           <span className="hidden md:inline">67–100% →</span>
         </span>

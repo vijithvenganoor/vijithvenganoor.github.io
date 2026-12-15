@@ -166,7 +166,7 @@ export default function StoryGallerySection() {
           <div className="lg:col-span-5 min-w-0 max-w-full relative group flex items-center justify-center">
             <div
               onClick={() => setZoomStory(active)}
-              className="relative w-full max-w-[340px] sm:max-w-[380px] h-[300px] sm:h-[440px] md:h-[520px] rounded-2xl overflow-hidden shadow-2xl border-2 border-parchment-300 bg-parchment-200 cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]"
+              className="relative w-full max-w-[340px] sm:max-w-[380px] h-[300px] sm:h-[440px] md:h-[520px] rounded-2xl overflow-hidden shadow-2xl dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.75)] border-2 border-parchment-300 dark:border-[#342E28] bg-parchment-200 dark:bg-[#1E1B18] cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]"
             >
               <Image
                 src={active.image}
@@ -174,10 +174,10 @@ export default function StoryGallerySection() {
                 fill
                 priority
                 sizes="(max-width: 768px) 340px, 420px"
-                className="object-cover object-center"
+                className="object-cover object-center dark:brightness-[0.92] dark:contrast-[1.03]"
               />
-              <div className="absolute inset-0 bg-charcoal-900/10 group-hover:bg-transparent transition-colors" />
-              <div className="absolute top-3 right-3 p-2 rounded-full bg-parchment-100/90 backdrop-blur-md text-charcoal-800 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+              <div className="absolute inset-0 bg-[#18181B]/10 dark:bg-black/15 group-hover:bg-transparent transition-colors" />
+              <div className="absolute top-3 right-3 p-2 rounded-full bg-parchment-100/90 dark:bg-[#1E1B18]/90 backdrop-blur-md text-charcoal-800 border border-transparent dark:border-[#342E28] opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
                 <Maximize2 className="w-4 h-4" />
               </div>
             </div>
@@ -257,11 +257,17 @@ export default function StoryGallerySection() {
             className={`flex-shrink-0 w-28 sm:w-36 rounded-2xl overflow-hidden border-2 transition-all p-1.5 text-left ${
               currentIndex === idx
                 ? 'border-terracotta-600 bg-terracotta-50 shadow-md'
-                : 'border-parchment-300 bg-parchment-100 hover:border-charcoal-400 opacity-80 hover:opacity-100'
+                : 'border-parchment-300 dark:border-[#342E28] bg-parchment-100 hover:border-charcoal-400 opacity-80 hover:opacity-100'
             }`}
           >
-            <div className="relative w-full h-24 sm:h-28 rounded-xl overflow-hidden mb-1.5 bg-parchment-200">
-              <Image src={item.image} alt={item.title} fill sizes="140px" className="object-cover" />
+            <div className="relative w-full h-24 sm:h-28 rounded-xl overflow-hidden mb-1.5 bg-parchment-200 border border-transparent dark:border-[#342E28]">
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                sizes="140px"
+                className="object-cover dark:brightness-[0.92] dark:contrast-[1.03]"
+              />
             </div>
             <div className="font-mono text-[10px] font-bold text-charcoal-900 truncate">
               {item.title}
@@ -274,29 +280,29 @@ export default function StoryGallerySection() {
       {/* Fullscreen Zoom Modal */}
       {zoomStory && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal-900/80 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#18181B]/80 dark:bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
           onClick={() => setZoomStory(null)}
         >
           <div
             className="relative max-w-4xl max-h-[92vh] w-full flex flex-col items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative w-full max-w-[460px] sm:max-w-[520px] h-[72vh] rounded-2xl overflow-hidden shadow-2xl border-4 border-parchment-100 bg-parchment-100">
+            <div className="relative w-full max-w-[460px] sm:max-w-[520px] h-[72vh] rounded-2xl overflow-hidden shadow-2xl border-4 border-parchment-100 dark:border-[#342E28] bg-parchment-100 dark:bg-[#1E1B18]">
               <Image
                 src={zoomStory.image}
                 alt={zoomStory.title}
                 fill
                 sizes="(max-width: 768px) 90vw, 540px"
-                className="object-contain"
+                className="object-contain dark:brightness-[0.92] dark:contrast-[1.03]"
               />
             </div>
-            <div className="mt-3 text-center text-parchment-50">
+            <div className="mt-3 text-center text-[#FAF7F2]">
               <div className="font-bold text-base">{zoomStory.title}</div>
-              <div className="text-xs text-parchment-300 font-mono">{zoomStory.location}</div>
+              <div className="text-xs text-[#E8DFD1] font-mono">{zoomStory.location}</div>
             </div>
             <button
               onClick={() => setZoomStory(null)}
-              className="absolute -top-10 right-0 text-parchment-200 hover:text-parchment-50 font-mono text-sm"
+              className="absolute -top-10 right-0 text-[#E8DFD1] hover:text-[#FAF7F2] font-mono text-sm"
             >
               Close [✕]
             </button>

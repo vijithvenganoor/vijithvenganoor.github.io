@@ -53,7 +53,7 @@ const FEATURED_STUDIOS = [
     slug: 'pdf-studio',
     title: 'PDF Studio',
     tagline: 'Reorder, rotate, watermark & sign',
-    accent: 'border-amber-500/40 bg-amber-50/50',
+    accent: 'border-amber-500/40 bg-amber-50/50 dark:bg-[#262018]/80',
   },
   {
     slug: 'csv-studio',
@@ -281,7 +281,7 @@ export default function ToolsHubClient() {
 
       {/* Global Drag Overlay */}
       {globalDragging && (
-        <div className="fixed inset-0 z-[90] bg-charcoal-900/55 backdrop-blur-sm flex items-center justify-center p-6 pointer-events-none">
+        <div className="fixed inset-0 z-[90] bg-[#18181B]/55 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-6 pointer-events-none">
           <div className="max-w-lg w-full rounded-3xl bg-parchment-50 border-2 border-dashed border-terracotta-600 p-10 text-center space-y-3 shadow-2xl">
             <UploadCloud className="w-12 h-12 text-terracotta-600 mx-auto animate-bounce" />
             <div className="text-xl font-extrabold text-charcoal-900">
@@ -297,7 +297,7 @@ export default function ToolsHubClient() {
       {/* Smart Action Sheet Modal */}
       {actionSheet && (
         <div
-          className="fixed inset-0 z-[95] bg-charcoal-900/55 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[95] bg-[#18181B]/55 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActionSheet(null)}
         >
           <div
@@ -345,7 +345,7 @@ export default function ToolsHubClient() {
                       onClick={() => handleLaunchSuggestedTool(s.slug)}
                       className="flex items-center gap-3 p-3 rounded-2xl bg-parchment-100 hover:bg-charcoal-900 hover:text-parchment-50 border border-parchment-300 text-left transition-all group"
                     >
-                      <div className="w-9 h-9 rounded-xl bg-parchment-200 group-hover:bg-terracotta-600 text-charcoal-800 group-hover:text-white flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-parchment-200 group-hover:bg-terracotta-600 text-charcoal-800 group-hover:text-parchment-50 flex items-center justify-center shrink-0">
                         {tool && <ToolIcon name={tool.iconName} className="w-4 h-4" />}
                       </div>
                       <div className="min-w-0 flex-1">

@@ -4,8 +4,9 @@ import React, { useRef, useMemo, Suspense } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useArcade } from '@/context/ArcadeContext';
+import { useTheme } from '@/components/ThemeProvider';
 
-function FloatingDust({ count = 80 }: { count?: number }) {
+function FloatingDust({ count = 80, isDark }: { count?: number; isDark: boolean }) {
   const meshRef = useRef<THREE.Points | null>(null);
 
   const [positions, scales] = useMemo(() => {
@@ -53,9 +54,9 @@ function FloatingDust({ count = 80 }: { count?: number }) {
       </bufferGeometry>
       <pointsMaterial
         size={0.12}
-        color="#C85A32"
+        color={isDark ? '#E07A52' : '#C85A32'}
         transparent
-        opacity={0.35}
+        opacity={isDark ? 0.28 : 0.35}
         blending={THREE.NormalBlending}
         depthWrite={false}
       />
@@ -63,7 +64,7 @@ function FloatingDust({ count = 80 }: { count?: number }) {
   );
 }
 
-function SageParticles({ count = 40 }: { count?: number }) {
+function SageParticles({ count = 40, isDark }: { count?: number; isDark: boolean }) {
   const meshRef = useRef<THREE.Points | null>(null);
 
   const positions = useMemo(() => {
@@ -95,9 +96,9 @@ function SageParticles({ count = 40 }: { count?: number }) {
       </bufferGeometry>
       <pointsMaterial
         size={0.18}
-        color="#3A5A40"
+        color={isDark ? '#6B9B76' : '#3A5A40'}
         transparent
-        opacity={0.25}
+        opacity={isDark ? 0.2 : 0.25}
         blending={THREE.NormalBlending}
         depthWrite={false}
       />
@@ -106,6 +107,9 @@ function SageParticles({ count = 40 }: { count?: number }) {
 }
 
 export default function DustParticlesCanvas() {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
+
   return (
     <div
       className="hidden md:block absolute inset-0 pointer-events-none z-10 overflow-hidden"
@@ -119,8 +123,8 @@ export default function DustParticlesCanvas() {
       >
         <ambientLight intensity={0.6} />
         <Suspense fallback={null}>
-          <FloatingDust count={70} />
-          <SageParticles count={35} />
+          <FloatingDust count={70} isDark={isDark} />
+          <SageParticles count={35} isDark={isDark} />
         </Suspense>
       </Canvas>
     </div>

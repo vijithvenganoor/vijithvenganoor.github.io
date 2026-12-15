@@ -8,6 +8,9 @@ import ArcadeWindow from '@/components/games/ArcadeWindow';
 import CommandPalette from '@/components/tools/CommandPalette';
 import Analytics from '@/components/Analytics';
 import PwaRegistrar from '@/components/providers/PwaRegistrar';
+import { ThemeProvider } from '@/components/ThemeProvider';
+
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('vijith-theme');var t=(s==='light'||s==='dark'||s==='system')?s:'system';var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var dark=t==='dark'||(t==='system'&&d);var r=document.documentElement;if(dark){r.classList.add('dark');r.style.colorScheme='dark';}else{r.classList.remove('dark');r.style.colorScheme='light';}var c=dark?'#141210':'#FAF7F2';var ms=document.querySelectorAll('meta[name="theme-color"]');if(ms.length){for(var i=0;i<ms.length;i++)ms[i].setAttribute('content',c);}else{var m=document.createElement('meta');m.name='theme-color';m.content=c;document.head.appendChild(m);}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: 'Vijith V S | Systems, Mobile & AI Product Engineer',
@@ -76,7 +79,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#18181B',
+  themeColor: '#FAF7F2',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -88,22 +91,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="antialiased selection:bg-terracotta-100 selection:text-terracotta-700 min-h-screen relative text-charcoal-900">
-        <SmoothScrollProvider>
-          <CommandPaletteProvider>
-            <ToolTransferProvider>
-              <ArcadeProvider>
-                <div className="fixed inset-0 pointer-events-none studio-vignette z-10" />
-                <div className="relative z-20">{children}</div>
-                <ArcadeWindow />
-                <CommandPalette />
-                <Analytics />
-                <PwaRegistrar />
-              </ArcadeProvider>
-            </ToolTransferProvider>
-          </CommandPaletteProvider>
-        </SmoothScrollProvider>
+        <ThemeProvider>
+          <SmoothScrollProvider>
+            <CommandPaletteProvider>
+              <ToolTransferProvider>
+                <ArcadeProvider>
+                  <div className="fixed inset-0 pointer-events-none studio-vignette z-10" />
+                  <div className="relative z-20">{children}</div>
+                  <ArcadeWindow />
+                  <CommandPalette />
+                  <Analytics />
+                  <PwaRegistrar />
+                </ArcadeProvider>
+              </ToolTransferProvider>
+            </CommandPaletteProvider>
+          </SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

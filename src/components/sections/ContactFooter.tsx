@@ -231,9 +231,9 @@ export default function ContactFooter() {
 
           {/* Right Column: Interactive Drop-a-Message Terminal Card */}
           <div className="lg:col-span-7 min-w-0 max-w-full">
-            <div className="w-full max-w-full overflow-hidden rounded-2xl bg-charcoal-900 text-parchment-100 p-5 sm:p-7 shadow-2xl border border-charcoal-800 space-y-4">
-              <div className="flex items-center justify-between border-b border-charcoal-800 pb-3 gap-2">
-                <div className="flex items-center gap-2 font-mono text-xs text-parchment-300 min-w-0">
+            <div className="w-full max-w-full overflow-hidden rounded-2xl bg-[#18181B] dark:bg-[#0D0C0B] text-[#FAF7F2] p-5 sm:p-7 shadow-2xl border border-[#27272A] dark:border-[#2F2A25] space-y-4">
+              <div className="flex items-center justify-between border-b border-[#27272A] dark:border-[#2F2A25] pb-3 gap-2">
+                <div className="flex items-center gap-2 font-mono text-xs text-[#E8DFD1] min-w-0">
                   <Terminal className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span className="truncate">terminal // indie-connect.sh</span>
                 </div>
@@ -246,12 +246,12 @@ export default function ContactFooter() {
 
               {status === 'success' ? (
                 <div className="py-6 sm:py-8 space-y-5 font-mono">
-                  <div className="rounded-2xl bg-sage-800/45 border border-sage-600/70 p-4 sm:p-5 space-y-2.5 text-left">
+                  <div className="rounded-2xl bg-[#2C4430]/45 border border-[#4A6B50]/70 p-4 sm:p-5 space-y-2.5 text-left">
                     <div className="flex items-center gap-2 text-emerald-300 font-bold text-sm sm:text-base break-words">
                       <Check className="w-4 h-4 shrink-0" />
                       <span>[200 OK] Payload delivered to Vijith&apos;s inbox.</span>
                     </div>
-                    <p className="text-xs text-parchment-300 leading-relaxed break-words">
+                    <p className="text-xs text-[#E8DFD1] leading-relaxed break-words">
                       &gt; Ticket {receiptMeta?.ticketId ?? '#VJ-1024'} logged • Routed to Kochi
                       inbox ({receiptMeta?.istTime ? `${receiptMeta.istTime} IST` : 'IST'}). Expect
                       a reply soon.
@@ -261,7 +261,7 @@ export default function ContactFooter() {
                   <button
                     type="button"
                     onClick={handleResetTerminal}
-                    className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-600 text-parchment-50 text-base sm:text-sm font-bold transition-colors shadow-sm"
+                    className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#3A5A40] hover:bg-[#4A6B50] text-[#FAF7F2] text-base sm:text-sm font-bold transition-colors shadow-sm"
                   >
                     <RotateCcw className="w-4 h-4 shrink-0" />
                     <span>Reset Terminal / Send Another →</span>
@@ -286,7 +286,7 @@ export default function ContactFooter() {
                     <div className="min-w-0">
                       <label
                         htmlFor="contact-name"
-                        className="block text-parchment-400 mb-1.5 text-xs"
+                        className="block text-[#A8A095] mb-1.5 text-xs"
                       >
                         // Name *
                       </label>
@@ -300,14 +300,14 @@ export default function ContactFooter() {
                         placeholder="Alex Rivera"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700 text-base sm:text-sm text-parchment-100 placeholder:text-charcoal-500 focus:outline-none focus:border-terracotta-500 disabled:opacity-60"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#27272A] dark:bg-[#171512] border border-[#3F3F46] dark:border-[#2F2A25] text-base sm:text-sm text-[#FAF7F2] placeholder:text-[#71717A] dark:placeholder:text-[#7A7268] focus:outline-none focus:border-[#E07A52] disabled:opacity-60"
                       />
                     </div>
 
                     <div className="min-w-0">
                       <label
                         htmlFor="contact-email"
-                        className="block text-parchment-400 mb-1.5 text-xs"
+                        className="block text-[#A8A095] mb-1.5 text-xs"
                       >
                         // Email *
                       </label>
@@ -321,14 +321,14 @@ export default function ContactFooter() {
                         placeholder="alex@company.com"
                         value={senderEmail}
                         onChange={(e) => setSenderEmail(e.target.value)}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700 text-base sm:text-sm text-parchment-100 placeholder:text-charcoal-500 focus:outline-none focus:border-terracotta-500 disabled:opacity-60"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#27272A] dark:bg-[#171512] border border-[#3F3F46] dark:border-[#2F2A25] text-base sm:text-sm text-[#FAF7F2] placeholder:text-[#71717A] dark:placeholder:text-[#7A7268] focus:outline-none focus:border-[#E07A52] disabled:opacity-60"
                       />
                     </div>
                   </div>
 
                   {/* Topic Selector Pills */}
                   <div className="min-w-0">
-                    <span className="block text-parchment-400 mb-2 text-xs">// Topic</span>
+                    <span className="block text-[#A8A095] mb-2 text-xs">// Topic</span>
                     <div
                       role="radiogroup"
                       aria-label="Inquiry topic"
@@ -346,8 +346,8 @@ export default function ContactFooter() {
                             onClick={() => setTopic(option)}
                             className={`min-h-[44px] px-3 py-2 rounded-xl border text-left text-base sm:text-sm transition-colors break-words disabled:opacity-60 ${
                               selected
-                                ? 'bg-terracotta-600/25 border-terracotta-500 text-parchment-50 font-semibold'
-                                : 'bg-charcoal-800/80 border-charcoal-700 text-parchment-300 hover:border-charcoal-500'
+                                ? 'bg-[#C85A32]/25 dark:bg-[#E07A52]/20 border-[#DC6C43] dark:border-[#E07A52] text-[#FAF7F2] font-semibold'
+                                : 'bg-[#27272A]/80 dark:bg-[#171512] border-[#3F3F46] dark:border-[#2F2A25] text-[#E8DFD1] hover:border-[#71717A] dark:hover:border-[#4A433C]'
                             }`}
                           >
                             {option}
@@ -360,7 +360,7 @@ export default function ContactFooter() {
                   <div className="min-w-0">
                     <label
                       htmlFor="contact-message"
-                      className="block text-parchment-400 mb-1.5 text-xs"
+                      className="block text-[#A8A095] mb-1.5 text-xs"
                     >
                       // Message (min 10 chars) *
                     </label>
@@ -374,7 +374,7 @@ export default function ContactFooter() {
                       placeholder="Hi Vijith, wanted to connect regarding .NET architecture / an indie build..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full min-h-[112px] px-3.5 py-2.5 rounded-xl bg-charcoal-800 border border-charcoal-700 text-base sm:text-sm text-parchment-100 placeholder:text-charcoal-500 focus:outline-none focus:border-terracotta-500 resize-y disabled:opacity-60"
+                      className="w-full min-h-[112px] px-3.5 py-2.5 rounded-xl bg-[#27272A] dark:bg-[#171512] border border-[#3F3F46] dark:border-[#2F2A25] text-base sm:text-sm text-[#FAF7F2] placeholder:text-[#71717A] dark:placeholder:text-[#7A7268] focus:outline-none focus:border-[#E07A52] resize-y disabled:opacity-60"
                     />
                   </div>
 
@@ -382,7 +382,7 @@ export default function ContactFooter() {
                   {isSubmitting && (
                     <div
                       aria-live="polite"
-                      className="rounded-xl bg-charcoal-800/90 border border-charcoal-700 p-3 space-y-1 text-xs text-emerald-300 break-words"
+                      className="rounded-xl bg-[#27272A]/90 dark:bg-[#171512] border border-[#3F3F46] dark:border-[#2F2A25] p-3 space-y-1 text-xs text-emerald-300 break-words"
                     >
                       <div>&gt; Initializing TLS handshake with api.web3forms.com...</div>
                       {transmitStep === 2 && (
@@ -395,10 +395,10 @@ export default function ContactFooter() {
                   {status === 'error' && (
                     <div
                       role="alert"
-                      className="rounded-xl bg-terracotta-700/25 border border-terracotta-500 p-3.5 space-y-3"
+                      className="rounded-xl bg-[#A94723]/25 border border-[#DC6C43] p-3.5 space-y-3"
                     >
-                      <div className="flex items-start gap-2 text-terracotta-100 text-xs sm:text-sm font-bold break-words">
-                        <AlertTriangle className="w-4 h-4 text-terracotta-500 shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-2 text-[#F9E7DF] text-xs sm:text-sm font-bold break-words">
+                        <AlertTriangle className="w-4 h-4 text-[#E07A52] shrink-0 mt-0.5" />
                         <span>
                           [ERR] Network transmission failed.
                           {errorDetail ? ` (${errorDetail})` : ''}
@@ -407,7 +407,7 @@ export default function ContactFooter() {
 
                       <a
                         href={buildMailtoHref()}
-                        className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-parchment-50 text-base sm:text-sm font-bold transition-colors"
+                        className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#C85A32] hover:bg-[#DC6C43] text-[#FAF7F2] text-base sm:text-sm font-bold transition-colors"
                       >
                         <ExternalLink className="w-4 h-4 shrink-0" />
                         <span>Fallback: Open in Mail App →</span>
@@ -418,7 +418,7 @@ export default function ContactFooter() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 disabled:bg-charcoal-700 disabled:text-parchment-400 disabled:cursor-not-allowed text-parchment-50 text-base sm:text-sm font-bold tracking-wider transition-colors shadow-lg"
+                    className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#C85A32] hover:bg-[#DC6C43] dark:bg-[#E07A52] dark:hover:bg-[#E88B66] disabled:bg-[#3F3F46] disabled:text-[#A8A095] disabled:cursor-not-allowed text-[#FAF7F2] dark:text-[#141210] text-base sm:text-sm font-bold tracking-wider transition-colors shadow-lg"
                   >
                     <Send className="w-4 h-4 shrink-0" />
                     <span>{isSubmitting ? 'TRANSMITTING...' : 'TRANSMIT DISPATCH →'}</span>
