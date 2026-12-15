@@ -1,5 +1,6 @@
 export const NOTE_CATEGORIES = [
   'All',
+  'AI Engineering',
   '.NET & Architecture',
   'Mobile & Android',
   'Indie SaaS & Web',

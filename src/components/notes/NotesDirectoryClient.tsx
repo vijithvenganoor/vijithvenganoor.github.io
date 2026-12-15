@@ -78,7 +78,7 @@ export default function NotesDirectoryClient({ notes }: NotesDirectoryClientProp
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search notes by architecture, C#, Kotlin, tags..."
+              placeholder="Search notes by AI engineering, architecture, C#, Kotlin, tags..."
               aria-label="Search engineering notes"
               className="w-full min-h-[44px] pl-10 pr-9 py-2 rounded-2xl bg-parchment-50 border border-parchment-300 text-sm text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:border-terracotta-500 transition-colors"
             />

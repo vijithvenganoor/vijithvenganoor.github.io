@@ -421,10 +421,16 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
                 >
                   <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-charcoal-500 mb-1">
                     <ArrowLeft className="w-3 h-3" />
-                    <span>Newer Note</span>
+                    <span>
+                      {article.series && article.prevNote.series
+                        ? 'Previous in Series'
+                        : 'Newer Note'}
+                    </span>
                   </span>
                   <div className="text-sm font-bold text-charcoal-900 group-hover:text-terracotta-700 transition-colors line-clamp-2">
-                    {article.prevNote.title}
+                    {article.series && article.prevNote.series
+                      ? `Part ${article.prevNote.series.part}: ${article.prevNote.title}`
+                      : article.prevNote.title}
                   </div>
                 </Link>
               ) : (
@@ -437,11 +443,17 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
                   className="group rounded-2xl p-4 bg-parchment-50/80 border border-parchment-300 hover:border-terracotta-500/50 transition-all text-left sm:text-right min-w-0"
                 >
                   <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-charcoal-500 mb-1">
-                    <span>Older Note</span>
+                    <span>
+                      {article.series && article.nextNote.series
+                        ? 'Next in Series'
+                        : 'Older Note'}
+                    </span>
                     <ArrowRight className="w-3 h-3" />
                   </span>
                   <div className="text-sm font-bold text-charcoal-900 group-hover:text-terracotta-700 transition-colors line-clamp-2">
-                    {article.nextNote.title}
+                    {article.series && article.nextNote.series
+                      ? `Part ${article.nextNote.series.part}: ${article.nextNote.title}`
+                      : article.nextNote.title}
                   </div>
                 </Link>
               )}

@@ -180,7 +180,15 @@ export function getAllNotesMeta(): NoteMeta[] {
     return parseNoteMeta(slug, raw).meta;
   });
 
-  return notes.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return notes.sort((a, b) => {
+    if (a.date !== b.date) {
+      return a.date < b.date ? 1 : -1;
+    }
+    if (a.series && b.series && a.series.name === b.series.name) {
+      return b.series.part - a.series.part;
+    }
+    return a.slug.localeCompare(b.slug);
+  });
 }
 
 export async function getNoteBySlug(slug: string): Promise<NoteArticle | null> {
@@ -208,11 +216,6 @@ export async function getNoteBySlug(slug: string): Promise<NoteArticle | null> {
     .process(content);
 
   const allSorted = getAllNotesMeta();
-  const idx = allSorted.findIndex((item) => item.slug === slug);
-  // Newest-first list: newer post is prevNote (index - 1), older post is nextNote (index + 1)
-  const prevNote = idx > 0 ? allSorted[idx - 1] : null;
-  const nextNote = idx >= 0 && idx < allSorted.length - 1 ? allSorted[idx + 1] : null;
-
   const seriesNotes = meta.series
     ? allSorted
         .filter((item) => item.series?.name === meta.series?.name)
@@ -221,6 +224,21 @@ export async function getNoteBySlug(slug: string): Promise<NoteArticle | null> {
             (a.series?.part ?? 0) - (b.series?.part ?? 0) || a.slug.localeCompare(b.slug)
         )
     : undefined;
+
+  let prevNote: NoteMeta | null = null;
+  let nextNote: NoteMeta | null = null;
+
+  if (seriesNotes && seriesNotes.length > 0) {
+    const seriesIdx = seriesNotes.findIndex((item) => item.slug === slug);
+    prevNote = seriesIdx > 0 ? seriesNotes[seriesIdx - 1] : null;
+    nextNote =
+      seriesIdx >= 0 && seriesIdx < seriesNotes.length - 1 ? seriesNotes[seriesIdx + 1] : null;
+  } else {
+    const idx = allSorted.findIndex((item) => item.slug === slug);
+    // Newest-first list: newer post is prevNote (index - 1), older post is nextNote (index + 1)
+    prevNote = idx > 0 ? allSorted[idx - 1] : null;
+    nextNote = idx >= 0 && idx < allSorted.length - 1 ? allSorted[idx + 1] : null;
+  }
 
   return {
     ...meta,

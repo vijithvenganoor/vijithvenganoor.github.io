@@ -1,16 +1,16 @@
 ---
 title: "The Enterprise Pick: A Scalable Spec-Driven AI Dev & QA Architecture"
 seoTitle: "Enterprise AI Development Stack: Spec-Driven Dev & QA Blueprint"
-date: "2026-12-11"
-updatedAt: "2026-12-11"
+date: "2026-12-14"
+updatedAt: "2026-12-14"
 summary: "A pragmatic 3-layer enterprise AI engineering stack combining repo constitutions, OpenSpec PR deltas, OpenAPI contracts, and Playwright CI gates."
-category: ".NET & Architecture"
+category: "AI Engineering"
 tags:
   - "Enterprise Architecture"
   - "Spec-Driven Development"
   - "DevOps"
   - "QA Automation"
-  - ".NET"
+  - "Playwright"
 featured: false
 series:
   name: "Enterprise Spec-Driven AI Engineering"
@@ -22,58 +22,58 @@ relatedTools:
   - "hash-generator"
 faqs:
   - question: "How long does it take an enterprise team to adopt Spec-Driven Development?"
-    answer: "Most engineering organizations of 20 to 200 developers reach steady-state adoption in 30 days without pausing feature delivery. Week one establishes repository constitutions and secret hooks, week two pilots OpenSpec pull-request deltas on two active services, week three wires OpenAPI contract gates into CI, and week four scales risk-tiered Playwright automation across remaining squads."
+    answer: "A single squad can pilot the core workflow—an AGENTS.md constitution, OpenSpec PR deltas, and one OpenAPI contract check—within one sprint without pausing feature work. Rolling those habits out across multiple squads and separate QA repositories typically takes four to six weeks as teams tune CI gates and risk thresholds."
   - question: "How do enterprises prevent AI agents from leaking secrets or breaking auth?"
-    answer: "Enterprises enforce defense-in-depth outside the LLM prompt rather than relying on polite model instructions. Pre-commit Gitleaks hooks and CI secret scanners block credential commits, AGENTS.md marks authentication and RBAC middleware as human-approved zones, and synthetic test-environment tokens isolate Playwright agents from production identities while automated authorization tests fail any unapproved permission change."
+    answer: "Treat AI instructions as advisory and enforce security deterministically outside the prompt. Use pre-commit and CI secret scanners like Gitleaks, lock authentication and schema folders behind CODEOWNERS, run automated RBAC negative tests in CI, and issue short-lived synthetic tokens to QA runners."
   - question: "What is the ROI of OpenSpec and contract testing in CI/CD?"
-    answer: "Pairing lightweight OpenSpec deltas with OpenAPI contract tests cuts pull-request review friction, eliminates cross-repo integration surprises, and trims redundant multi-agent token burn. Instead of regenerating whole-repo plans or debugging broken mocks in staging, teams catch breaking payload changes in under two minutes during pull-request checks while preserving durable, searchable architectural intent alongside code."
+    answer: "Small OpenSpec deltas reduce PR review back-and-forth because design edge cases are resolved before code generation starts, while OpenAPI contract checks catch payload and status-code breaks on pull requests instead of staging. You also avoid wasting LLM tokens re-indexing entire repositories on routine tickets."
   - question: "Should every Jira ticket require a full spec?"
-    answer: "No. Requiring heavyweight specifications for copy edits, dependency bumps, or single-line bug fixes creates process fatigue and slows delivery. Use a tiered threshold: trivial P3 patches ship with a normal test and PR description, whereas schema changes, new endpoints, auth updates, or multi-service features require a concise OpenSpec delta before implementation begins."
+    answer: "No. Forcing specs onto copy changes, dependency bumps, or one-line bug fixes creates process fatigue and leads engineers to ignore the workflow. Apply a simple risk filter: P3 patches use normal PR descriptions and unit tests, while API changes, schema migrations, and auth updates start with an OpenSpec delta."
 ---
 
-Adopting AI coding and testing tools across an enterprise fails when teams scale solo developer prompts to dozens of engineers. Earlier in this series, we examined [why ad-hoc AI coding breaks on large codebases](/notes/spec-driven-development-enterprise-ai/), compared [dev-focused SDD frameworks](/notes/spec-driven-ai-coding-frameworks-compared/), and evaluated [spec-driven AI QA and contract gates](/notes/spec-driven-ai-qa-testing-frameworks/).
+Scaling solo AI coding habits across a 50-person engineering org breaks down fast. Earlier in this series, we covered [why ad-hoc prompting fails on enterprise codebases](/notes/spec-driven-development-enterprise-ai/), compared [dev-focused SDD tools](/notes/spec-driven-ai-coding-frameworks-compared/), and evaluated [independent AI QA and contract gates](/notes/spec-driven-ai-qa-testing-frameworks/).
 
-This blueprint synthesizes those patterns into a **3-layer Spec-Driven Development (SDD) stack** built for brownfield systems, separate Dev and QA repositories, strict RBAC governance, and predictable LLM spend.
+This blueprint pulls those pieces into a **3-layer Spec-Driven Development (SDD) stack** designed for brownfield monoliths and services, split Dev and QA repositories, strict RBAC rules, and predictable LLM spend.
 
 ## Four Constraints That Break Solo AI Workflows in Enterprises
 
-Solo AI workflows collapse in enterprise environments because four structural constraints invalidate single-developer assumptions: brownfield legacy monoliths, multi-repo Dev and QA ownership boundaries, strict security and RBAC compliance mandates, and token budget variance across 20 to 200 engineers running parallel sessions.
+Solo AI workflows fail in enterprise organizations because four real-world constraints invalidate single-developer habits: brownfield legacy codebases, separate Dev and QA repository ownership, strict security and RBAC governance, and uncontrolled token budgets when dozens of engineers run agents in parallel.
 
-A solo engineer building a greenfield app can hold the entire architecture in one context window and reset whenever an agent drifts. Enterprise platform teams cannot:
+A solo founder building a greenfield app can keep the entire design in one chat window and start over when an agent drifts. Platform and product teams do not have that luxury:
 
-1. **Brownfield Legacy Monoliths:** Core revenue logic typically lives in aging .NET or Java monoliths surrounded by microservices. Without explicit boundaries, agents duplicate DTOs, bypass domain invariants, or break downstream backward compatibility.
-2. **Multi-Repo Dev and QA Ownership:** Application code often resides in service repositories while Playwright E2E suites and TestRail links live in a separate QA repository. Without a machine-readable contract bridging them, Dev code and QA tests diverge within two sprints.
-3. **Strict Security and RBAC Compliance:** Regulated teams cannot let autonomous agents weaken `[Authorize]` attributes, hardcode connection strings, or log PII. Prompts are advisory; enforcement must happen deterministically at commit and PR gates.
-4. **Predictable Token Budgets Across 20–200 Engineers:** Multi-agent loops that re-index whole repositories on every minor ticket burn monthly quotas quickly. Token spend must scale with change risk, not repo size.
+1. **Brownfield Legacy Monoliths:** Core revenue logic usually lives in ten-year-old .NET, Java, or TypeScript services surrounded by newer APIs. Without hard repository boundaries, agents duplicate DTOs, skip domain invariants, and silently break backward compatibility.
+2. **Multi-Repo Dev and QA Ownership:** Service code lives in one repository while Playwright suites and compliance tracking live in a separate QA repository. Without a shared machine-readable contract, Dev behavior and QA expectations drift out of sync.
+3. **Strict Security and RBAC Compliance:** Regulated teams cannot rely on polite prompts telling an agent not to weaken `[Authorize]` checks or log PII. Security boundaries have to be enforced deterministically by hooks, `CODEOWNERS`, and CI gates.
+4. **Predictable Token Budgets Across Squads:** Multi-agent loops that re-read whole repositories on trivial tickets burn through team quotas quickly. Token usage should track change complexity, not repository size.
 
 ## Decision Matrix by Organization Stage
 
-Choosing the right Spec-Driven Development stack depends on team size, repository topology, and compliance exposure. Early startups optimize for iteration speed with minimal governance, growth teams standardize lightweight PR deltas and API contracts, while regulated enterprises require immutable architectural guardrails, deterministic CI gates, and full requirement traceability.
+The right Spec-Driven Development setup depends on team size, repo layout, and compliance requirements. Small startups only need a clean constitution and unit tests, growth teams benefit from PR spec deltas and schema checks, and regulated enterprises add formal risk tiers, `CODEOWNERS` auth locks, and audit traceability.
 
-| Dimension | Solo / Early Startup (1–5 devs) | Growth Engineering Team (6–30 devs) | Regulated Enterprise (30–200+ devs) |
-| --- | --- | --- | --- |
-| **Spec Format** | Single `AGENTS.md` + inline issue notes | `OpenSpec` deltas (`specs/` + `changes/`) | `OpenSpec` deltas + ADRs + `OpenAPI` contracts |
-| **QA Gate** | Unit tests + smoke checks on deploy | PR contract tests + Playwright P0 suite | `BMAD TEA` (P0–P3) + `Specmatic` + TestRail traceability |
-| **Security Layer** | `.env` hygiene + GitHub Dependabot | Pre-commit secret scan + branch protection | `Gitleaks` + `CODEOWNERS` auth locks + RBAC regression gates |
-| **Cost Control** | Frontier model on demand | Per-change deltas (~250 lines) + fresh-context reviews | Risk-tiered routing (P3 skips heavy multi-agent loops) |
+| Dimension | Solo / Early Startup (1–5 devs) | Growth Team (6–30 devs) | Regulated Enterprise (30–200+ devs) |
+| :--- | :--- | :--- | :--- |
+| **Spec Format** | Root `AGENTS.md` + issue notes | `OpenSpec` deltas (`specs/` + `changes/`) | `OpenSpec` deltas + ADRs + `OpenAPI` contracts |
+| **QA Gate** | Unit tests + deploy smoke checks | PR contract tests + Playwright `@P0` suite | `BMAD TEA` (`P0`–`P3`) + `Specmatic` + `TestRail CLI` |
+| **Security Layer** | `.env` hygiene + Dependabot | Pre-commit secret scan + branch protection | `Gitleaks` + `CODEOWNERS` auth locks + RBAC gates |
+| **Cost Control** | Frontier model on demand | Scoped PR deltas + fresh-context reviews | Risk-tiered workflow (`P3` skips multi-agent passes) |
 
-For teams under ten engineers, TestRail traceability and contract brokers add unnecessary drag. Once multiple squads share APIs—or Dev and QA operate separate repositories—this three-layer stack pays for itself rapidly.
+If your team has fewer than ten engineers sharing one monorepo, formal TestRail sync and contract brokers add unnecessary drag. Once multiple squads consume your APIs—or Dev and QA maintain separate repositories—the three-layer model pays off quickly.
 
 ## The Recommended 3-Layer Enterprise Blueprint
 
-The optimal enterprise AI architecture separates concerns into three composable layers: a static Repository Constitution governing security and architecture, a portable Intent and Contract Layer synchronizing specifications across Dev and QA, and a Risk-Tiered QA and Deterministic CI Layer that gates merges without slowing delivery.
+A practical enterprise AI stack separates responsibilities into three layers: a static **Repository Constitution** locking security and architecture rules, a portable **Intent and Contract Layer** keeping Dev and QA aligned, and a **Risk-Tiered QA and Deterministic CI Layer** that blocks broken merges without slowing down routine fixes.
 
 ```text
-Layer 3: Risk-Tiered QA & CI    --> BMAD TEA (P0-P3) | Playwright | TestRail
-Layer 2: Intent & Contracts     --> OpenSpec Deltas | OpenAPI 3.1 | Specmatic / Pact
-Layer 1: Repo Constitution      --> AGENTS.md | docs/adr/ | Gitleaks | CODEOWNERS
+Layer 3: Risk-Tiered QA & CI    --> BMAD TEA (P0-P3) | Playwright Test Agents | TestRail CLI
+Layer 2: Intent & Contracts     --> OpenSpec Deltas  | OpenAPI 3.1 | Specmatic / Pact
+Layer 1: Repo Constitution      --> AGENTS.md        | docs/adr/   | Gitleaks | CODEOWNERS
 ```
 
-Each layer addresses a distinct enterprise failure mode using open, Git-versioned Markdown and YAML artifacts.
+Every piece lives in Git as plain Markdown or YAML and relies on standard CI tools rather than vendor lock-in.
 
-### Layer 1 — Repo Constitution (`AGENTS.md` + ADRs + Pre-Commit Secret/Auth Hooks)
+### Layer 1 — Repo Constitution (`AGENTS.md` + ADRs + Secret/Auth Locks)
 
-Layer 1 establishes non-negotiable rules every human and AI agent must obey before editing code. Instead of repeating constraints in chat, teams store hard boundaries in a root `AGENTS.md`, concise Architecture Decision Records (`docs/adr/`), and commit hooks. Keep `AGENTS.md` under 150 lines to conserve context tokens:
+Layer 1 defines the rules every engineer and coding agent must follow before editing a file. Keep your root `AGENTS.md` under ~150 lines so it always loads cleanly, and explicitly point to `docs/adr/` or `openspec/` folders so agents know where deeper domain rules live:
 
 ```markdown
 # AGENTS.md — OrderService (.NET 8)
@@ -82,27 +82,30 @@ Layer 1 establishes non-negotiable rules every human and AI agent must obey befo
 - Build: `dotnet build --no-restore`
 - Tests: `dotnet test --filter Category!=Slow` (never mark skipped tests as passing)
 
+## Required Context Before Editing
+- Read the matching domain spec in `openspec/specs/` and relevant ADRs in `docs/adr/` first.
+
 ## Protected Zones (CODEOWNERS Approval Required)
 - `src/Auth/` and `src/Middleware/RbacPolicyExtensions.cs`
 - `db/migrations/` (additive migrations only)
-- `contracts/openapi.yaml` (must pass Specmatic compatibility check)
+- `contracts/openapi.yaml` (must pass Specmatic backward-compatibility check)
 
 ## Architecture Rules
-- Use `System.Text.Json` source generators (`AppJsonContext`); no `Newtonsoft.Json`.
-- Never log `Authorization` headers, tokens, emails, or payment IDs.
+- Use `System.Text.Json` source generators (`AppJsonContext`); do not add `Newtonsoft.Json`.
+- Never log `Authorization` headers, JWTs, customer emails, or payment IDs.
 ```
 
-Pair `AGENTS.md` with deterministic enforcement outside the prompt:
+Back `AGENTS.md` up with deterministic controls outside the model:
 
-- **Pre-commit secret scanning:** Run `gitleaks protect --staged` locally and `gitleaks detect` in CI to block credentials before push.
-- **Auth boundary locks:** Map `src/Auth/**` and `contracts/**` in `.github/CODEOWNERS` to Principal Engineers and AppSec reviewers so AI-assisted PRs cannot weaken RBAC silently.
-- **Targeted ADRs:** Document *why* legacy safeguards exist in `docs/adr/` so agents do not refactor intentional outbox locks or idempotency keys.
+- **Secret scanning:** Run [Gitleaks](https://github.com/gitleaks/gitleaks) (`gitleaks protect --staged` in pre-commit and `gitleaks detect` in CI) so credentials fail before reaching `origin`.
+- **Auth boundary locks:** Require Principal Engineer or AppSec review in `.github/CODEOWNERS` whenever a PR touches `src/Auth/**` or `contracts/**`.
+- **Concise ADRs:** Record *why* legacy safeguards exist in `docs/adr/` so agents do not refactor deliberate outbox locks or idempotency keys.
 
-### Layer 2 — Intent & Contract Layer (`OpenSpec` Deltas + `OpenAPI` / `Specmatic` / `Pact`)
+### Layer 2 — Intent & Contract Layer (`OpenSpec` + `OpenAPI` / `Specmatic` / `Pact`)
 
-Layer 2 replaces ambiguous Jira descriptions with versioned specifications. As covered in our [framework comparison](/notes/spec-driven-ai-coding-frameworks-compared/), **OpenSpec** fits brownfield repositories by separating living truth (`openspec/specs/`) from pull-request changes (`openspec/changes/`).
+Layer 2 turns vague tickets into versioned change contracts. Using [OpenSpec](https://github.com/Fission-AI/OpenSpec), teams keep accepted behavior in `openspec/specs/` and scope each active PR inside `openspec/changes/<id>/` with `proposal.md`, `tasks.md`, and `WHEN / THEN` spec deltas.
 
-Rather than indexing a 50,000-line service per ticket, engineers create a ~200-line change folder with `proposal.md` (scope and P0–P3 tier), `tasks.md` (file checklist), and `specs/<domain>/spec.md` (`ADDED`, `MODIFIED`, `REMOVED` requirements in `WHEN / THEN` format). Any API change updates `contracts/openapi.yaml` in the **same PR**, verified immediately by **Specmatic** or **Pact**:
+Whenever an endpoint changes, update `contracts/openapi.yaml` in the **same pull request** and enforce compatibility using [Specmatic](https://docs.specmatic.io) or [Pact](https://docs.pact.io/):
 
 ```yaml
 # .github/workflows/contract-gate.yml
@@ -119,41 +122,37 @@ jobs:
       - run: dotnet test tests/ContractTests/ --configuration Release
 ```
 
-Because `contracts/openapi.yaml` is the shared handshake, backend developers generate strongly typed DTOs cleanly while the separate QA repository stubs services and validates payloads against identical schemas—eliminating circular AI testing.
+Because `contracts/openapi.yaml` is the shared boundary, backend squads generate strongly typed models safely while the QA repo stubs and validates responses against the exact same schema.
 
-### Layer 3 — Risk-Tiered QA & Deterministic CI (`BMAD TEA` P0–P3 + `Playwright` + TestRail Traceability)
+### Layer 3 — Risk-Tiered QA & Deterministic CI (`BMAD TEA` + `Playwright` + `TestRail CLI`)
 
-Layer 3 prevents test bloat and keeps PR pipelines fast. Following our [AI QA architecture guide](/notes/spec-driven-ai-qa-testing-frameworks/), teams tag every OpenSpec delta using **BMAD TEA** (Test Engineering Architect) P0–P3 risk tiers:
+Layer 3 keeps pull-request pipelines fast while preserving deep coverage where failures hurt most. Following the QA patterns in [Part 3](/notes/spec-driven-ai-qa-testing-frameworks/), tag every OpenSpec delta using [BMAD Test Engineering Architect (TEA)](https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise) `P0`–`P3` risk tiers:
 
-| Risk Tier | Scope Examples | PR CI Gate (< 10 min) | Nightly / Staging Gate | Traceability |
-| --- | --- | --- | --- | --- |
-| **P0 (Critical)** | Auth/RBAC, payments, PII boundaries | Unit + `Specmatic` + Playwright `@p0` smoke | Full Playwright E2E + negative auth matrix | Mandatory TestRail ID |
-| **P1 (High)** | Core CRUD APIs, state transitions, webhooks | Unit + `Specmatic` + targeted API tests | Playwright regression + `Healer` draft PRs | Linked TestRail suite |
-| **P2 (Medium)** | Admin filters, exports, UI tweaks | Unit + component tests | Scheduled exploratory run | Optional tag |
-| **P3 (Low)** | Copy updates, telemetry, refactors | Existing unit tests + lint | None | PR link only |
+| Risk Tier | Scope Examples | PR CI Gate (Fast, Zero LLM) | Nightly / Staging Gate | Traceability |
+| :--- | :--- | :--- | :--- | :--- |
+| **P0 (Critical)** | Auth/RBAC, billing, PII isolation | Unit + `Specmatic` + Playwright `@P0` | Full Playwright E2E + negative auth matrix | Required TestRail ID |
+| **P1 (High)** | Core CRUD APIs, state machines, webhooks | Unit + `Specmatic` + API contract suite | Playwright regression + `Healer` draft PRs | Linked TestRail suite |
+| **P2 (Medium)** | Admin filters, exports, minor UI work | Unit + component tests | Scheduled exploratory sweep | Optional tag |
+| **P3 (Low)** | Copy fixes, telemetry, internal refactors | Existing unit tests + lint | None | PR link only |
 
-Two guardrails keep Layer 3 deterministic: Playwright `Healer` agents only open draft PRs for human QA review when selectors drift (never rewriting assertions silently in CI), and P0/P1 specs carry explicit requirement and TestRail tags (`@spec:OS-142 @C8841`) for auditability.
+Two rules keep Layer 3 practical: configure [Playwright Test Agents](https://playwright.dev/docs/test-agents) (`Planner` / `Healer`) to run nightly and open draft PRs for human review rather than mutating assertions in CI, and publish `P0`/`P1` JUnit results to compliance dashboards via [TestRail CLI (`trcli`)](https://github.com/gurock/trcli).
 
-## 30-Day Enterprise Rollout Plan & Copyable Multi-Repo Folder Tree
+## Copyable Multi-Repo Folder Tree
 
-Rolling out this three-layer architecture takes 30 days and requires zero feature-freeze downtime. Teams start by committing repository constitutions and secret hooks in week one, pilot OpenSpec deltas and OpenAPI contract checks on two active services in weeks two and three, and roll out risk-tiered Playwright and TestRail gates in week four.
-
-### Copyable Multi-Repo Folder Tree
-
-When Dev and QA own separate repositories, mirror the contract and specification identifiers cleanly across both trees:
+When Dev and QA own separate repositories, mirror the contract version and spec identifiers across both trees so traceability stays clean:
 
 ```text
 # Repo 1: core-orders-service (Dev Squad)
 core-orders-service/
 ├── AGENTS.md                         # Layer 1: <150-line repo constitution
-├── .gitleaks.toml                    # Layer 1: Secret detection rules
+├── .gitleaks.toml                    # Layer 1: Secret detection config
 ├── .github/
 │   ├── CODEOWNERS                    # Locks src/Auth/ & contracts/
 │   └── workflows/contract-gate.yml   # Specmatic + P0 contract gate
-├── docs/adr/0014-outbox.md           # Legacy architectural guardrails
+├── docs/adr/0014-outbox.md           # Legacy architectural decisions
 ├── openspec/
-│   ├── specs/orders/spec.md          # Living system specification
-│   └── changes/add-partial-refunds/  # Active PR delta (~200 lines)
+│   ├── specs/orders/spec.md          # Living baseline specification
+│   └── changes/add-partial-refunds/  # Active PR delta
 │       ├── proposal.md
 │       ├── tasks.md
 │       └── specs/orders/spec.md
@@ -162,28 +161,21 @@ core-orders-service/
 
 # Repo 2: enterprise-qa-e2e (QA Automation)
 enterprise-qa-e2e/
-├── AGENTS.md                         # QA guardrail: no assertion weakening
-├── contracts-cache/orders.yaml       # Synced OpenAPI contract artifact
+├── AGENTS.md                         # QA rule: never weaken assertions during healing
+├── contracts-cache/orders.yaml       # Pulled OpenAPI contract tag
 ├── specs-index/orders-p0-matrix.md   # BMAD TEA P0-P3 classification
 └── tests/e2e/
-    ├── fixtures/auth-synthetic.ts    # Ephemeral test RBAC tokens
-    └── orders/partial-refund.spec.ts # Tagged @p0 @spec:add-partial-refunds
+    ├── fixtures/auth-synthetic.ts    # Ephemeral sandbox RBAC tokens
+    └── orders/partial-refund.spec.ts # Tagged @P0 @spec:add-partial-refunds
 ```
 
-### Phased 30-Day Rollout Schedule
+## Start With One Service on Monday (Pilot Guide)
 
-- **Days 1–7 (Constitution & Safety Net):** Commit `AGENTS.md`, `.github/CODEOWNERS` locks on auth and schema paths, and `gitleaks` hooks. Capture top legacy traps in `docs/adr/` with zero sprint disruption.
-- **Days 8–14 (OpenSpec Pilot):** Pilot `openspec/changes/` deltas on two high-churn services for P0/P1 tickets only, paired with fresh-context design reviews before coding. Keep P2/P3 bug fixes lightweight so engineers never feel specification fatigue.
-- **Days 15–21 (Contract Synchronization):** Gate PRs with `Specmatic` or `Pact` checks on `contracts/openapi.yaml`, and configure the QA repo to pull published contract artifacts automatically on tag or merge rather than hand-copying JSON payloads.
-- **Days 22–30 (Risk-Tiered QA & Metrics):** Tag Playwright suites with `@p0`/`@p1`, enforce sub-10-minute PR gates, schedule nightly staging runs, and publish TestRail traceability on release tags.
+Do not announce a company-wide spec mandate or halt sprints for a month-long tooling migration. Pilot the workflow with two or three senior engineers on a single high-churn service across one normal two-week sprint:
 
-### Day-30 Governance Metrics That Prove ROI
+1. **Monday Morning (2 hours): Commit Layer 1.** Write a 60-line `AGENTS.md` covering build commands, top five gotchas, and protected auth folders. Turn on `gitleaks` in CI and add `.github/CODEOWNERS` locks for `src/Auth/` and `contracts/`.
+2. **Tuesday–Wednesday: Require `openspec/changes/` on `P0`/`P1` PRs Only.** Pick one or two non-trivial tickets in the sprint. Have the engineer run a quick Socratic check with their coding agent, commit `proposal.md` + `spec-delta.md` + `tasks.md`, and get a 10-minute spec review from a teammate before writing implementation code. Let `P2`/`P3` fixes ship normally.
+3. **Thursday–Friday: Wire One Contract Check.** Export or validate `contracts/openapi.yaml` for the service and add one `Specmatic` or `Schemathesis` check on pull requests touching API controllers. If your QA team sits in another repo, have their pipeline pull that tagged OpenAPI file instead of copying request JSON from Slack.
+4. **End of Sprint Retro: Audit Four Signals.** Skip vanity metrics like lines of AI code generated. Ask the pilot squad four concrete questions: Did PR reviews take less back-and-forth once the spec delta came first? Did the contract check catch a real breaking change before staging? Were small `P3` tickets left unburdened? And did the CI gate stay reliable enough that nobody hit re-run out of habit?
 
-Before expanding across all squads, platform leaders should track four concrete operational signals rather than raw lines of AI-generated code:
-
-- **PR Review Cycle Time:** Measure median time from PR open to approval; clear OpenSpec deltas typically cut reviewer back-and-forth because design trade-offs are settled before code generation.
-- **Escaped Contract Defects:** Track breaking payload mismatches caught in staging versus pull-request CI; `Specmatic` and `Pact` gates should shift those failures left to near zero.
-- **Token Spend per Merged PR:** Verify that scoping agents to `openspec/changes/` keeps LLM usage flat even as repository line counts grow.
-- **Flaky Gate Rate:** Ensure deterministic P0 CI checks stay green above 98% while autonomous exploratory runs remain isolated in nightly builds.
-
-By anchoring AI agents to an explicit repository constitution, PR-scoped OpenSpec deltas, and deterministic contract and Playwright gates, enterprise engineering organizations turn unpredictable code generation into a repeatable, auditable delivery pipeline.
+If the pilot squad wants to keep `AGENTS.md` and `openspec/` after the two weeks without being forced, expand to the next service. If a step felt heavy—like too much detail in `proposal.md`—trim the template before rolling it out further. Good Spec-Driven Development feels like a guardrail that saves debugging hours on Friday afternoon, not paperwork for its own sake.

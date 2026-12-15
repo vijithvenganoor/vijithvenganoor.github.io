@@ -10,14 +10,14 @@ import { BookOpen, ArrowLeft } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Engineering Notes & Build Logs | Vijith V S',
   description:
-    'Practical lessons on distributed systems, .NET backend architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
+    'Practical field notes on AI engineering, spec-driven development, distributed systems, .NET architecture, Android overlays, and zero-backend web tools.',
   alternates: {
     canonical: 'https://vijithvenganoor.github.io/notes/',
   },
   openGraph: {
     title: 'Engineering Notes & Build Logs | Vijith V S',
     description:
-      'Practical lessons on distributed systems, .NET backend architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
+      'Practical field notes on AI engineering, spec-driven development, distributed systems, .NET architecture, Android overlays, and zero-backend web tools.',
     url: 'https://vijithvenganoor.github.io/notes/',
     type: 'website',
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Engineering Notes & Build Logs | Vijith V S',
     description:
-      'Practical lessons on distributed systems, .NET backend architecture, Android native overlays, AI workflows, and zero-backend web engineering.',
+      'Practical field notes on AI engineering, spec-driven development, distributed systems, .NET architecture, Android overlays, and zero-backend web tools.',
   },
 };
 
