@@ -113,7 +113,7 @@ export default function NotesDirectoryClient({ notes }: NotesDirectoryClientProp
                 onClick={() => setActiveCategory(category)}
                 className={`shrink-0 whitespace-nowrap min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold border transition-all ${
                   active
-                    ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900 shadow-sm'
+                    ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900 shadow-sm'
                     : 'bg-parchment-50/90 text-charcoal-700 border-parchment-300 hover:border-terracotta-500/60 hover:text-charcoal-900'
                 }`}
               >
@@ -277,7 +277,7 @@ export default function NotesDirectoryClient({ notes }: NotesDirectoryClientProp
                 setActiveCategory('All');
                 setActiveTag(null);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600 transition-colors"
             >
               Reset Filters
             </button>

@@ -170,7 +170,7 @@ export default function SocialImageStudioTool() {
                   onClick={() => setFitMode(m.id)}
                   className={`py-1.5 rounded-xl text-xs font-mono font-semibold border ${
                     fitMode === m.id
-                      ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                      ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                       : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
                   }`}
                 >
@@ -258,7 +258,7 @@ export default function SocialImageStudioTool() {
           <button
             type="button"
             onClick={handleExport}
-            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors"
           >
             <Download className="w-4 h-4" />
             <span>Export {preset.w}×{preset.h}</span>

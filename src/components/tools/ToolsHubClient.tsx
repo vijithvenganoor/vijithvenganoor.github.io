@@ -343,7 +343,7 @@ export default function ToolsHubClient() {
                       key={s.slug}
                       type="button"
                       onClick={() => handleLaunchSuggestedTool(s.slug)}
-                      className="flex items-center gap-3 p-3 rounded-2xl bg-parchment-100 hover:bg-charcoal-900 hover:text-parchment-50 border border-parchment-300 text-left transition-all group"
+                      className="flex items-center gap-3 p-3 rounded-2xl bg-parchment-100 hover:bg-charcoal-900 hover:text-parchment-50 dark:hover:text-[#141210] border border-parchment-300 text-left transition-all group"
                     >
                       <div className="w-9 h-9 rounded-xl bg-parchment-200 group-hover:bg-terracotta-600 text-charcoal-800 group-hover:text-parchment-50 flex items-center justify-center shrink-0">
                         {tool && <ToolIcon name={tool.iconName} className="w-4 h-4" />}
@@ -448,11 +448,11 @@ export default function ToolsHubClient() {
                 <button
                   type="button"
                   onClick={() => universalFileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-semibold transition-colors"
                 >
                   <FolderOpen className="w-3.5 h-3.5" />
                   <span>Open File</span>
-                  <kbd className="hidden md:inline px-1.5 py-0.5 rounded bg-charcoal-800 text-[10px]">
+                  <kbd className="hidden md:inline px-1.5 py-0.5 rounded bg-charcoal-800 dark:bg-[#26221E]/15 dark:text-[#141210] text-[10px]">
                     Ctrl+O
                   </kbd>
                 </button>
@@ -708,10 +708,10 @@ export default function ToolsHubClient() {
             <button
               type="button"
               onClick={openPalette}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 text-xs font-mono font-semibold transition-colors shrink-0 shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600 text-xs font-mono font-semibold transition-colors shrink-0 shadow-sm"
             >
               <span>Quick Jump</span>
-              <kbd className="hidden sm:inline px-1.5 py-0.5 rounded bg-charcoal-800 text-parchment-200 text-[10px]">
+              <kbd className="hidden sm:inline px-1.5 py-0.5 rounded bg-charcoal-800 text-parchment-200 dark:bg-[#26221E]/15 dark:text-[#141210] text-[10px]">
                 Ctrl+K
               </kbd>
             </button>
@@ -723,7 +723,7 @@ export default function ToolsHubClient() {
               onClick={() => setActiveCategory('all')}
               className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
                 activeCategory === 'all'
-                  ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                  ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] shadow-sm'
                   : 'bg-parchment-200/70 text-charcoal-700 hover:bg-parchment-200 border border-parchment-300/80'
               }`}
             >
@@ -738,7 +738,7 @@ export default function ToolsHubClient() {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
                     activeCategory === cat.id
-                      ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                      ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] shadow-sm'
                       : 'bg-parchment-200/70 text-charcoal-700 hover:bg-parchment-200 border border-parchment-300/80'
                   }`}
                 >
@@ -770,7 +770,7 @@ export default function ToolsHubClient() {
                   setSearch('');
                   setActiveCategory('all');
                 }}
-                className="px-4 py-2 rounded-xl bg-charcoal-900 text-parchment-50 text-xs font-mono font-semibold hover:bg-terracotta-600 transition-colors"
+                className="px-4 py-2 rounded-xl bg-charcoal-900 text-parchment-50 dark:text-[#141210] text-xs font-mono font-semibold hover:bg-terracotta-600 transition-colors"
               >
                 Reset Filters
               </button>
@@ -791,7 +791,7 @@ export default function ToolsHubClient() {
                     <div className="space-y-3 min-w-0">
                       <div className="flex items-start justify-between gap-2 min-w-0">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-10 h-10 rounded-xl bg-parchment-200 border border-parchment-300 text-charcoal-800 group-hover:bg-charcoal-900 group-hover:text-parchment-50 flex items-center justify-center transition-colors shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-parchment-200 border border-parchment-300 text-charcoal-800 group-hover:bg-charcoal-900 group-hover:text-parchment-50 dark:group-hover:text-[#141210] flex items-center justify-center transition-colors shrink-0">
                             <ToolIcon name={tool.iconName} className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">

@@ -37,8 +37,8 @@ export function CopyButton({
       disabled={disabled || !text}
       className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all shadow-sm disabled:opacity-40 disabled:cursor-not-allowed ${
         copied
-          ? 'bg-sage-700 text-parchment-50'
-          : 'bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600'
+          ? 'bg-sage-700 text-parchment-50 dark:text-[#141210]'
+          : 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600'
       } ${className}`}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}

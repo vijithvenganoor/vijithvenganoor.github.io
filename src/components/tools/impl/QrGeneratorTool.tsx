@@ -178,7 +178,7 @@ export default function QrGeneratorTool() {
               onClick={() => setMode(tab.id)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
                 mode === tab.id
-                  ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                  ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                   : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
               }`}
             >
@@ -396,7 +396,7 @@ export default function QrGeneratorTool() {
           <button
             type="button"
             onClick={downloadPng}
-            className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             Export PNG

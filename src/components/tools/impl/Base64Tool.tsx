@@ -80,7 +80,7 @@ export default function Base64Tool() {
             onClick={() => setTab('text')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
               tab === 'text'
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
             }`}
           >
@@ -91,7 +91,7 @@ export default function Base64Tool() {
             onClick={() => setTab('file')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
               tab === 'file'
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
             }`}
           >

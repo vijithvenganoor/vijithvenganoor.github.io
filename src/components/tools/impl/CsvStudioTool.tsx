@@ -244,7 +244,7 @@ export default function CsvStudioTool() {
           <button
             type="button"
             onClick={() => downloadTextFile(jsonOutput, 'data.json', 'application/json')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 dark:text-[#141210]"
           >
             <Download className="w-3.5 h-3.5" />
             JSON
@@ -340,7 +340,7 @@ export default function CsvStudioTool() {
                     onClick={() => setChartType(t)}
                     className={`px-2.5 py-1 rounded-lg uppercase font-bold border ${
                       chartType === t
-                        ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                        ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                         : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
                     }`}
                   >

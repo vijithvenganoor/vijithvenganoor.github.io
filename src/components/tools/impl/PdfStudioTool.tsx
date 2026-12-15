@@ -402,7 +402,7 @@ export default function PdfStudioTool() {
               type="button"
               disabled={exporting}
               onClick={handleExport}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors shadow-sm disabled:opacity-50"
             >
               <FileDown className="w-4 h-4" />
               <span>{exporting ? 'Building PDF...' : 'Download Updated PDF'}</span>

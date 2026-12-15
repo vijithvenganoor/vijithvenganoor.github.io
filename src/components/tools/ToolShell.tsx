@@ -219,7 +219,7 @@ export default function ToolShell({
                     key={act.targetSlug + act.label}
                     type="button"
                     onClick={() => handleChain(act)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-parchment-50 hover:bg-charcoal-900 text-charcoal-900 hover:text-parchment-50 border border-sage-300 text-xs font-mono font-semibold transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-parchment-50 hover:bg-charcoal-900 text-charcoal-900 hover:text-parchment-50 dark:hover:text-[#141210] border border-sage-300 text-xs font-mono font-semibold transition-colors shadow-sm"
                   >
                     <ArrowRightCircle className="w-3.5 h-3.5 text-terracotta-600" />
                     <span>{act.label}</span>

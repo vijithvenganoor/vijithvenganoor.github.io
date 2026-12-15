@@ -217,10 +217,10 @@ export default function ContactFooter() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2 sm:px-3.5 rounded-xl bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 text-xs font-mono transition-colors shrink-0 shadow-sm w-full sm:w-auto"
+                className="min-h-[44px] flex items-center justify-center gap-1.5 px-4 py-2 sm:px-3.5 rounded-xl bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600 text-xs font-mono transition-colors shrink-0 shadow-sm w-full sm:w-auto"
               >
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-emerald-400 dark:text-[#2C4430]" />
                 ) : (
                   <Copy className="w-3.5 h-3.5" />
                 )}

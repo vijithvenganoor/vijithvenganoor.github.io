@@ -92,7 +92,7 @@ export default function PasswordGeneratorTool() {
               onClick={() => setMode('password')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border ${
                 mode === 'password'
-                  ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                  ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                   : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
               }`}
             >
@@ -103,7 +103,7 @@ export default function PasswordGeneratorTool() {
               onClick={() => setMode('passphrase')}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border ${
                 mode === 'passphrase'
-                  ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                  ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                   : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
               }`}
             >
@@ -219,7 +219,7 @@ export default function PasswordGeneratorTool() {
                     onClick={() => setSeparator(sep)}
                     className={`px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold border ${
                       separator === sep
-                        ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                        ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                         : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
                     }`}
                   >

@@ -149,7 +149,7 @@ export default function VideoFramesTool() {
                 <button
                   type="button"
                   onClick={captureAtCurrentTime}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors"
                 >
                   <Camera className="w-3.5 h-3.5" />
                   Capture Current Frame
@@ -219,7 +219,7 @@ export default function VideoFramesTool() {
                   <button
                     type="button"
                     onClick={() => downloadBlob(f.blob, `frame-${f.timeSec.toFixed(2)}s.png`)}
-                    className="p-1 rounded-lg bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600"
+                    className="p-1 rounded-lg bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600"
                     aria-label="Download frame PNG"
                   >
                     <Download className="w-3.5 h-3.5" />

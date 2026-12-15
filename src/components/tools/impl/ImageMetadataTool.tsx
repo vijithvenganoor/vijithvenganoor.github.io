@@ -167,7 +167,7 @@ export default function ImageMetadataTool() {
                     onClick={() => setCleanFormat(fmt)}
                     className={`py-1.5 rounded-xl text-xs font-mono font-bold uppercase border ${
                       cleanFormat === fmt
-                        ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                        ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                         : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
                     }`}
                   >

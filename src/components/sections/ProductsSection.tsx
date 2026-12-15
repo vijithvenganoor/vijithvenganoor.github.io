@@ -182,7 +182,7 @@ export default function ProductsSection() {
               onClick={() => setActiveTab(tab.id)}
               className={`shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
                 activeTab === tab.id
-                  ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                  ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] shadow-sm'
                   : 'text-charcoal-600 hover:text-charcoal-900 hover:bg-parchment-100'
               }`}
             >
@@ -217,19 +217,19 @@ export default function ProductsSection() {
         <div className="w-full lg:w-auto flex overflow-x-auto no-scrollbar lg:flex-wrap items-center gap-2 pb-1 lg:pb-0 shrink-0">
           <button
             onClick={() => playGame('snake')}
-            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
+            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors shadow-sm"
           >
             🐍 Snake
           </button>
           <button
             onClick={() => playGame('breakout')}
-            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
+            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors shadow-sm"
           >
             🧱 Breakout
           </button>
           <button
             onClick={() => playGame('dodger')}
-            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
+            className="shrink-0 whitespace-nowrap px-3.5 py-2 md:py-1.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors shadow-sm"
           >
             🚀 Dodger
           </button>
@@ -258,7 +258,7 @@ export default function ProductsSection() {
                   <span className="font-mono text-[10px] tracking-widest font-bold uppercase text-charcoal-500">
                     {product.badge}
                   </span>
-                  <div className="p-2 rounded-xl bg-parchment-200 text-charcoal-800 group-hover:bg-charcoal-900 group-hover:text-parchment-50 transition-colors">
+                  <div className="p-2 rounded-xl bg-parchment-200 text-charcoal-800 group-hover:bg-charcoal-900 group-hover:text-parchment-50 dark:group-hover:text-[#141210] transition-colors">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
@@ -388,7 +388,7 @@ export default function ProductsSection() {
                     href={selectedProduct.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 text-xs font-mono font-semibold transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600 text-xs font-mono font-semibold transition-colors"
                   >
                     <span>{selectedProduct.liveLabel || 'Open Live Project'}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

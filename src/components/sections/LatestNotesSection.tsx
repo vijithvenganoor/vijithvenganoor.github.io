@@ -32,7 +32,7 @@ export default function LatestNotesSection({ notes }: LatestNotesSectionProps) {
 
         <Link
           href="/notes/"
-          className="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-full bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 text-xs font-mono font-semibold transition-colors shadow-sm whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2.5 rounded-full bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600 text-xs font-mono font-semibold transition-colors shadow-sm whitespace-nowrap shrink-0"
         >
           <span>Read all notes →</span>
         </Link>

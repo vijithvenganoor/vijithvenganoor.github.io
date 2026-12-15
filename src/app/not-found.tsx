@@ -35,11 +35,11 @@ export default function NotFound() {
             <button
               type="button"
               onClick={openPalette}
-              className="min-h-[44px] inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs sm:text-sm font-mono font-semibold transition-colors shadow-md"
+              className="min-h-[44px] inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs sm:text-sm font-mono font-semibold transition-colors shadow-md"
             >
-              <Search className="w-4 h-4 text-terracotta-500" />
+              <Search className="w-4 h-4 text-terracotta-500 dark:text-[#C85A32]" />
               <span>Open Tool Search</span>
-              <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-charcoal-800 border border-charcoal-700 text-parchment-200">
+              <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-charcoal-800 border border-charcoal-700 text-parchment-200 dark:bg-[#26221E]/15 dark:border-[#26221E]/25 dark:text-[#141210]">
                 ⌘K
               </kbd>
             </button>

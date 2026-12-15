@@ -141,7 +141,7 @@ export default function Navbar() {
                 href={link.href}
                 className={`whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 text-xs font-mono font-semibold rounded-full transition-all duration-200 ${
                   isNotesRoute
-                    ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                    ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] shadow-sm'
                     : 'text-charcoal-800 hover:text-terracotta-600 hover:bg-parchment-50'
                 }`}
               >
@@ -198,7 +198,7 @@ export default function Navbar() {
             href="https://github.com/vijithvenganoor"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 transition-colors shadow-sm whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600 transition-colors shadow-sm whitespace-nowrap shrink-0"
           >
             <Github className="w-3.5 h-3.5" />
             <span>GitHub</span>
@@ -302,7 +302,7 @@ export default function Navbar() {
                   <BookOpen className="w-4 h-4 text-sage-700" />
                   <span>Notes (Engineering Blog)</span>
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-charcoal-900 text-parchment-50 font-semibold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-charcoal-900 text-parchment-50 dark:text-[#141210] font-semibold">
                   Build Logs
                 </span>
               </Link>
@@ -339,7 +339,7 @@ export default function Navbar() {
                     onClick={() => setTheme(id)}
                     className={`min-h-[40px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-colors ${
                       active
-                        ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                        ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] shadow-sm'
                         : 'text-charcoal-700 hover:bg-parchment-100'
                     }`}
                   >
@@ -356,7 +356,7 @@ export default function Navbar() {
               href="https://github.com/vijithvenganoor"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 min-h-[44px] flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50"
+              className="flex-1 min-h-[44px] flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 dark:text-[#141210]"
             >
               <Github className="w-4 h-4" />
               <span>GitHub</span>

@@ -100,7 +100,7 @@ export default function TextDiffTool() {
             onClick={() => setLayout('side-by-side')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
               layout === 'side-by-side'
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
             }`}
           >
@@ -112,7 +112,7 @@ export default function TextDiffTool() {
             onClick={() => setLayout('inline')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
               layout === 'inline'
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
             }`}
           >

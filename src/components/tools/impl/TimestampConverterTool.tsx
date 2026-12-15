@@ -176,7 +176,7 @@ export default function TimestampConverterTool() {
                   onClick={() => setDateTz(tz)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold border ${
                     dateTz === tz
-                      ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                      ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                       : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
                   }`}
                 >

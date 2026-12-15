@@ -247,7 +247,7 @@ export default function PositionSizeCalculatorTool() {
         </div>
         <Link
           href="/#products"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-semibold transition-colors shrink-0 w-fit"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-semibold transition-colors shrink-0 w-fit"
         >
           <span>Explore SwingHarvest</span>
           <ArrowUpRight className="w-3.5 h-3.5" />

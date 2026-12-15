@@ -164,7 +164,7 @@ export default function JsonFormatterTool() {
             onClick={() => handleFormatClick(2)}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
               viewMode === 'formatted' && indent === 2
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700 hover:bg-parchment-200'
             }`}
           >
@@ -175,7 +175,7 @@ export default function JsonFormatterTool() {
             onClick={() => handleFormatClick(4)}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
               viewMode === 'formatted' && indent === 4
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700 hover:bg-parchment-200'
             }`}
           >
@@ -186,7 +186,7 @@ export default function JsonFormatterTool() {
             onClick={() => setViewMode('minified')}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
               viewMode === 'minified'
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700 hover:bg-parchment-200'
             }`}
           >

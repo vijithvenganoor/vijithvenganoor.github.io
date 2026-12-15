@@ -84,7 +84,7 @@ export default function CaseConverterTool() {
               onClick={() => setSelectedCase(c.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold border transition-colors ${
                 selectedCase === c.id
-                  ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                  ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                   : 'bg-parchment-100 border-parchment-300 text-charcoal-700 hover:bg-parchment-200'
               }`}
             >

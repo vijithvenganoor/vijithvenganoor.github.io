@@ -237,7 +237,7 @@ export default function StoryGallerySection() {
                 </button>
                 <button
                   onClick={nextStory}
-                  className="p-2.5 rounded-full bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 transition-colors shadow-sm"
+                  className="p-2.5 rounded-full bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] transition-colors shadow-sm"
                   aria-label="Next story"
                 >
                   <ChevronRight className="w-5 h-5" />

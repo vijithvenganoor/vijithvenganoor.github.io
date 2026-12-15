@@ -42,7 +42,7 @@ export default function NoteShareBar({ title, slug }: NoteShareBarProps) {
         <button
           type="button"
           onClick={handleCopyLink}
-          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-parchment-200/90 hover:bg-charcoal-900 hover:text-parchment-50 text-charcoal-900 border border-parchment-300 text-xs font-mono font-semibold transition-colors"
+          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-parchment-200/90 hover:bg-charcoal-900 hover:text-parchment-50 dark:hover:text-[#141210] text-charcoal-900 border border-parchment-300 text-xs font-mono font-semibold transition-colors"
         >
           {copied ? (
             <Check className="w-3.5 h-3.5 text-sage-700" />
@@ -56,7 +56,7 @@ export default function NoteShareBar({ title, slug }: NoteShareBarProps) {
           href={xShareUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-semibold transition-colors"
+          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-semibold transition-colors"
         >
           <span>Share on X</span>
           <ExternalLink className="w-3 h-3 opacity-80" />

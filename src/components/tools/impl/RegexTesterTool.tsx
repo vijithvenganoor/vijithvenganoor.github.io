@@ -174,7 +174,7 @@ export default function RegexTesterTool() {
                 onClick={() => setFlags((prev) => ({ ...prev, [f]: !prev[f] }))}
                 className={`px-3 py-2 rounded-xl font-mono text-xs font-bold border transition-colors ${
                   flags[f]
-                    ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                    ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                     : 'bg-parchment-100 border-parchment-300 text-charcoal-600'
                 }`}
                 title={f === 'g' ? 'Global' : f === 'i' ? 'Case Insensitive' : 'Multiline'}

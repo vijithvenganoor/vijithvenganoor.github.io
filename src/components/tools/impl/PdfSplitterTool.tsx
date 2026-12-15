@@ -212,7 +212,7 @@ export default function PdfSplitterTool() {
                 type="button"
                 disabled={!!parsed.error || parsed.pages.length === 0 || extracting}
                 onClick={handleExtract}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors disabled:opacity-40"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors disabled:opacity-40"
               >
                 <Scissors className="w-4 h-4" />
                 <span>

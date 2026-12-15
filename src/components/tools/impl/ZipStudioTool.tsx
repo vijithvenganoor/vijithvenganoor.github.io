@@ -84,7 +84,7 @@ export default function ZipStudioTool() {
             onClick={() => setMode('extract')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border ${
               mode === 'extract'
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
             }`}
           >
@@ -95,7 +95,7 @@ export default function ZipStudioTool() {
             onClick={() => setMode('create')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold border ${
               mode === 'create'
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
             }`}
           >
@@ -144,7 +144,7 @@ export default function ZipStudioTool() {
                             const short = entry.name.split('/').pop() || 'file';
                             downloadBlob(blob, short);
                           }}
-                          className="p-1.5 rounded-lg bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 transition-colors"
+                          className="p-1.5 rounded-lg bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] transition-colors"
                           aria-label={`Download ${entry.name}`}
                         >
                           <Download className="w-3.5 h-3.5" />
@@ -187,7 +187,7 @@ export default function ZipStudioTool() {
                     type="button"
                     disabled={busy}
                     onClick={handleBuildZip}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors"
                   >
                     <Archive className="w-4 h-4" />
                     <span>{busy ? 'Zipping...' : `Download ZIP (${bundleFiles.length})`}</span>

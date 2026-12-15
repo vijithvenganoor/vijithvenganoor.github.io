@@ -211,14 +211,14 @@ export default function FileInspectorTool() {
               />
             </div>
 
-            <div className="rounded-xl bg-charcoal-900 text-parchment-100 p-4 overflow-x-auto font-mono text-[11px] leading-relaxed">
+            <div className="rounded-xl bg-[#18181B] dark:bg-[#0D0C0B] text-[#FAF7F2] dark:text-[#F2ECE1] border border-transparent dark:border-[#2F2A25] p-4 overflow-x-auto font-mono text-[11px] leading-relaxed">
               {info.hexRows.map((r) => (
                 <div key={r.offset} className="whitespace-pre">
-                  <span className="text-terracotta-500">{r.offset}</span>
+                  <span className="text-[#E07A52]">{r.offset}</span>
                   {'  '}
-                  <span className="text-parchment-100">{r.hex}</span>
+                  <span className="text-[#FAF7F2] dark:text-[#F2ECE1]">{r.hex}</span>
                   {'  '}
-                  <span className="text-sage-300">|{r.ascii}|</span>
+                  <span className="text-[#B8C7B2] dark:text-[#88B892]">|{r.ascii}|</span>
                 </div>
               ))}
             </div>

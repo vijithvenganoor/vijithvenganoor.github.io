@@ -246,7 +246,7 @@ export default function PlayStoreGraphicTool() {
             onClick={() => setMode('feature')}
             className={`py-2 px-3 rounded-xl text-xs font-mono font-bold border ${
               mode === 'feature'
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
             }`}
           >
@@ -257,7 +257,7 @@ export default function PlayStoreGraphicTool() {
             onClick={() => setMode('screenshot')}
             className={`py-2 px-3 rounded-xl text-xs font-mono font-bold border ${
               mode === 'screenshot'
-                ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                 : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
             }`}
           >
@@ -387,7 +387,7 @@ export default function PlayStoreGraphicTool() {
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors shadow-sm"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors shadow-sm"
           >
             <Download className="w-4 h-4" />
             Export PNG

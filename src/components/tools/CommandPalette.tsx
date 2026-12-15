@@ -221,7 +221,7 @@ export default function CommandPalette() {
                     onClick={cycleTheme}
                     className={`w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl transition-all ${
                       isSelected
-                        ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                        ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] shadow-sm'
                         : 'text-charcoal-800 hover:bg-parchment-200/70'
                     }`}
                   >
@@ -273,7 +273,7 @@ export default function CommandPalette() {
                   onClick={() => navigateTo(`/tools/${tool.slug}/`)}
                   className={`w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl transition-all ${
                     isSelected
-                      ? 'bg-charcoal-900 text-parchment-50 shadow-sm'
+                      ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] shadow-sm'
                       : 'text-charcoal-800 hover:bg-parchment-200/70'
                   }`}
                 >

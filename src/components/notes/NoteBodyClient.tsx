@@ -66,7 +66,7 @@ export default function NoteBodyClient({ html }: NoteBodyClientProps) {
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className =
-        'px-2.5 py-1 rounded-md bg-stone-800 hover:bg-terracotta-600 text-stone-100 border border-stone-600/80 transition-colors font-mono text-[11px] font-semibold';
+        'px-2.5 py-1 rounded-md bg-stone-800 hover:bg-terracotta-600 text-stone-100 dark:hover:text-[#141210] border border-stone-600/80 transition-colors font-mono text-[11px] font-semibold';
       copyBtn.textContent = 'Copy';
 
       copyBtn.addEventListener('click', async () => {
@@ -74,10 +74,10 @@ export default function NoteBodyClient({ html }: NoteBodyClientProps) {
         try {
           await navigator.clipboard.writeText(text);
           copyBtn.textContent = 'Copied';
-          copyBtn.classList.add('bg-sage-700', 'border-sage-600');
+          copyBtn.classList.add('bg-sage-700', 'border-sage-600', 'dark:text-[#141210]');
           window.setTimeout(() => {
             copyBtn.textContent = 'Copy';
-            copyBtn.classList.remove('bg-sage-700', 'border-sage-600');
+            copyBtn.classList.remove('bg-sage-700', 'border-sage-600', 'dark:text-[#141210]');
           }, 1800);
         } catch {
           copyBtn.textContent = 'Failed';

@@ -245,7 +245,7 @@ export default function HeroCharacterCanvas({ onExploreClick }: HeroCharacterCan
         >
           <button
             onClick={onExploreClick}
-            className="group flex items-center gap-1.5 md:gap-2 px-3.5 py-1.5 md:px-6 md:py-3 rounded-full bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 transition-all duration-300 shadow-xl border border-charcoal-800 hover:border-terracotta-500 font-mono text-[10px] md:text-xs font-bold tracking-wider uppercase whitespace-nowrap"
+            className="group flex items-center gap-1.5 md:gap-2 px-3.5 py-1.5 md:px-6 md:py-3 rounded-full bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600 transition-all duration-300 shadow-xl border border-charcoal-800 dark:border-[#D5C8B4] hover:border-terracotta-500 font-mono text-[10px] md:text-xs font-bold tracking-wider uppercase whitespace-nowrap"
           >
             <span>EXPLORE PORTFOLIO</span>
             <ArrowDown className="w-3 h-3 md:w-4 md:h-4 transition-transform group-hover:translate-y-0.5" />

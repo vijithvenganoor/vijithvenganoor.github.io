@@ -226,7 +226,7 @@ export default function EngineeringSection() {
                 onClick={() => setActiveCluster(cluster.id)}
                 className={`shrink-0 whitespace-nowrap flex items-center gap-2 px-3.5 md:px-4 py-2 min-h-[40px] rounded-xl text-xs font-mono font-semibold transition-all duration-200 ${
                   isActive
-                    ? 'bg-charcoal-900 text-parchment-50 shadow-md'
+                    ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] shadow-md'
                     : 'text-charcoal-700 hover:text-charcoal-900 hover:bg-parchment-100'
                 }`}
               >

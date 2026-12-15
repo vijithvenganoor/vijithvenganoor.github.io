@@ -462,7 +462,7 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
             <div className="mt-8">
               <Link
                 href="/notes/"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 hover:bg-terracotta-600 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold bg-charcoal-900 text-parchment-50 dark:text-[#141210] hover:bg-terracotta-600 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>All Engineering Notes</span>

@@ -174,7 +174,7 @@ export default function ImagesToPdfTool() {
           type="button"
           disabled={items.length === 0 || building}
           onClick={buildPdf}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors disabled:opacity-40 shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors disabled:opacity-40 shadow-sm"
         >
           <FileDown className="w-4 h-4" />
           <span>{building ? 'Generating PDF...' : `Merge ${items.length} Image(s) to PDF`}</span>

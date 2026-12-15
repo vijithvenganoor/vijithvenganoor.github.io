@@ -156,7 +156,7 @@ export default function ImageCompressorTool() {
                   onClick={() => setResizeMode('percent')}
                   className={`flex-1 py-1.5 rounded-xl text-xs font-mono font-semibold border ${
                     resizeMode === 'percent'
-                      ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                      ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                       : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
                   }`}
                 >
@@ -167,7 +167,7 @@ export default function ImageCompressorTool() {
                   onClick={() => setResizeMode('maxWidth')}
                   className={`flex-1 py-1.5 rounded-xl text-xs font-mono font-semibold border ${
                     resizeMode === 'maxWidth'
-                      ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                      ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                       : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
                   }`}
                 >
@@ -295,7 +295,7 @@ export default function ImageCompressorTool() {
                     const base = file.name.replace(/\.[^.]+$/, '');
                     downloadBlob(compressed.blob, `${base}-compressed.${ext}`);
                   }}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 text-xs font-mono font-bold transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] text-xs font-mono font-bold transition-colors"
                 >
                   <Download className="w-4 h-4" />
                   Download Compressed Image

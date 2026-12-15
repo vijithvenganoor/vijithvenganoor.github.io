@@ -218,7 +218,7 @@ export default function AudioTrimmerTool() {
               <button
                 type="button"
                 onClick={handleDownloadWav}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download Trimmed WAV

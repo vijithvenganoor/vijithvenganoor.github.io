@@ -189,7 +189,7 @@ export default function ImageConverterTool() {
               onClick={() => setTargetFormat(fmt)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold uppercase border transition-colors ${
                 targetFormat === fmt
-                  ? 'bg-charcoal-900 text-parchment-50 border-charcoal-900'
+                  ? 'bg-charcoal-900 text-parchment-50 dark:text-[#141210] border-charcoal-900'
                   : 'bg-parchment-100 border-parchment-300 text-charcoal-700'
               }`}
             >
@@ -288,7 +288,7 @@ export default function ImageConverterTool() {
                 <button
                   type="button"
                   onClick={() => downloadBlob(item.convertedBlob, outName)}
-                  className="p-2.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 transition-colors shrink-0"
+                  className="p-2.5 rounded-xl bg-charcoal-900 hover:bg-terracotta-600 text-parchment-50 dark:text-[#141210] transition-colors shrink-0"
                   aria-label={`Download ${outName}`}
                 >
                   <Download className="w-4 h-4" />
