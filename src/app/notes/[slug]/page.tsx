@@ -10,6 +10,8 @@ import {
   getAllNoteSlugs,
   getNoteBySlug,
   formatNoteDate,
+  type NoteMeta,
+  type NoteSeries,
 } from '@/lib/notes';
 import { TOOLS_REGISTRY } from '@/lib/toolsRegistry';
 import {
@@ -17,7 +19,10 @@ import {
   ArrowRight,
   Calendar,
   Clock,
+  ChevronDown,
   ChevronRight,
+  HelpCircle,
+  Layers,
   ListTree,
   Wrench,
 } from 'lucide-react';
@@ -39,16 +44,18 @@ export async function generateMetadata({ params }: NotePageProps): Promise<Metad
   }
 
   const canonicalUrl = `https://vijithvenganoor.github.io/notes/${article.slug}/`;
+  const pageTitle = article.seoTitle || `${article.title} | Vijith V S`;
+  const socialTitle = article.seoTitle || article.title;
 
   return {
-    title: `${article.title} | Vijith V S`,
+    title: pageTitle,
     description: article.summary,
     keywords: article.tags,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: article.title,
+      title: socialTitle,
       description: article.summary,
       url: canonicalUrl,
       type: 'article',
@@ -59,10 +66,83 @@ export async function generateMetadata({ params }: NotePageProps): Promise<Metad
     },
     twitter: {
       card: 'summary_large_image',
-      title: article.title,
+      title: socialTitle,
       description: article.summary,
     },
   };
+}
+
+function SeriesRoadmapBox({
+  series,
+  seriesNotes,
+  currentSlug,
+  className = '',
+}: {
+  series: NoteSeries;
+  seriesNotes: NoteMeta[];
+  currentSlug: string;
+  className?: string;
+}) {
+  return (
+    <nav
+      aria-label={`${series.name} series navigation`}
+      className={`rounded-2xl bg-parchment-50/90 border border-parchment-300 p-5 shadow-sm space-y-3 ${className}`.trim()}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-parchment-200">
+        <div className="flex items-center gap-2 min-w-0">
+          <Layers className="w-4 h-4 text-terracotta-600 shrink-0" />
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-sage-800">
+            Series Roadmap (Part {series.part} of {series.total})
+          </span>
+        </div>
+        <span className="text-xs font-serif italic text-charcoal-600 truncate">
+          {series.name}
+        </span>
+      </div>
+
+      <ol className="space-y-1.5">
+        {seriesNotes.map((item) => {
+          const isCurrent = item.slug === currentSlug;
+          const partNumber = item.series?.part ?? 1;
+          return (
+            <li key={item.slug}>
+              <Link
+                href={`/notes/${item.slug}/`}
+                aria-current={isCurrent ? 'page' : undefined}
+                className={`group flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm border transition-all ${
+                  isCurrent
+                    ? 'bg-parchment-200/80 border-terracotta-600/50 text-charcoal-900 font-bold'
+                    : 'bg-parchment-50/60 border-transparent hover:bg-parchment-200/50 hover:border-parchment-300 text-charcoal-700'
+                }`}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span
+                    className={`shrink-0 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold ${
+                      isCurrent
+                        ? 'bg-terracotta-600 text-parchment-50'
+                        : 'bg-parchment-200 text-sage-800 border border-parchment-300'
+                    }`}
+                  >
+                    Part {partNumber}
+                  </span>
+                  <span className="truncate group-hover:text-terracotta-700 transition-colors">
+                    {item.title}
+                  </span>
+                </div>
+                {isCurrent ? (
+                  <span className="shrink-0 text-[11px] font-mono font-semibold text-terracotta-700">
+                    Current
+                  </span>
+                ) : (
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0 text-charcoal-400 group-hover:text-terracotta-700 group-hover:translate-x-0.5 transition-all" />
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
 }
 
 export default async function NoteArticlePage({ params }: NotePageProps) {
@@ -117,10 +197,32 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
     ],
   };
 
+  const faqs = article.faqs && article.faqs.length > 0 ? article.faqs : null;
+  const faqSchema = faqs
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      }
+    : null;
+
+  const seriesData =
+    article.series && article.seriesNotes && article.seriesNotes.length > 0
+      ? { series: article.series, seriesNotes: article.seriesNotes }
+      : null;
+
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip flex flex-col">
       <JsonLd data={techArticleSchema} />
       <JsonLd data={breadcrumbSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
       <Navbar />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 min-w-0">
@@ -180,6 +282,16 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
                 ))}
               </div>
             </header>
+
+            {/* Series Roadmap Box (Top) */}
+            {seriesData && (
+              <SeriesRoadmapBox
+                series={seriesData.series}
+                seriesNotes={seriesData.seriesNotes}
+                currentSlug={article.slug}
+                className="mb-8"
+              />
+            )}
 
             {/* Mobile Collapsible Table of Contents */}
             {article.headings.length > 0 && (
@@ -250,6 +362,48 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
                         <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                       </span>
                     </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Series Roadmap Box (Bottom) */}
+            {seriesData && (
+              <SeriesRoadmapBox
+                series={seriesData.series}
+                seriesNotes={seriesData.seriesNotes}
+                currentSlug={article.slug}
+                className="mt-10"
+              />
+            )}
+
+            {/* Frequently Asked Questions Accordion */}
+            {faqs && (
+              <section
+                aria-labelledby="faq-heading"
+                className="mt-12 pt-8 border-t border-parchment-300 space-y-4"
+              >
+                <div className="flex items-center gap-2">
+                  <HelpCircle className="w-4 h-4 text-sage-700" />
+                  <h2 id="faq-heading" className="text-lg font-extrabold text-charcoal-900">
+                    Frequently Asked Questions
+                  </h2>
+                </div>
+
+                <div className="space-y-3">
+                  {faqs.map((faq, index) => (
+                    <details
+                      key={`${index}-${faq.question}`}
+                      className="group rounded-2xl bg-parchment-50/90 border border-parchment-300 open:border-terracotta-500/50 open:bg-parchment-200/40 transition-colors"
+                    >
+                      <summary className="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-charcoal-900 select-none [&::-webkit-details-marker]:hidden">
+                        <span>{faq.question}</span>
+                        <ChevronDown className="w-4 h-4 shrink-0 text-terracotta-600 transition-transform duration-200 group-open:rotate-180" />
+                      </summary>
+                      <div className="px-5 pb-4 pt-2 text-sm text-charcoal-700 leading-relaxed border-t border-parchment-200">
+                        {faq.answer}
+                      </div>
+                    </details>
                   ))}
                 </div>
               </section>

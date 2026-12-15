@@ -14,6 +14,8 @@ import {
   formatNoteDate,
   type NoteCategoryFilter,
   type NoteHeading,
+  type NoteSeries,
+  type NoteFaqItem,
   type NoteMeta,
   type NoteArticle,
 } from './notesTypes';
@@ -23,6 +25,8 @@ export {
   formatNoteDate,
   type NoteCategoryFilter,
   type NoteHeading,
+  type NoteSeries,
+  type NoteFaqItem,
   type NoteMeta,
   type NoteArticle,
 };
@@ -80,16 +84,61 @@ function countWords(markdownBody: string): number {
   return tokens.length;
 }
 
+function parseSeriesMeta(rawSeries: unknown): NoteSeries | undefined {
+  if (!rawSeries || typeof rawSeries !== 'object' || Array.isArray(rawSeries)) {
+    return undefined;
+  }
+  const candidate = rawSeries as Record<string, unknown>;
+  const name = typeof candidate.name === 'string' ? candidate.name.trim() : '';
+  const part = candidate.part;
+  const total = candidate.total;
+  if (
+    !name ||
+    typeof part !== 'number' ||
+    !Number.isFinite(part) ||
+    part <= 0 ||
+    typeof total !== 'number' ||
+    !Number.isFinite(total) ||
+    total <= 0
+  ) {
+    return undefined;
+  }
+  return { name, part, total };
+}
+
+function parseFaqsMeta(rawFaqs: unknown): NoteFaqItem[] | undefined {
+  if (!Array.isArray(rawFaqs)) {
+    return undefined;
+  }
+  const validFaqs: NoteFaqItem[] = [];
+  for (const item of rawFaqs) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const candidate = item as Record<string, unknown>;
+    const question = typeof candidate.question === 'string' ? candidate.question.trim() : '';
+    const answer = typeof candidate.answer === 'string' ? candidate.answer.trim() : '';
+    if (question && answer) {
+      validFaqs.push({ question, answer });
+    }
+  }
+  return validFaqs.length > 0 ? validFaqs : undefined;
+}
+
 function parseNoteMeta(slug: string, rawContent: string): { meta: NoteMeta; content: string } {
   const { data, content } = matter(rawContent);
   const date = typeof data.date === 'string' ? data.date : '2026-01-01';
   const updatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : date;
   const title = typeof data.title === 'string' ? data.title : slug;
+  const seoTitle =
+    typeof data.seoTitle === 'string' && data.seoTitle.trim().length > 0
+      ? data.seoTitle.trim()
+      : undefined;
   const summary = typeof data.summary === 'string' ? data.summary : '';
   const category = typeof data.category === 'string' ? data.category : 'Learnings';
   const featured = Boolean(data.featured);
   const tags = Array.isArray(data.tags) ? data.tags.map(String) : [];
   const relatedTools = Array.isArray(data.relatedTools) ? data.relatedTools.map(String) : [];
+  const series = parseSeriesMeta(data.series);
+  const faqs = parseFaqsMeta(data.faqs);
   const wordCount = countWords(content);
   const readingTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
 
@@ -97,6 +146,7 @@ function parseNoteMeta(slug: string, rawContent: string): { meta: NoteMeta; cont
     meta: {
       slug,
       title,
+      ...(seoTitle ? { seoTitle } : {}),
       date,
       updatedAt,
       summary,
@@ -104,6 +154,8 @@ function parseNoteMeta(slug: string, rawContent: string): { meta: NoteMeta; cont
       category,
       featured,
       relatedTools,
+      ...(series ? { series } : {}),
+      ...(faqs ? { faqs } : {}),
       wordCount,
       readingTimeMinutes,
       readingTimeLabel: `${readingTimeMinutes} min read`,
@@ -161,11 +213,21 @@ export async function getNoteBySlug(slug: string): Promise<NoteArticle | null> {
   const prevNote = idx > 0 ? allSorted[idx - 1] : null;
   const nextNote = idx >= 0 && idx < allSorted.length - 1 ? allSorted[idx + 1] : null;
 
+  const seriesNotes = meta.series
+    ? allSorted
+        .filter((item) => item.series?.name === meta.series?.name)
+        .sort(
+          (a, b) =>
+            (a.series?.part ?? 0) - (b.series?.part ?? 0) || a.slug.localeCompare(b.slug)
+        )
+    : undefined;
+
   return {
     ...meta,
     html: String(file),
     headings,
     prevNote,
     nextNote,
+    ...(seriesNotes && seriesNotes.length > 0 ? { seriesNotes } : {}),
   };
 }

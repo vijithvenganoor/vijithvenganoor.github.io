@@ -14,9 +14,21 @@ export interface NoteHeading {
   level: 2 | 3;
 }
 
+export interface NoteSeries {
+  name: string;
+  part: number;
+  total: number;
+}
+
+export interface NoteFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface NoteMeta {
   slug: string;
   title: string;
+  seoTitle?: string;
   date: string;
   updatedAt: string;
   summary: string;
@@ -24,6 +36,8 @@ export interface NoteMeta {
   category: string;
   featured: boolean;
   relatedTools: string[];
+  series?: NoteSeries;
+  faqs?: NoteFaqItem[];
   wordCount: number;
   readingTimeMinutes: number;
   readingTimeLabel: string;
@@ -34,6 +48,7 @@ export interface NoteArticle extends NoteMeta {
   headings: NoteHeading[];
   prevNote: NoteMeta | null;
   nextNote: NoteMeta | null;
+  seriesNotes?: NoteMeta[];
 }
 
 export function formatNoteDate(isoDate: string): string {
