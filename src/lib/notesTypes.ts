@@ -36,6 +36,8 @@ export interface NoteMeta {
   tags: string[];
   category: string;
   featured: boolean;
+  coverImage?: string;
+  coverAlt?: string;
   relatedTools: string[];
   series?: NoteSeries;
   faqs?: NoteFaqItem[];

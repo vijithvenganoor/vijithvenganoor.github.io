@@ -27,8 +27,24 @@ import {
   Wrench,
 } from 'lucide-react';
 
+const SITE_URL = 'https://vijithvenganoor.github.io';
+
 interface NotePageProps {
   params: { slug: string };
+}
+
+function resolveNoteCover(article: {
+  slug: string;
+  title: string;
+  coverImage?: string;
+  coverAlt?: string;
+}) {
+  const rawPath = article.coverImage?.trim() || `/images/notes/${article.slug}-cover.png`;
+  const isAbsolute = /^https?:\/\//i.test(rawPath);
+  const localSrc = isAbsolute ? rawPath : rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+  const absoluteUrl = isAbsolute ? rawPath : `${SITE_URL}${localSrc}`;
+  const alt = article.coverAlt?.trim() || `${article.title} — Engineering note by Vijith V S`;
+  return { localSrc, absoluteUrl, alt };
 }
 
 export async function generateStaticParams() {
@@ -43,9 +59,10 @@ export async function generateMetadata({ params }: NotePageProps): Promise<Metad
     };
   }
 
-  const canonicalUrl = `https://vijithvenganoor.github.io/notes/${article.slug}/`;
+  const canonicalUrl = `${SITE_URL}/notes/${article.slug}/`;
   const pageTitle = article.seoTitle || `${article.title} | Vijith V S`;
   const socialTitle = article.seoTitle || article.title;
+  const cover = resolveNoteCover(article);
 
   return {
     title: pageTitle,
@@ -53,6 +70,20 @@ export async function generateMetadata({ params }: NotePageProps): Promise<Metad
     keywords: article.tags,
     alternates: {
       canonical: canonicalUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
     },
     openGraph: {
       title: socialTitle,
@@ -62,12 +93,21 @@ export async function generateMetadata({ params }: NotePageProps): Promise<Metad
       publishedTime: article.date,
       modifiedTime: article.updatedAt,
       tags: article.tags,
-      authors: ['Vijith VS'],
+      authors: ['Vijith V S'],
+      images: [
+        {
+          url: cover.absoluteUrl,
+          width: 1200,
+          height: 630,
+          alt: cover.alt,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
       description: article.summary,
+      images: [cover.absoluteUrl],
     },
   };
 }
@@ -151,7 +191,8 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
     notFound();
   }
 
-  const canonicalUrl = `https://vijithvenganoor.github.io/notes/${article.slug}/`;
+  const canonicalUrl = `${SITE_URL}/notes/${article.slug}/`;
+  const cover = resolveNoteCover(article);
   const relatedToolDefs = article.relatedTools
     .map((slug) => TOOLS_REGISTRY.find((t) => t.slug === slug))
     .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool));
@@ -161,13 +202,33 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
     '@type': 'TechArticle',
     headline: article.title,
     description: article.summary,
+    image: {
+      '@type': 'ImageObject',
+      url: cover.absoluteUrl,
+      width: 1200,
+      height: 630,
+    },
     datePublished: article.date,
     dateModified: article.updatedAt,
-    mainEntityOfPage: canonicalUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
     author: {
       '@type': 'Person',
-      name: 'Vijith VS',
-      url: 'https://vijithvenganoor.github.io/',
+      name: 'Vijith V S',
+      url: `${SITE_URL}/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Vijith V S',
+      url: `${SITE_URL}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/icons/icon-512.png`,
+        width: 512,
+        height: 512,
+      },
     },
     keywords: article.tags.join(', '),
   };
@@ -282,6 +343,22 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
                 ))}
               </div>
             </header>
+
+            {/* Featured Editorial Cover Plate (1200x630 for Discover & Rich Previews) */}
+            <figure className="mb-8">
+              <div className="rounded-2xl p-1.5 sm:p-2 bg-parchment-50/95 dark:bg-[#1E1B18] border border-parchment-300 dark:border-[#3A332C] shadow-watercolor overflow-hidden">
+                <img
+                  src={cover.localSrc}
+                  alt={cover.alt}
+                  width={1200}
+                  height={630}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  className="block w-full h-auto aspect-[1200/630] object-cover rounded-xl border border-parchment-200/80 dark:border-[#2F2A25] dark:brightness-[0.94] dark:contrast-[1.03]"
+                />
+              </div>
+            </figure>
 
             {/* Series Roadmap Box (Top) */}
             {seriesData && (

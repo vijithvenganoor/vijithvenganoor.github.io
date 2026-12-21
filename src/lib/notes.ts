@@ -135,6 +135,14 @@ function parseNoteMeta(slug: string, rawContent: string): { meta: NoteMeta; cont
   const summary = typeof data.summary === 'string' ? data.summary : '';
   const category = typeof data.category === 'string' ? data.category : 'Learnings';
   const featured = Boolean(data.featured);
+  const coverImage =
+    typeof data.coverImage === 'string' && data.coverImage.trim().length > 0
+      ? data.coverImage.trim()
+      : `/images/notes/${slug}-cover.png`;
+  const coverAlt =
+    typeof data.coverAlt === 'string' && data.coverAlt.trim().length > 0
+      ? data.coverAlt.trim()
+      : `${title} — Engineering note by Vijith V S`;
   const tags = Array.isArray(data.tags) ? data.tags.map(String) : [];
   const relatedTools = Array.isArray(data.relatedTools) ? data.relatedTools.map(String) : [];
   const series = parseSeriesMeta(data.series);
@@ -153,6 +161,8 @@ function parseNoteMeta(slug: string, rawContent: string): { meta: NoteMeta; cont
       tags,
       category,
       featured,
+      coverImage,
+      coverAlt,
       relatedTools,
       ...(series ? { series } : {}),
       ...(faqs ? { faqs } : {}),
