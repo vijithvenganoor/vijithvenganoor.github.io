@@ -1,9 +1,11 @@
 ---
-title: "Spec-Driven AI Coding Frameworks Compared: OpenSpec, Spec Kit, EGM & Superpowers"
-seoTitle: "OpenSpec vs Spec Kit vs EGM vs Superpowers (2026 Dev Guide)"
+title: "Spec-Driven AI Coding Frameworks Compared: OpenSpec, Spec Kit, EGM, Superpowers & BMAD"
+seoTitle: "OpenSpec vs Spec Kit vs EGM vs Superpowers vs BMAD"
 date: "2026-12-12"
-updatedAt: "2026-12-12"
-summary: "Compare OpenSpec, GitHub Spec Kit, Google EGM, Superpowers, and BMAD across brownfield fit, fresh-context design reviews, TDD rigor, and token cost."
+updatedAt: "2026-12-28"
+factsCheckedAt: "2026-12-28"
+coverAlt: "Title card reading 'Spec-Driven AI Coding Frameworks Compared: OpenSpec, Spec Kit, EGM, Superpowers & BMAD', marked Part 2 of 4, beside a line drawing of a hexagonal network on a parchment background"
+summary: "Compare OpenSpec, GitHub Spec Kit, Google's EGM, Superpowers and BMAD by layer, brownfield fit, review model, test discipline and ceremony."
 category: "AI Engineering"
 tags:
   - "OpenSpec"
@@ -23,21 +25,32 @@ relatedTools:
 faqs:
   - question: "Which SDD framework is best for brownfield enterprise repos?"
     answer: "OpenSpec is usually the easiest fit for brownfield enterprise repositories because it separates long-lived baseline specs from small, per-PR change folders. Engineers only describe ADDED, MODIFIED, and REMOVED requirements for the active ticket instead of regenerating entire feature specifications every time a service changes."
-  - question: "How does Google's Elephant-Goldfish Model prevent AI bias?"
-    answer: "Google's Elephant-Goldfish Model (EGM) splits long-term codebase memory from critique. The Elephant session carries repository context and builds the change, while a fresh Goldfish session reviews only the spec, constitution, and git diff with zero prior chat history—eliminating conversational anchoring and self-justification."
-  - question: "Why do multi-agent frameworks burn so many tokens?"
-    answer: "Multi-persona methodologies like BMAD pass work sequentially through Analyst, PM, Architect, Scrum Master, and Developer turns. Each handoff re-reads repository context, system instructions, and earlier documents, multiplying token consumption and latency compared to a single coding session reading one compact spec delta."
+  - question: "How does Google's Elephant-Goldfish Model reduce AI review bias?"
+    answer: "Google's Elephant-Goldfish Model (EGM) splits long-term project memory from critique. The Elephant session carries the context and drafts a design document, while a fresh Goldfish session reviews the design document (and any referenced code) with no prior chat history, before implementation starts. That reduces, but does not remove, the risk of a session approving its own reasoning."
+  - question: "Why can multi-agent frameworks use more tokens?"
+    answer: "Multi-persona methodologies like BMAD pass work through several roles, such as Analyst, Product Manager, Architect, and Developer. Each handoff can re-read repository context, system instructions, and earlier documents, which adds token use and latency compared to a single coding session reading one compact spec delta."
   - question: "Can teams mix OpenSpec with TDD skills?"
     answer: "Yes, and that combination works well in practice because the two tools do different jobs. OpenSpec manages the Git artifacts (`openspec/specs/` and `openspec/changes/`) so teams agree on what changes, while Superpowers enforces how the coding agent executes each task using strict Red-Green-Refactor TDD."
 ---
 
 In [Part 1 of this series](/notes/spec-driven-development-enterprise-ai/), we looked at why prompt-first AI coding breaks down in large codebases: context vanishes between sessions, architecture drifts, and reviewers drown in bloated diffs. Once an engineering team decides to try Spec-Driven Development (SDD), the next headache is sorting through tools that look similar in blog posts yet operate at completely different layers.
 
-Comparing **OpenSpec**, **GitHub Spec Kit**, **Google's Elephant-Goldfish Model (EGM)**, **Superpowers**, and **BMAD** only makes sense once you separate *what* gets committed to Git from *how* an agent plans, codes, and critiques diffs.
+*Code, endpoints, and file names in this series are illustrative examples.*
+
+> **New to Spec-Driven Development? Start here.**
+>
+> - **CTO:** Part 1 ([evidence](/notes/spec-driven-development-enterprise-ai/#what-the-evidence-says-and-doesnt), [when not to use SDD](/notes/spec-driven-development-enterprise-ai/#when-not-to-use-sdd-yet)), then Part 4 ([pilot](/notes/enterprise-spec-driven-ai-architecture-blueprint/#306090-day-pilot), [exit criteria](/notes/enterprise-spec-driven-ai-architecture-blueprint/#exit-criteria)).
+> - **Architect:** [Part 1](/notes/spec-driven-development-enterprise-ai/), then [Part 2](/notes/spec-driven-ai-coding-frameworks-compared/), then [Part 4](/notes/enterprise-spec-driven-ai-architecture-blueprint/).
+> - **Engineering manager:** [Part 4](/notes/enterprise-spec-driven-ai-architecture-blueprint/).
+> - **Developer:** [Part 1](/notes/spec-driven-development-enterprise-ai/), then [Part 2](/notes/spec-driven-ai-coding-frameworks-compared/).
+> - **QA / SDET:** [Part 3](/notes/spec-driven-ai-qa-testing-frameworks/), then [Part 4, Layer 3](/notes/enterprise-spec-driven-ai-architecture-blueprint/#layer-3--risk-tiered-qa--deterministic-ci-bmad-tea--playwright--testrail-cli).
+> - **Security:** Part 4 ([governance](/notes/enterprise-spec-driven-ai-architecture-blueprint/#governance--audit-evidence)), then Part 3 ([credentials and traces](/notes/spec-driven-ai-qa-testing-frameworks/#2-isolate-test-credentials-and-scrub-traces)).
+
+Comparing **OpenSpec**, **GitHub Spec Kit**, **Google's Elephant-Goldfish Model (EGM)**, **Superpowers**, and **BMAD** only makes sense once you separate *what* gets committed to Git from *how* an agent plans, reviews, and codes.
 
 ## Three Distinct Layers (Don't Compare Apples to Oranges)
 
-Spec-driven AI tooling falls into three distinct layers: portable spec formats stored in Git, phase-gated methodologies that coordinate multi-role workflows, and behavioral discipline skills that shape how an agent writes and tests code. Comparing a Markdown folder convention directly against a TDD execution skill leads teams to pick overlapping tools or miss obvious gaps.
+Spec-driven AI tooling falls into three distinct layers: portable spec formats stored in Git, phase-gated methodologies that coordinate multi-role workflows, and behavioral and review skills that shape how an agent designs, writes, and tests code. Comparing a Markdown folder convention directly against a TDD execution skill leads teams to pick overlapping tools or miss obvious gaps.
 
 ### 1. Portable Spec Formats (`OpenSpec`, `GitHub Spec Kit`)
 
@@ -48,33 +61,33 @@ Portable spec formats define Markdown schemas and directory conventions checked 
 
 ### 2. Phase-Gated Methodologies (`BMAD`, `GSD`)
 
-Phase-gated methodologies wrap software delivery in structured stages and role handoffs. **BMAD** splits planning and implementation across Analyst, PM, Architect, Scrum Master, and Developer personas with formal documents between stages. **GSD** (Get Shit Done) runs research, planning, execution, and verification inside isolated subagent phases to prevent context rot over long tasks.
+Phase-gated methodologies wrap software delivery in structured stages and role handoffs. **BMAD** splits planning and implementation across Analyst, Product Manager, Product Owner, UX, Architect, and Developer agents (older guides also show Scrum Master and QA), with formal documents between stages. **GSD** (Get Shit Done) runs research, planning, execution, and verification inside isolated subagent phases to limit context rot over long tasks. Its original repository was archived in June 2026 and it continues as [GSD Core](https://github.com/open-gsd/gsd-core); we mention it for completeness and do not compare it in the matrix.
 
-### 3. Behavioral Discipline Skills (`Superpowers`, `/grill-me`, `EGM`)
+### 3. Behavioral and Review Skills (`Superpowers`, `/grill-me`, `EGM`)
 
-Behavioral skills impose no permanent folder layout on your repo; they govern runtime habits:
+These skills impose no permanent folder layout on your repo; they govern runtime habits:
 
-- **Superpowers** requires a design check before coding, isolated task execution, strict Red-Green-Refactor TDD, and verified test output before claiming completion.
-- **Socratic `/grill-me` interviews** push the engineer to resolve edge cases and failure modes before an implementation plan gets written.
-- **Google's Elephant-Goldfish Model (EGM)** pairs a memory-rich builder ("Elephant") with a zero-history reviewer ("Goldfish") so the same session never grades its own shortcuts.
+- **[Superpowers](https://github.com/obra/superpowers)** requires a design check before coding, a written plan, strict Red-Green-Refactor TDD, and verified test output before claiming completion.
+- **Socratic [`/grill-me`](https://github.com/mattpocock/skills) interviews** (a skill by Matt Pocock) push the engineer to resolve edge cases and failure modes before an implementation plan gets written.
+- **Google's Elephant-Goldfish Model (EGM)** pairs a memory-rich design session ("Elephant") with zero-history reviewers ("Goldfish") so a design gets a cold read before anyone codes it.
 
 ## Head-to-Head Comparison Matrix
 
-Each framework trades off ceremony, review rigor, and token cost differently. Lightweight formats like OpenSpec keep brownfield diffs readable, Spec Kit guides greenfield structure, while EGM and Superpowers tighten review and test discipline without requiring full multi-persona orchestration on every pull request.
+Each framework trades off ceremony, review rigor, and token cost differently. Lightweight formats like OpenSpec keep brownfield diffs readable, Spec Kit guides greenfield structure, EGM adds a cold design review, and Superpowers tightens test discipline. None of those four needs full multi-persona orchestration on every pull request.
 
 | Framework | Layer & Best Fit | How It Shapes & Reviews | Build Discipline | Cost & Friction |
 | :--- | :--- | :--- | :--- | :--- |
-| **OpenSpec** | Portable Spec Format; brownfield services & monorepos | Living `specs/` + small `proposal.md` and `spec-delta.md` per PR; human or agent reviews compact diffs | Delegates build habits to the developer or an attached TDD skill | **Low cost, low friction**; ~250 lines per change, archives back into `specs/` |
-| **GitHub Spec Kit** | Portable Spec Format; greenfield apps & new services | `constitution.md` + `/speckit.specify` -> `/speckit.clarify` -> `plan.md` | Drives `/speckit.implement` through generated `tasks.md` | **Low–medium cost**; full feature specs feel heavy on small brownfield fixes |
-| **Google EGM** | Review & Context Pattern; high-risk diffs & architecture PRs | Elephant holds repo context; stateless Goldfish critiques only spec, constitution, and `git diff` | Enforces separation between author and critic at review time | **Medium cost**; requires spawning a clean review pass per milestone |
-| **Superpowers** | Behavioral Discipline Skill; teams battling sloppy AI code | Mandatory pre-code design Q&A + per-task spec-compliance subagent review | **Strict Red-Green-Refactor TDD**; must observe failing test first | **Medium cost**; strict gates slow down trivial throwaway edits |
-| **BMAD** | Phase-Gated Methodology; ambiguous greenfield epics | Multi-role Analyst, PM, Architect, and PO alignment artifacts | Dev persona builds sharded stories tracked by Scrum Master | **High cost & ceremony**; multi-persona handoffs cause review fatigue on routine tickets |
+| **OpenSpec** | Portable Spec Format; brownfield services & monorepos | Living `openspec/specs/` + per-change `proposal.md`, `tasks.md`, optional `design.md`, and delta specs under `changes/<id>/specs/` | Delegates build habits to the developer or an attached TDD skill | **Low ceremony**; change size varies; archiving merges deltas into `specs/` |
+| **GitHub Spec Kit** | Portable Spec Format; greenfield apps & new services | `.specify/memory/constitution.md` + `/speckit.specify` -> `/speckit.clarify` -> `/speckit.plan` -> `/speckit.tasks` | `/speckit.implement`, then `/speckit.converge` | **Low–medium cost**; full feature specs feel heavy on small brownfield fixes |
+| **Google EGM** | Design-review plugin; risky designs before coding | Elephant session drafts a design doc; fresh Goldfish sessions review the doc (and referenced code) in five stages | None in the core workflow; hands the approved design to your coding agent | **Medium–high cost**; a full review runs several fresh reviewer sessions |
+| **Superpowers** | Behavioral Discipline Skill; teams battling sloppy AI code | Mandatory pre-code design Q&A + per-task spec-compliance subagent review (in subagent-driven mode) | **Strict Red-Green-Refactor TDD**; must observe failing test first | **Medium cost**; strict gates slow down trivial throwaway edits |
+| **BMAD** | Phase-Gated Methodology; ambiguous greenfield epics | Multi-role Analyst, PM, PO, UX, and Architect alignment artifacts | Developer agent implements stories from planning artifacts | **High cost & ceremony**; multi-persona handoffs can cause review fatigue on routine tickets |
 
-Look at what each row leaves uncovered. **OpenSpec** keeps specs concise, yet will not stop an agent from writing tests after the fact. **Superpowers** enforces test-first discipline, yet leaves no durable capability tree after a branch merges unless paired with a spec format. **BMAD** covers discovery through delivery, but running five personas for a normal API ticket burns both tokens and reviewer patience.
+Look at what each row leaves uncovered. **OpenSpec** keeps specs concise, yet will not stop an agent from writing tests after the fact. **Superpowers** enforces test-first discipline, yet leaves no durable capability tree after a branch merges unless paired with a spec format. **BMAD** covers discovery through delivery, but running several personas for a normal API ticket costs both tokens and reviewer patience. **EGM** reviews the design only, so you still need code review and tests.
 
 ## Greenfield vs. Brownfield Trade-Offs
 
-Brownfield enterprise repositories favor delta-based formats like OpenSpec over full-feature specifications like Spec Kit, which perform best when building new services from scratch. Regardless of the file format you pick, pairing execution with EGM's stateless Goldfish review reduces self-approval bias, while Superpowers keeps per-task TDD honest.
+Brownfield enterprise repositories favor delta-based formats like OpenSpec over full-feature specifications like Spec Kit, which perform best when building new services from scratch. Regardless of the file format you pick, adding an EGM-style cold design review before coding reduces self-approval of designs, while Superpowers keeps per-task TDD honest.
 
 ### Why OpenSpec Fits Brownfield Enterprise Repos
 
@@ -84,74 +97,83 @@ In a live .NET monolith or TypeScript platform, nobody has time to document fort
 my-enterprise-service/
 ├── AGENTS.md
 ├── openspec/
-│   ├── project.md
+│   ├── config.yaml                   # Project context + per-artifact rules (replaced project.md)
 │   ├── specs/
 │   │   ├── auth/spec.md              # Accepted behavior for touched domains
-│   │   └── billing-webhooks/spec.md
+│   │   └── payments/spec.md
 │   └── changes/
-│       └── add-idempotency-key/
-│           ├── proposal.md           # Scope + non-goals (~40 lines)
-│           ├── design.md             # Trade-offs (~80 lines)
-│           ├── tasks.md              # Step-by-step files (~40 lines)
+│       └── add-payment-idempotency/
+│           ├── proposal.md           # Scope + non-goals
+│           ├── design.md             # Optional: trade-offs
+│           ├── tasks.md              # Implementation checklist
 │           └── specs/
-│               └── billing-webhooks/
-│                   └── spec.md       # ADDED/MODIFIED/REMOVED deltas (~90 lines)
+│               └── payments/
+│                   └── spec.md       # ADDED/MODIFIED/REMOVED deltas
 └── src/
 ```
 
-Instead of reloading an entire domain spec, the agent writes only what changes:
+Instead of rewriting an entire domain spec, the agent writes only what changes:
 
 ```markdown
 ## ADDED Requirements
-### Requirement: Idempotent Webhook Ingestion
-The ingestion endpoint MUST deduplicate retries using `X-Idempotency-Key` within 24 hours.
+### Requirement: Idempotent Payment Creation
+`POST /v2/payments` MUST accept an `Idempotency-Key` header and keep each key with a body fingerprint for 24 hours.
 
-#### Scenario: Duplicate delivery returns cached acknowledgment
-- **WHEN** `POST /webhooks/stripe` arrives with a previously processed `X-Idempotency-Key`
-- **THEN** the service returns `200 OK` without re-enqueueing downstream ledger events
+#### Scenario: Retry with the same key returns the first result
+- **WHEN** a client repeats `POST /v2/payments` with a previously used `Idempotency-Key` and an identical body
+- **THEN** the service returns the stored first response and creates no second payment
 
 ## MODIFIED Requirements
-### Requirement: Missing Signature Header Handling
-Requests lacking `X-Stripe-Signature` MUST return `401 Unauthorized` before idempotency lookup.
+### Requirement: Payment Request Validation
+`POST /v2/payments` MUST validate the request body before the idempotency lookup and MUST return
+`400 Bad Request` as RFC 9457 problem details for invalid bodies.
+
+#### Scenario: Invalid body is rejected before idempotency lookup
+- **WHEN** a request has an `Idempotency-Key` and an invalid body
+- **THEN** the service returns `400 Bad Request` and stores no idempotency record
 ```
 
-After merge, archiving the change merges those deltas into `openspec/specs/billing-webhooks/spec.md`, keeping the baseline spec current.
+Two rules trip people up. Every requirement needs at least one `#### Scenario:`, and a MODIFIED block replaces the whole requirement, so copy across any existing scenarios you want to keep. `openspec validate <id> --strict` catches both.
+
+After merge, archiving the change merges those deltas into `openspec/specs/payments/spec.md`, keeping the baseline spec current. In OpenSpec 2.x the workflow is `/openspec-propose`, `/openspec-apply-change`, and `/openspec-archive-change`. Exact syntax varies by agent, and older 1.x guides show the same steps as `/opsx:propose`, `/opsx:apply`, and `/opsx:archive`.
 
 ### Why GitHub Spec Kit Fits Greenfield Builds
 
-**GitHub Spec Kit** structures work under `.specify/` with `memory/constitution.md` plus per-feature `spec.md`, `plan.md`, and `tasks.md` generated via `/speckit.constitution`, `/speckit.specify`, `/speckit.plan`, and `/speckit.tasks`. When standing up a new microservice with clean boundaries, forcing user journeys and architecture plans upfront pays off. On legacy codebases, writing full `spec.md` bundles for two-day tickets quickly feels bureaucratic.
+**[GitHub Spec Kit](https://github.com/github/spec-kit)** installs with `uv tool install specify-cli` and `specify init`. It keeps project principles in `.specify/memory/constitution.md` and creates `spec.md`, `plan.md`, and `tasks.md` in a numbered folder per feature, such as `specs/001-user-login/`. The full path is `/speckit.constitution` -> `/speckit.specify` -> `/speckit.clarify` -> `/speckit.plan` -> `/speckit.checklist` -> `/speckit.tasks` -> `/speckit.analyze` -> `/speckit.implement` -> `/speckit.converge`. The clarify, checklist, and analyze steps are optional, and some agents, including Claude Code, show the commands as `/speckit-specify`.
 
-### How Google's Elephant-Goldfish Model (EGM) Kills Confirmation Bias
+For a new service, forcing user journeys and plans up front pays off. On legacy codebases, a full feature spec is still heavy for small tickets.
 
-When the same AI session picks an architecture, writes the code, and reviews the resulting PR, **conversational anchoring** kicks in. The model remembers why it skipped a validation check twenty turns ago and rationalizes the omission.
+### How Google's Elephant-Goldfish Model (EGM) Adds a Cold Design Review
 
-**EGM** breaks that bias using context asymmetry:
+When one AI session designs a change and then judges it, it tends to accept its own reasoning. [EGM](https://github.com/google/elephant-goldfish-model), an [open-source plugin from Google](https://opensource.googleblog.com/2026/10/introducing-elephant-goldfish-model-plugin.html) (Apache 2.0, and not an officially supported Google product), separates the two jobs before any code is written:
 
-1. **Elephant (Builder):** Keeps the long-running repo mental model, trade-offs, and implementation thread.
-2. **Goldfish (Critic):** Starts cold with zero chat history, seeing only the repo constitution, the approved spec delta, and `git diff`.
+1. **Elephant (designer):** a long-running session where you and the agent explore the problem and draft a design document. No code is written here.
+2. **Goldfish (reviewers):** fresh sessions that read the design document and its referenced source material, without the earlier conversation. The `egm-review` skill runs five stages: an initial zoom-out review, a comprehension review, a design critique, an intermediate zoom-out review, and an implementation-readiness check.
 
-Because the Goldfish has no memory of the Elephant's rationalizations, it flags missing authorization checks, ignored invariants, and scope creep much like an external reviewer.
+You resolve the findings, approve the design, then ask your normal coding agent to build it. It is a design review, so it does not replace code review or tests.
+
+**Evidence so far:** a [November 2026 preprint](https://arxiv.org/abs/2611.32668) (single author, not peer-reviewed) seeded defects into 47 design documents. When reviewers saw only the document, EGM's five-stage review took about five times as long as one fresh reviewer (9.03 vs 1.81 minutes) and found fewer seeded defects (44.9% vs 50.4%). A document-only reviewer caught 62.4% of omitted decisions, against 94.8% when it was also given the drafting conversation. Use EGM for a cold read of risky designs, and keep a written decision record next to the spec. [Part 1](/notes/spec-driven-development-enterprise-ai/#what-the-evidence-says-and-doesnt) covers the wider evidence on SDD.
 
 ### Why Superpowers Enforces Strict Per-Task TDD
 
-Left on their own, coding agents write 300 lines of implementation first and tack on tests that mirror their own bugs. **Superpowers** interrupts that habit with hard execution rules: observe a failing test before writing production code, run each `tasks.md` step in an isolated subagent, and require fresh passing test output before reporting completion.
+Coding agents often write the implementation first and then add tests that mirror their own bugs. **Superpowers** interrupts that habit with hard execution rules: observe a failing test before writing production code, and require fresh passing test output before reporting completion. It works through its own written plan, either with a fresh subagent per task and a review after each (`subagent-driven-development`) or inline in one session with a review at the end (`executing-plans`, the cheaper option).
 
 ## Practical Gotchas and What Dev Frameworks Miss
 
-Mixing multiple spec frameworks inside one repository creates conflicting folder trees and stalls coding agents, while skipping explicit `AGENTS.md` pointers causes agents to ignore nested documentation. Even a clean OpenSpec, Superpowers, and EGM setup still leaves security checks and independent QA validation outside the dev loop.
+Mixing multiple spec frameworks inside one repository creates conflicting folder trees, while skipping explicit `AGENTS.md` pointers means agents can miss nested documentation. Even a clean OpenSpec, Superpowers, and EGM setup still leaves security checks and independent QA validation outside the dev loop.
 
-### 1. Agents Ignore Nested READMEs Unless `AGENTS.md` Points to Them
+### 1. Agents Miss Nested Docs Unless `AGENTS.md` Points to Them
 
-One common failure mode in real teams: engineers write great documentation in `docs/adr/` or `openspec/specs/`, commit it, and wonder why their coding agent keeps violating those rules. Most agents only auto-load the root `AGENTS.md` (or `CLAUDE.md`) file. Unless your root `AGENTS.md` explicitly tells the agent which `openspec/` folders and ADRs to read before editing a domain, the model will happily ignore nested Markdown files.
+A common failure mode: engineers write great documentation in `docs/adr/` or `openspec/specs/`, commit it, and wonder why their coding agent keeps violating those rules. Many agents load the root instruction file automatically (`AGENTS.md`, or `CLAUDE.md` for Claude Code), but do not reliably read every nested Markdown file. Nested-file support varies by tool. Unless your root `AGENTS.md` explicitly tells the agent which `openspec/` folders and ADRs to read before editing a domain, the model can easily miss them.
 
 ### 2. Multi-Agent Ceremony Fatigue and Duplicate Truths
 
-Do not install `.specify/`, `openspec/`, and `_bmad-output/` in the same repository. Agents read conflicting plans across folders and invent contradictory requirements. Similarly, avoid forcing multi-persona BMAD ceremonies onto routine bug fixes; engineers start skimming AI-generated PRDs instead of reading them, which defeats the point of specifying intent.
+Do not install `.specify/`, `openspec/`, and `_bmad-output/` in the same repository. Agents can read conflicting plans across folders and produce contradictory requirements. Similarly, avoid forcing multi-persona BMAD ceremonies onto routine bug fixes; engineers start skimming AI-generated PRDs instead of reading them, which defeats the point of specifying intent.
 
-Pick **one spec format** and **one execution discipline**. For brownfield services, tying **OpenSpec + Superpowers + EGM review** together in `AGENTS.md` stays lean and works across IDEs:
+Pick **one spec format** and **one execution discipline**. For brownfield services, tying **OpenSpec + Superpowers** together in `AGENTS.md`, with an **EGM design review** for the riskiest changes, stays lean:
 
 ```markdown
-# AGENTS.md (Repository Constitution)
+# AGENTS.md — Repository Rules
 ## Spec & Change Workflow
 - Baseline specs live under `openspec/specs/` — read the matching domain spec before editing `src/`.
 - Non-trivial changes require an approved delta under `openspec/changes/<id>/` before coding.
@@ -159,19 +181,21 @@ Pick **one spec format** and **one execution discipline**. For brownfield servic
 
 ## Build & Review Discipline
 - Execute `tasks.md` with Red-Green-Refactor TDD: observe a failing test before writing production code.
-- Before opening a PR, run a fresh-context review comparing ONLY `openspec/changes/<id>/specs/` + `git diff` against this file.
+- Before opening a PR, run a fresh-context code review (an EGM-style cold read; EGM itself reviews designs) comparing ONLY `openspec/changes/<id>/specs/` + `git diff` against this file.
 ```
 
 ### 3. Security and Independent QA Sit Outside Dev Frameworks
 
-Dev-focused SDD frameworks align implementation with the developer's spec, but if one team's workflow writes both feature code and unit tests from the same delta, circular validation and cross-repo API drift still slip through. In [Part 3: Beyond Vibe Testing: Spec-Driven AI QA, Playwright Agents & Contract Gates](/notes/spec-driven-ai-qa-testing-frameworks/), we tackle how Playwright Test Agents, BMAD TEA risk tiers, and OpenAPI contract gates verify software independently. In [Part 4: The Enterprise Pick: A Scalable Spec-Driven AI Dev & QA Architecture](/notes/enterprise-spec-driven-ai-architecture-blueprint/), we put all of these pieces into a three-layer architecture.
+Dev-focused SDD frameworks align implementation with the developer's spec, but if one team's workflow writes both feature code and unit tests from the same delta, circular validation and cross-repo API drift still slip through. In [Part 3: Beyond Vibe Testing: Spec-Driven AI QA, Playwright Agents & Contract Gates](/notes/spec-driven-ai-qa-testing-frameworks/), we tackle how Playwright Test Agents, BMAD TEA test priorities, and OpenAPI contract gates verify software independently. In [Part 4: The Enterprise Pick: A Spec-Driven AI Dev & QA Blueprint and 90-Day Pilot](/notes/enterprise-spec-driven-ai-architecture-blueprint/), we put all of these pieces into a three-layer architecture and a 90-day pilot.
 
 ## Official Docs & Quick Install
 
 Before adopting any tool across a team, read the upstream repository docs and test the workflow on a single non-critical branch:
 
-- **OpenSpec:** [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) (`npm install -g @fission-ai/openspec@latest`)
-- **GitHub Spec Kit:** [github.com/github/spec-kit](https://github.com/github/spec-kit) (`uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`)
-- **Google Elephant-Goldfish Model (EGM):** [egm.dev](https://egm.dev/) and [github.com/google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model)
-- **Superpowers:** [github.com/obra/superpowers](https://github.com/obra/superpowers) (install as a skill/plugin in Claude Code, Codex, or Cursor)
-- **BMAD Method:** [github.com/bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) (`npx bmad-method install`)
+- **OpenSpec** (MIT): [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) (`npm install -g @fission-ai/openspec@latest`, then `openspec init` in your repo)
+- **GitHub Spec Kit** (MIT): [github.com/github/spec-kit](https://github.com/github/spec-kit) (`uv tool install specify-cli`, then `specify init`)
+- **Google Elephant-Goldfish Model (EGM)** (Apache 2.0): [github.com/google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) and [egm.dev](https://egm.dev/). Latest release at the time of writing: v0.2.0 (December 2026).
+  - Claude Code: `claude plugin marketplace add google/elephant-goldfish-model`, then `claude plugin install egm@egm`
+  - Codex CLI: `codex plugin marketplace add google/elephant-goldfish-model`, then `codex plugin add egm@egm`
+- **Superpowers** (MIT): [github.com/obra/superpowers](https://github.com/obra/superpowers) (install as a skill/plugin in Claude Code, Codex, or Cursor)
+- **BMAD Method** (MIT): [github.com/bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) (`npx bmad-method install`, needs Node 22 or newer)

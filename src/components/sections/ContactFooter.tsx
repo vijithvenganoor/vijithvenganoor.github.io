@@ -183,12 +183,12 @@ export default function ContactFooter() {
               <span>COLLABORATE &amp; CONNECT</span>
             </div>
 
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-charcoal-900 tracking-tight leading-tight">
+            <p className="text-3xl sm:text-4xl font-extrabold text-charcoal-900 tracking-tight leading-tight">
               Let&apos;s build something <br />
               <span className="font-serif italic text-forest-700 font-normal">
                 remarkable together.
               </span>
-            </h3>
+            </p>
 
             <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed">
               Whether you want to discuss scalable backend architectures, collaborate on indie

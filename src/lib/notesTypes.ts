@@ -32,6 +32,7 @@ export interface NoteMeta {
   seoTitle?: string;
   date: string;
   updatedAt: string;
+  factsCheckedAt?: string;
   summary: string;
   tags: string[];
   category: string;

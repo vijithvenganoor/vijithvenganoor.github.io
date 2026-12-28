@@ -145,17 +145,20 @@ function SeriesRoadmapBox({
           const isCurrent = item.slug === currentSlug;
           const partNumber = item.series?.part ?? 1;
           return (
-            <li key={item.slug}>
+            <li
+              key={item.slug}
+              className={`group flex items-center gap-3 rounded-xl px-3 text-sm border transition-all ${
+                isCurrent
+                  ? 'bg-parchment-200/80 border-terracotta-600/50 text-charcoal-900 font-bold'
+                  : 'bg-parchment-50/60 border-transparent hover:bg-parchment-200/50 hover:border-parchment-300 text-charcoal-700'
+              }`}
+            >
               <Link
                 href={`/notes/${item.slug}/`}
                 aria-current={isCurrent ? 'page' : undefined}
-                className={`group flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm border transition-all ${
-                  isCurrent
-                    ? 'bg-parchment-200/80 border-terracotta-600/50 text-charcoal-900 font-bold'
-                    : 'bg-parchment-50/60 border-transparent hover:bg-parchment-200/50 hover:border-parchment-300 text-charcoal-700'
-                }`}
+                className="flex flex-1 items-center justify-between gap-3 py-2 min-w-0"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
+                <span className="flex items-center gap-2.5 min-w-0">
                   <span
                     className={`shrink-0 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold ${
                       isCurrent
@@ -165,18 +168,20 @@ function SeriesRoadmapBox({
                   >
                     Part {partNumber}
                   </span>
+                  <span className="sr-only">: </span>
                   <span className="truncate group-hover:text-terracotta-700 transition-colors">
                     {item.title}
                   </span>
-                </div>
-                {isCurrent ? (
-                  <span className="shrink-0 text-[11px] font-mono font-semibold text-terracotta-700">
-                    Current
-                  </span>
-                ) : (
+                </span>
+                {!isCurrent && (
                   <ArrowRight className="w-3.5 h-3.5 shrink-0 text-charcoal-400 group-hover:text-terracotta-700 group-hover:translate-x-0.5 transition-all" />
                 )}
               </Link>
+              {isCurrent && (
+                <span className="shrink-0 text-[11px] font-mono font-semibold text-terracotta-700">
+                  Current
+                </span>
+              )}
             </li>
           );
         })}
@@ -231,6 +236,9 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
       },
     },
     keywords: article.tags.join(', '),
+    ...(article.series
+      ? { isPartOf: { '@type': 'CreativeWorkSeries', name: article.series.name } }
+      : {}),
   };
 
   const breadcrumbSchema = {
@@ -366,8 +374,17 @@ export default async function NoteArticlePage({ params }: NotePageProps) {
                 series={seriesData.series}
                 seriesNotes={seriesData.seriesNotes}
                 currentSlug={article.slug}
-                className="mb-8"
+                className={article.factsCheckedAt ? 'mb-3' : 'mb-8'}
               />
+            )}
+
+            {article.factsCheckedAt && (
+              <p className="mb-8 text-xs font-mono text-charcoal-600">
+                Tool facts checked:{' '}
+                <time dateTime={article.factsCheckedAt}>
+                  {formatNoteDate(article.factsCheckedAt)}
+                </time>
+              </p>
             )}
 
             {/* Mobile Collapsible Table of Contents */}

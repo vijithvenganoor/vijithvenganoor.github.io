@@ -127,6 +127,10 @@ function parseNoteMeta(slug: string, rawContent: string): { meta: NoteMeta; cont
   const { data, content } = matter(rawContent);
   const date = typeof data.date === 'string' ? data.date : '2026-01-01';
   const updatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : date;
+  const factsCheckedAt =
+    typeof data.factsCheckedAt === 'string' && data.factsCheckedAt.trim().length > 0
+      ? data.factsCheckedAt.trim()
+      : undefined;
   const title = typeof data.title === 'string' ? data.title : slug;
   const seoTitle =
     typeof data.seoTitle === 'string' && data.seoTitle.trim().length > 0
@@ -157,6 +161,7 @@ function parseNoteMeta(slug: string, rawContent: string): { meta: NoteMeta; cont
       ...(seoTitle ? { seoTitle } : {}),
       date,
       updatedAt,
+      ...(factsCheckedAt ? { factsCheckedAt } : {}),
       summary,
       tags,
       category,
