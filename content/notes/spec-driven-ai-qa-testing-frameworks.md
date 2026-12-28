@@ -37,7 +37,7 @@ Adopting spec-driven coding workflows—covered in [Part 1 on SDD fundamentals](
 
 Too many teams still practice "vibe testing": asking the same coding assistant that built an endpoint to generate unit tests, watching CI turn green, and calling the ticket done. In enterprise systems with separate Dev and QA repositories and strict RBAC rules, self-written AI tests create dangerous false confidence.
 
-*Code, endpoints, and file names in this series are illustrative examples.*
+*Code, endpoints, and file names in this series are illustrative examples. They are not taken from any employer or client system.*
 
 > **New to Spec-Driven Development? Start here.**
 >

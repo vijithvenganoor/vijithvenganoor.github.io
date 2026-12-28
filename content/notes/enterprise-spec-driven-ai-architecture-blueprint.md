@@ -37,7 +37,7 @@ Scaling solo AI coding habits across a 50-person engineering org breaks down fas
 
 This blueprint pulls those pieces into a **3-layer Spec-Driven Development (SDD) stack** designed for brownfield monoliths and services, split Dev and QA repositories, strict RBAC rules, and predictable LLM spend.
 
-*Code, endpoints, and file names in this series are illustrative examples.*
+*Code, endpoints, and file names in this series are illustrative examples. They are not taken from any employer or client system.*
 
 > **New to Spec-Driven Development? Start here.**
 >

@@ -35,7 +35,7 @@ faqs:
 
 In [Part 1 of this series](/notes/spec-driven-development-enterprise-ai/), we looked at why prompt-first AI coding breaks down in large codebases: context vanishes between sessions, architecture drifts, and reviewers drown in bloated diffs. Once an engineering team decides to try Spec-Driven Development (SDD), the next headache is sorting through tools that look similar in blog posts yet operate at completely different layers.
 
-*Code, endpoints, and file names in this series are illustrative examples.*
+*Code, endpoints, and file names in this series are illustrative examples. They are not taken from any employer or client system.*
 
 > **New to Spec-Driven Development? Start here.**
 >

@@ -34,7 +34,7 @@ faqs:
 
 Ad-hoc AI prompting works well for greenfield prototypes, single-file utilities, and weekend demos. Drop an engineer into a ten-year-old .NET or TypeScript monorepo with strict SLAs, legacy database triggers, and multiple teams shipping into the same codebase, and prompt-and-pray workflows fall apart quickly. You do not fix that with a smarter autocomplete prompt; you fix it by writing down what the system must do before any agent starts editing files. That practice is **Spec-Driven Development (SDD)**.
 
-*Code, endpoints, and file names in this series are illustrative examples.*
+*Code, endpoints, and file names in this series are illustrative examples. They are not taken from any employer or client system.*
 
 > **New to Spec-Driven Development? Start here.**
 >
